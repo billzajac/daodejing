@@ -1,0 +1,2004 @@
+{
+ "source": {
+  "app": "meditations",
+  "title": "Meditations",
+  "origin": "https://meditations.windupworkshop.com"
+ },
+ "licence": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Written by the Meditations app, scripts/reverse-links.mjs.",
+ "units": {
+  "1": [
+   {
+    "key": "3.11~tao:1",
+    "ref": "3.11",
+    "title": "Like Houses in a City",
+    "on": "the right name",
+    "href": "https://meditations.windupworkshop.com/#/m/3.11"
+   },
+   {
+    "key": "4.33~tao:1",
+    "ref": "4.33",
+    "title": "Names That Need a Gloss",
+    "on": "names that do not last",
+    "href": "https://meditations.windupworkshop.com/#/m/4.33"
+   },
+   {
+    "key": "7.31~tao:1",
+    "ref": "7.31",
+    "title": "All Things by Convention",
+    "on": "convention and what is",
+    "href": "https://meditations.windupworkshop.com/#/m/7.31"
+   }
+  ],
+  "2": [
+   {
+    "key": "2.15~tao:2",
+    "ref": "2.15",
+    "title": "The Kernel of a Saying",
+    "on": "knowing a thing as something",
+    "href": "https://meditations.windupworkshop.com/#/m/2.15"
+   },
+   {
+    "key": "4.20~tao:2",
+    "ref": "4.20",
+    "title": "Fine Without Praise",
+    "on": "where beauty sits",
+    "href": "https://meditations.windupworkshop.com/#/m/4.20"
+   },
+   {
+    "key": "4.45~tao:2",
+    "ref": "4.45",
+    "title": "Not a Bare List",
+    "on": "what follows belongs to what went before",
+    "href": "https://meditations.windupworkshop.com/#/m/4.45"
+   },
+   {
+    "key": "5.6~tao:2",
+    "ref": "5.6",
+    "title": "A Vine in Its Season",
+    "on": "work done and not held",
+    "href": "https://meditations.windupworkshop.com/#/m/5.6"
+   },
+   {
+    "key": "6.52~tao:2",
+    "ref": "6.52",
+    "title": "No Nature to Produce Judgments",
+    "on": "the judgment made by the one who judges",
+    "href": "https://meditations.windupworkshop.com/#/m/6.52"
+   }
+  ],
+  "3": [
+   {
+    "key": "6.14~tao:3",
+    "ref": "6.14",
+    "title": "From Stones to a Rational Soul",
+    "on": "what people prize",
+    "href": "https://meditations.windupworkshop.com/#/m/6.14"
+   }
+  ],
+  "5": [
+   {
+    "key": "2.11~tao:5",
+    "ref": "2.11",
+    "title": "Neither Good nor Bad",
+    "on": "a world without favorites",
+    "href": "https://meditations.windupworkshop.com/#/m/2.11"
+   },
+   {
+    "key": "4.21~tao:5",
+    "ref": "4.21",
+    "title": "Where Do the Souls Fit?",
+    "on": "the room between earth and sky",
+    "href": "https://meditations.windupworkshop.com/#/m/4.21"
+   },
+   {
+    "key": "6.10~tao:5",
+    "ref": "6.10",
+    "title": "Revere, Stand Steady, Take Heart",
+    "on": "what kind of whole",
+    "href": "https://meditations.windupworkshop.com/#/m/6.10"
+   },
+   {
+    "key": "6.15~tao:5",
+    "ref": "6.15",
+    "title": "The Sparrow Already Gone",
+    "on": "breath going in and out",
+    "href": "https://meditations.windupworkshop.com/#/m/6.15"
+   },
+   {
+    "key": "6.24~tao:5",
+    "ref": "6.24",
+    "title": "Alexander and His Muleteer",
+    "on": "no favor in the end",
+    "href": "https://meditations.windupworkshop.com/#/m/6.24"
+   },
+   {
+    "key": "7.41~tao:5",
+    "ref": "7.41",
+    "title": "This Too Has Its Reason",
+    "on": "powers that do not favor",
+    "href": "https://meditations.windupworkshop.com/#/m/7.41"
+   },
+   {
+    "key": "8.54~tao:5",
+    "ref": "8.54",
+    "title": "Breathe Along, Think Along",
+    "on": "the breath in the space between",
+    "href": "https://meditations.windupworkshop.com/#/m/8.54"
+   },
+   {
+    "key": "9.1~tao:5",
+    "ref": "9.1",
+    "title": "The Eldest of the Gods",
+    "on": "a world with no favorites",
+    "href": "https://meditations.windupworkshop.com/#/m/9.1"
+   },
+   {
+    "key": "9.36~tao:5",
+    "ref": "9.36",
+    "title": "Chalkstones of the Earth",
+    "on": "prized things seen without their price",
+    "href": "https://meditations.windupworkshop.com/#/m/9.36"
+   }
+  ],
+  "6": [
+   {
+    "key": "4.36~tao:6",
+    "ref": "4.36",
+    "title": "Seed in Everything",
+    "on": "the womb and the root",
+    "href": "https://meditations.windupworkshop.com/#/m/4.36"
+   }
+  ],
+  "7": [
+   {
+    "key": "6.54~tao:7",
+    "ref": "6.54",
+    "title": "The Swarm and the Bee",
+    "on": "the part whose good is the good of the whole",
+    "href": "https://meditations.windupworkshop.com/#/m/6.54"
+   }
+  ],
+  "8": [
+   {
+    "key": "6.55~tao:8",
+    "ref": "6.55",
+    "title": "The Helmsman and the Doctor",
+    "on": "serving those who give no thanks",
+    "href": "https://meditations.windupworkshop.com/#/m/6.55"
+   },
+   {
+    "key": "8.23~tao:8",
+    "ref": "8.23",
+    "title": "Referred to the Spring",
+    "on": "doing good and taking what comes",
+    "href": "https://meditations.windupworkshop.com/#/m/8.23"
+   },
+   {
+    "key": "9.31~tao:8",
+    "ref": "9.31",
+    "title": "Two Causes",
+    "on": "calm toward what comes, benefit toward others",
+    "href": "https://meditations.windupworkshop.com/#/m/9.31"
+   }
+  ],
+  "9": [
+   {
+    "key": "4.32~tao:9",
+    "ref": "4.32",
+    "title": "The Days of Vespasian",
+    "on": "the full hand that keeps nothing",
+    "href": "https://meditations.windupworkshop.com/#/m/4.32"
+   },
+   {
+    "key": "5.12~tao:9",
+    "ref": "5.12",
+    "title": "From Sheer Plenty",
+    "on": "a house too full",
+    "href": "https://meditations.windupworkshop.com/#/m/5.12"
+   },
+   {
+    "key": "7.6~tao:9",
+    "ref": "7.6",
+    "title": "The Sung and the Singers",
+    "on": "what cannot be kept",
+    "href": "https://meditations.windupworkshop.com/#/m/7.6"
+   },
+   {
+    "key": "8.31~tao:9",
+    "ref": "8.31",
+    "title": "The Last of His Line",
+    "on": "a full house that no one can keep",
+    "href": "https://meditations.windupworkshop.com/#/m/8.31"
+   }
+  ],
+  "10": [
+   {
+    "key": "2.2~tao:10",
+    "ref": "2.2",
+    "title": "A Puppet No Longer",
+    "on": "the breath: gathered soft, or watched as wind",
+    "href": "https://meditations.windupworkshop.com/#/m/2.2"
+   },
+   {
+    "key": "5.2~tao:10",
+    "ref": "5.2",
+    "title": "Into Complete Calm",
+    "on": "wiping clean what you see",
+    "href": "https://meditations.windupworkshop.com/#/m/5.2"
+   },
+   {
+    "key": "5.11~tao:10",
+    "ref": "5.11",
+    "title": "Whose Soul Do I Have Now?",
+    "on": "questions put to oneself",
+    "href": "https://meditations.windupworkshop.com/#/m/5.11"
+   },
+   {
+    "key": "8.29~tao:10",
+    "ref": "8.29",
+    "title": "Wipe Out the Impressions",
+    "on": "wiping the surface of the mind",
+    "href": "https://meditations.windupworkshop.com/#/m/8.29"
+   }
+  ],
+  "11": [
+   {
+    "key": "8.11~tao:11",
+    "ref": "8.11",
+    "title": "What It Is, and How Long",
+    "on": "taking a thing apart to see what it does",
+    "href": "https://meditations.windupworkshop.com/#/m/8.11"
+   },
+   {
+    "key": "9.23~tao:11",
+    "ref": "9.23",
+    "title": "An Action That Stands Apart",
+    "on": "parts that make a working whole",
+    "href": "https://meditations.windupworkshop.com/#/m/9.23"
+   },
+   {
+    "key": "9.25~tao:11",
+    "ref": "9.25",
+    "title": "Cause, Cut Free of Matter",
+    "on": "what a thing is, apart from its stuff",
+    "href": "https://meditations.windupworkshop.com/#/m/9.25"
+   },
+   {
+    "key": "9.32~tao:11",
+    "ref": "9.32",
+    "title": "Plenty of Open Room",
+    "on": "the use of empty room",
+    "href": "https://meditations.windupworkshop.com/#/m/9.32"
+   }
+  ],
+  "12": [
+   {
+    "key": "6.13~tao:12",
+    "ref": "6.13",
+    "title": "Sheep’s Hair and Shellfish Blood",
+    "on": "the eye and the costly things",
+    "href": "https://meditations.windupworkshop.com/#/m/6.13"
+   },
+   {
+    "key": "6.46~tao:12",
+    "ref": "6.46",
+    "title": "The Same Things, Up and Down",
+    "on": "what the show does to the eye",
+    "href": "https://meditations.windupworkshop.com/#/m/6.46"
+   },
+   {
+    "key": "7.3~tao:12",
+    "ref": "7.3",
+    "title": "Puppets Worked by Strings",
+    "on": "a list of displays",
+    "href": "https://meditations.windupworkshop.com/#/m/7.3"
+   },
+   {
+    "key": "8.10~tao:12",
+    "ref": "8.10",
+    "title": "No Regret for a Pleasure",
+    "on": "what pleasure does to the one who takes it",
+    "href": "https://meditations.windupworkshop.com/#/m/8.10"
+   },
+   {
+    "key": "8.26~tao:12",
+    "ref": "8.26",
+    "title": "A Human Being’s Own",
+    "on": "what to do with the senses",
+    "href": "https://meditations.windupworkshop.com/#/m/8.26"
+   },
+   {
+    "key": "8.38~tao:12",
+    "ref": "8.38",
+    "title": "If You Can See Sharply",
+    "on": "the eye and what rules it",
+    "href": "https://meditations.windupworkshop.com/#/m/8.38"
+   }
+  ],
+  "13": [
+   {
+    "key": "4.19~tao:13",
+    "ref": "4.19",
+    "title": "Fame That Goes Out",
+    "on": "shaken by what others think",
+    "href": "https://meditations.windupworkshop.com/#/m/4.19"
+   },
+   {
+    "key": "4.41~tao:13",
+    "ref": "4.41",
+    "title": "The Corpse It Carries",
+    "on": "the body as the place of trouble",
+    "href": "https://meditations.windupworkshop.com/#/m/4.41"
+   },
+   {
+    "key": "5.26~tao:13",
+    "ref": "5.26",
+    "title": "A Line Around the Guiding Part",
+    "on": "having a body",
+    "href": "https://meditations.windupworkshop.com/#/m/5.26"
+   },
+   {
+    "key": "6.59~tao:13",
+    "ref": "6.59",
+    "title": "Eternity Will Cover Everything",
+    "on": "what favor gets you",
+    "href": "https://meditations.windupworkshop.com/#/m/6.59"
+   },
+   {
+    "key": "7.14~tao:13",
+    "ref": "7.14",
+    "title": "Let It Fall",
+    "on": "trouble that comes with a body",
+    "href": "https://meditations.windupworkshop.com/#/m/7.14"
+   },
+   {
+    "key": "7.33~tao:13",
+    "ref": "7.33",
+    "title": "What Lasts Can Be Borne",
+    "on": "trouble that comes with a body",
+    "href": "https://meditations.windupworkshop.com/#/m/7.33"
+   },
+   {
+    "key": "7.62~tao:13",
+    "ref": "7.62",
+    "title": "The Springs of Their Opinion",
+    "on": "the wish to be approved",
+    "href": "https://meditations.windupworkshop.com/#/m/7.62"
+   },
+   {
+    "key": "8.21~tao:13",
+    "ref": "8.21",
+    "title": "Turn It Inside Out",
+    "on": "praise and the body",
+    "href": "https://meditations.windupworkshop.com/#/m/8.21"
+   },
+   {
+    "key": "8.40~tao:13",
+    "ref": "8.40",
+    "title": "The Safest Place",
+    "on": "trouble and the body",
+    "href": "https://meditations.windupworkshop.com/#/m/8.40"
+   },
+   {
+    "key": "8.53~tao:13",
+    "ref": "8.53",
+    "title": "Three Times an Hour",
+    "on": "wanting favor from another",
+    "href": "https://meditations.windupworkshop.com/#/m/8.53"
+   },
+   {
+    "key": "9.13~tao:13",
+    "ref": "9.13",
+    "title": "Thrown Out Today",
+    "on": "where trouble comes from",
+    "href": "https://meditations.windupworkshop.com/#/m/9.13"
+   },
+   {
+    "key": "9.34~tao:13",
+    "ref": "9.34",
+    "title": "Their Little Souls Naked",
+    "on": "praise and censure without power",
+    "href": "https://meditations.windupworkshop.com/#/m/9.34"
+   }
+  ],
+  "14": [
+   {
+    "key": "4.34~tao:14",
+    "ref": "4.34",
+    "title": "Given Up to Clotho",
+    "on": "a thread and a hand",
+    "href": "https://meditations.windupworkshop.com/#/m/4.34"
+   },
+   {
+    "key": "7.1~tao:14",
+    "ref": "7.1",
+    "title": "What You Have Often Seen",
+    "on": "the old and what there is now",
+    "href": "https://meditations.windupworkshop.com/#/m/7.1"
+   }
+  ],
+  "15": [
+   {
+    "key": "2.4~tao:15",
+    "ref": "2.4",
+    "title": "A Boundary Drawn Around Your Time",
+    "on": "clearing: by stillness, or before the term runs out",
+    "href": "https://meditations.windupworkshop.com/#/m/2.4"
+   },
+   {
+    "key": "6.30~tao:15",
+    "ref": "6.30",
+    "title": "As a Pupil of Antoninus",
+    "on": "a portrait of a model",
+    "href": "https://meditations.windupworkshop.com/#/m/6.30"
+   },
+   {
+    "key": "8.28~tao:15",
+    "ref": "8.28",
+    "title": "Its Own Clear Sky",
+    "on": "muddy water and a clear sky",
+    "href": "https://meditations.windupworkshop.com/#/m/8.28"
+   }
+  ],
+  "16": [
+   {
+    "key": "4.15~tao:16",
+    "ref": "4.15",
+    "title": "Frankincense, Sooner or Later",
+    "on": "many things, one end",
+    "href": "https://meditations.windupworkshop.com/#/m/4.15"
+   },
+   {
+    "key": "4.23~tao:16",
+    "ref": "4.23",
+    "title": "Dear City of Zeus",
+    "on": "all things go back to where they came from",
+    "href": "https://meditations.windupworkshop.com/#/m/4.23"
+   },
+   {
+    "key": "4.48~tao:16",
+    "ref": "4.48",
+    "title": "An Olive Falls When Ripe",
+    "on": "going home to the root",
+    "href": "https://meditations.windupworkshop.com/#/m/4.48"
+   },
+   {
+    "key": "5.32~tao:16",
+    "ref": "5.32",
+    "title": "Beginning and End",
+    "on": "knowing the constant course",
+    "href": "https://meditations.windupworkshop.com/#/m/5.32"
+   },
+   {
+    "key": "6.28~tao:16",
+    "ref": "6.28",
+    "title": "Death as a Rest",
+    "on": "rest and stillness",
+    "href": "https://meditations.windupworkshop.com/#/m/6.28"
+   },
+   {
+    "key": "7.28~tao:16",
+    "ref": "7.28",
+    "title": "Draw Yourself In",
+    "on": "a turning back that is still",
+    "href": "https://meditations.windupworkshop.com/#/m/7.28"
+   },
+   {
+    "key": "7.40~tao:16",
+    "ref": "7.40",
+    "title": "Reaped Like Grain",
+    "on": "the end of growing things",
+    "href": "https://meditations.windupworkshop.com/#/m/7.40"
+   },
+   {
+    "key": "8.18~tao:16",
+    "ref": "8.18",
+    "title": "Nothing Falls Out of the World",
+    "on": "what dies goes back into what it came from",
+    "href": "https://meditations.windupworkshop.com/#/m/8.18"
+   },
+   {
+    "key": "9.19~tao:16",
+    "ref": "9.19",
+    "title": "All Things in Change",
+    "on": "the whole in motion",
+    "href": "https://meditations.windupworkshop.com/#/m/9.19"
+   },
+   {
+    "key": "9.28~tao:16",
+    "ref": "9.28",
+    "title": "Waves upon Waves",
+    "on": "the cycle of things",
+    "href": "https://meditations.windupworkshop.com/#/m/9.28"
+   }
+  ],
+  "17": [
+   {
+    "key": "1.14~tao:17",
+    "ref": "1.14",
+    "title": "The Freedom of the Ruled",
+    "on": "a ruler judged by the freedom of those below",
+    "href": "https://meditations.windupworkshop.com/#/m/1.14"
+   },
+   {
+    "key": "1.16~tao:17",
+    "ref": "1.16",
+    "title": "The Robe from Lorium",
+    "on": "praise around a ruler",
+    "href": "https://meditations.windupworkshop.com/#/m/1.16"
+   }
+  ],
+  "18": [
+   {
+    "key": "1.11~tao:18",
+    "ref": "1.11",
+    "title": "Envy Around the Tyrant",
+    "on": "playing a part at court, families out of tune",
+    "href": "https://meditations.windupworkshop.com/#/m/1.11"
+   }
+  ],
+  "19": [
+   {
+    "key": "4.26~tao:19",
+    "ref": "4.26",
+    "title": "Spun In From the Start",
+    "on": "making oneself simple",
+    "href": "https://meditations.windupworkshop.com/#/m/4.26"
+   },
+   {
+    "key": "4.37~tao:19",
+    "ref": "4.37",
+    "title": "Not Yet Simple",
+    "on": "plainness as the goal",
+    "href": "https://meditations.windupworkshop.com/#/m/4.37"
+   },
+   {
+    "key": "5.16~tao:19",
+    "ref": "5.16",
+    "title": "Dyed by Impressions",
+    "on": "dyed and undyed",
+    "href": "https://meditations.windupworkshop.com/#/m/5.16"
+   },
+   {
+    "key": "9.37~tao:19",
+    "ref": "9.37",
+    "title": "Enough of the Ape",
+    "on": "plainness as what is left",
+    "href": "https://meditations.windupworkshop.com/#/m/9.37"
+   }
+  ],
+  "20": [
+   {
+    "key": "4.30~tao:20",
+    "ref": "4.30",
+    "title": "Without a Tunic",
+    "on": "the one who lacks, and what feeds them",
+    "href": "https://meditations.windupworkshop.com/#/m/4.30"
+   },
+   {
+    "key": "5.36~tao:20",
+    "ref": "5.36",
+    "title": "Remembering It Was a Top",
+    "on": "the crowd and the fool",
+    "href": "https://meditations.windupworkshop.com/#/m/5.36"
+   }
+  ],
+  "21": [
+   {
+    "key": "5.10~tao:21",
+    "ref": "5.10",
+    "title": "Gloom, Dirt, and Two Thoughts",
+    "on": "what cannot be grasped",
+    "href": "https://meditations.windupworkshop.com/#/m/5.10"
+   },
+   {
+    "key": "5.27~tao:21",
+    "ref": "5.27",
+    "title": "Live with the Gods",
+    "on": "what the inner power follows",
+    "href": "https://meditations.windupworkshop.com/#/m/5.27"
+   }
+  ],
+  "22": [
+   {
+    "key": "3.5~tao:22",
+    "ref": "3.5",
+    "title": "Upright, Not Set Upright",
+    "on": "straight, and set straight",
+    "href": "https://meditations.windupworkshop.com/#/m/3.5"
+   },
+   {
+    "key": "7.12~tao:22",
+    "ref": "7.12",
+    "title": "Upright of Itself",
+    "on": "straight and bent",
+    "href": "https://meditations.windupworkshop.com/#/m/7.12"
+   },
+   {
+    "key": "8.16~tao:22",
+    "ref": "8.16",
+    "title": "Free to Change Your Mind",
+    "on": "letting oneself be made straight",
+    "href": "https://meditations.windupworkshop.com/#/m/8.16"
+   },
+   {
+    "key": "8.60~tao:22",
+    "ref": "8.60",
+    "title": "Arrow and Mind",
+    "on": "bent, and still straight",
+    "href": "https://meditations.windupworkshop.com/#/m/8.60"
+   }
+  ],
+  "23": [
+   {
+    "key": "4.35~tao:23",
+    "ref": "4.35",
+    "title": "For a Day",
+    "on": "nothing lasts the day",
+    "href": "https://meditations.windupworkshop.com/#/m/4.35"
+   },
+   {
+    "key": "4.44~tao:23",
+    "ref": "4.44",
+    "title": "The Rose in Spring",
+    "on": "hard weather in its season",
+    "href": "https://meditations.windupworkshop.com/#/m/4.44"
+   },
+   {
+    "key": "5.23~tao:23",
+    "ref": "5.23",
+    "title": "A River in Unbroken Flow",
+    "on": "nothing stays",
+    "href": "https://meditations.windupworkshop.com/#/m/5.23"
+   },
+   {
+    "key": "6.4~tao:23",
+    "ref": "6.4",
+    "title": "Vapor or Scattering",
+    "on": "what will not last",
+    "href": "https://meditations.windupworkshop.com/#/m/6.4"
+   },
+   {
+    "key": "7.10~tao:23",
+    "ref": "7.10",
+    "title": "Very Quickly",
+    "on": "how soon things pass",
+    "href": "https://meditations.windupworkshop.com/#/m/7.10"
+   },
+   {
+    "key": "7.23~tao:23",
+    "ref": "7.23",
+    "title": "A Horse of Wax",
+    "on": "nothing made lasts",
+    "href": "https://meditations.windupworkshop.com/#/m/7.23"
+   },
+   {
+    "key": "7.51~tao:23",
+    "ref": "7.51",
+    "title": "A Wind from the Gods",
+    "on": "wind from above",
+    "href": "https://meditations.windupworkshop.com/#/m/7.51"
+   },
+   {
+    "key": "9.14~tao:23",
+    "ref": "9.14",
+    "title": "The People We Buried",
+    "on": "things that last a day",
+    "href": "https://meditations.windupworkshop.com/#/m/9.14"
+   }
+  ],
+  "24": [
+   {
+    "key": "2.16~tao:24",
+    "ref": "2.16",
+    "title": "An Abscess on the World",
+    "on": "a growth on a larger body",
+    "href": "https://meditations.windupworkshop.com/#/m/2.16"
+   },
+   {
+    "key": "4.28~tao:24",
+    "ref": "4.28",
+    "title": "A Black Character",
+    "on": "a list of ways to go wrong",
+    "href": "https://meditations.windupworkshop.com/#/m/4.28"
+   },
+   {
+    "key": "7.60~tao:24",
+    "ref": "7.60",
+    "title": "Set, and Unstudied",
+    "on": "standing without show",
+    "href": "https://meditations.windupworkshop.com/#/m/7.60"
+   },
+   {
+    "key": "9.29~tao:24",
+    "ref": "9.29",
+    "title": "Do Not Hope for Plato’s Republic",
+    "on": "turning from display",
+    "href": "https://meditations.windupworkshop.com/#/m/9.29"
+   }
+  ],
+  "25": [
+   {
+    "key": "2.9~tao:25",
+    "ref": "2.9",
+    "title": "What Sort of Part",
+    "on": "a person inside a larger order",
+    "href": "https://meditations.windupworkshop.com/#/m/2.9"
+   },
+   {
+    "key": "4.27~tao:25",
+    "ref": "4.27",
+    "title": "An Order or a Stirred Drink",
+    "on": "a mixture at the start of things",
+    "href": "https://meditations.windupworkshop.com/#/m/4.27"
+   },
+   {
+    "key": "5.3~tao:25",
+    "ref": "5.3",
+    "title": "Two Natures, One Road",
+    "on": "a person inside a larger rule",
+    "href": "https://meditations.windupworkshop.com/#/m/5.3"
+   },
+   {
+    "key": "5.13~tao:25",
+    "ref": "5.13",
+    "title": "Two Boundless Chains",
+    "on": "going on without loss",
+    "href": "https://meditations.windupworkshop.com/#/m/5.13"
+   },
+   {
+    "key": "5.21~tao:25",
+    "ref": "5.21",
+    "title": "Honor the Best",
+    "on": "the person and the whole",
+    "href": "https://meditations.windupworkshop.com/#/m/5.21"
+   },
+   {
+    "key": "6.9~tao:25",
+    "ref": "6.9",
+    "title": "No Other Nature",
+    "on": "nothing outside the last term",
+    "href": "https://meditations.windupworkshop.com/#/m/6.9"
+   },
+   {
+    "key": "6.58~tao:25",
+    "ref": "6.58",
+    "title": "Your Own Nature and the Common",
+    "on": "a person and the larger rule",
+    "href": "https://meditations.windupworkshop.com/#/m/6.58"
+   },
+   {
+    "key": "7.11~tao:25",
+    "ref": "7.11",
+    "title": "The Same Action",
+    "on": "one rule, not two",
+    "href": "https://meditations.windupworkshop.com/#/m/7.11"
+   },
+   {
+    "key": "7.57~tao:25",
+    "ref": "7.57",
+    "title": "What Fits Better",
+    "on": "what comes of itself",
+    "href": "https://meditations.windupworkshop.com/#/m/7.57"
+   }
+  ],
+  "26": [
+   {
+    "key": "1.17~tao:26",
+    "ref": "1.17",
+    "title": "Gods as Helpers, and Fortune",
+    "on": "a ruler near splendor who is not held by it",
+    "href": "https://meditations.windupworkshop.com/#/m/1.17"
+   },
+   {
+    "key": "2.7~tao:26",
+    "ref": "2.7",
+    "title": "The Other Kind of Whirling",
+    "on": "restless motion and what steadies it",
+    "href": "https://meditations.windupworkshop.com/#/m/2.7"
+   },
+   {
+    "key": "4.22~tao:26",
+    "ref": "4.22",
+    "title": "Not to Drift",
+    "on": "the mind that is carried about",
+    "href": "https://meditations.windupworkshop.com/#/m/4.22"
+   }
+  ],
+  "27": [
+   {
+    "key": "1.10~tao:27",
+    "ref": "1.10",
+    "title": "The Word That Was Needed",
+    "on": "speech that leaves no flaw to blame",
+    "href": "https://meditations.windupworkshop.com/#/m/1.10"
+   },
+   {
+    "key": "5.22~tao:27",
+    "ref": "5.22",
+    "title": "The Straight-Edge of the City",
+    "on": "the one who does harm",
+    "href": "https://meditations.windupworkshop.com/#/m/5.22"
+   },
+   {
+    "key": "6.23~tao:27",
+    "ref": "6.23",
+    "title": "Three Hours Are Enough",
+    "on": "people and things",
+    "href": "https://meditations.windupworkshop.com/#/m/6.23"
+   },
+   {
+    "key": "6.42~tao:27",
+    "ref": "6.42",
+    "title": "The Laughable Line",
+    "on": "a use for the one who does badly",
+    "href": "https://meditations.windupworkshop.com/#/m/6.42"
+   },
+   {
+    "key": "7.22~tao:27",
+    "ref": "7.22",
+    "title": "Even Those Who Stumble",
+    "on": "no one discarded",
+    "href": "https://meditations.windupworkshop.com/#/m/7.22"
+   },
+   {
+    "key": "7.58~tao:27",
+    "ref": "7.58",
+    "title": "Where Are They Now?",
+    "on": "material for the good",
+    "href": "https://meditations.windupworkshop.com/#/m/7.58"
+   },
+   {
+    "key": "7.68~tao:27",
+    "ref": "7.68",
+    "title": "I Was Looking for You",
+    "on": "material, and nothing thrown away",
+    "href": "https://meditations.windupworkshop.com/#/m/7.68"
+   },
+   {
+    "key": "8.50~tao:27",
+    "ref": "8.50",
+    "title": "Shavings in the Workshop",
+    "on": "nothing thrown away",
+    "href": "https://meditations.windupworkshop.com/#/m/8.50"
+   }
+  ],
+  "28": [
+   {
+    "key": "1.2~tao:28",
+    "ref": "1.2",
+    "title": "The One Who Fathered Me",
+    "on": "a strong quality and a low one, held together",
+    "href": "https://meditations.windupworkshop.com/#/m/1.2"
+   }
+  ],
+  "29": [
+   {
+    "key": "8.4~tao:29",
+    "ref": "8.4",
+    "title": "Even If You Burst",
+    "on": "what cannot be worked on",
+    "href": "https://meditations.windupworkshop.com/#/m/8.4"
+   },
+   {
+    "key": "8.15~tao:29",
+    "ref": "8.15",
+    "title": "The Fig Tree Bears Figs",
+    "on": "a world that brings forth all kinds",
+    "href": "https://meditations.windupworkshop.com/#/m/8.15"
+   }
+  ],
+  "30": [
+   {
+    "key": "9.4~tao:30",
+    "ref": "9.4",
+    "title": "To Their Own Cost",
+    "on": "harm that comes back",
+    "href": "https://meditations.windupworkshop.com/#/m/9.4"
+   }
+  ],
+  "33": [
+   {
+    "key": "1.15~tao:33",
+    "ref": "1.15",
+    "title": "Untwisted Rather Than Set Straight",
+    "on": "overcoming the self",
+    "href": "https://meditations.windupworkshop.com/#/m/1.15"
+   },
+   {
+    "key": "2.8~tao:33",
+    "ref": "2.8",
+    "title": "The Movements of Your Own Soul",
+    "on": "attention turned from others to the self",
+    "href": "https://meditations.windupworkshop.com/#/m/2.8"
+   },
+   {
+    "key": "3.10~tao:33",
+    "ref": "3.10",
+    "title": "A Small Corner of the Earth",
+    "on": "fame after death",
+    "href": "https://meditations.windupworkshop.com/#/m/3.10"
+   },
+   {
+    "key": "4.50~tao:33",
+    "ref": "4.50",
+    "title": "Three Days and Nestor",
+    "on": "what makes a life long",
+    "href": "https://meditations.windupworkshop.com/#/m/4.50"
+   },
+   {
+    "key": "5.5~tao:33",
+    "ref": "5.5",
+    "title": "Not Born for It",
+    "on": "what no one can give you",
+    "href": "https://meditations.windupworkshop.com/#/m/5.5"
+   },
+   {
+    "key": "5.18~tao:33",
+    "ref": "5.18",
+    "title": "Stronger than Wisdom",
+    "on": "which strength is strong",
+    "href": "https://meditations.windupworkshop.com/#/m/5.18"
+   },
+   {
+    "key": "6.5~tao:33",
+    "ref": "6.5",
+    "title": "On What Matter",
+    "on": "knowing turned round",
+    "href": "https://meditations.windupworkshop.com/#/m/6.5"
+   },
+   {
+    "key": "6.18~tao:33",
+    "ref": "6.18",
+    "title": "Praise from Those Not Yet Born",
+    "on": "what lasts after death",
+    "href": "https://meditations.windupworkshop.com/#/m/6.18"
+   },
+   {
+    "key": "6.29~tao:33",
+    "ref": "6.29",
+    "title": "Do Not Give Out First",
+    "on": "keeping on",
+    "href": "https://meditations.windupworkshop.com/#/m/6.29"
+   },
+   {
+    "key": "6.49~tao:33",
+    "ref": "6.49",
+    "title": "So Many Pounds, So Many Years",
+    "on": "knowing enough",
+    "href": "https://meditations.windupworkshop.com/#/m/6.49"
+   },
+   {
+    "key": "7.19~tao:33",
+    "ref": "7.19",
+    "title": "How Many Chrysippuses",
+    "on": "what death takes",
+    "href": "https://meditations.windupworkshop.com/#/m/7.19"
+   },
+   {
+    "key": "7.35~tao:33",
+    "ref": "7.35",
+    "title": "Greatness of Thought",
+    "on": "death seen from far off",
+    "href": "https://meditations.windupworkshop.com/#/m/7.35"
+   },
+   {
+    "key": "7.45~tao:33",
+    "ref": "7.45",
+    "title": "Where One Is Posted",
+    "on": "not losing the place",
+    "href": "https://meditations.windupworkshop.com/#/m/7.45"
+   },
+   {
+    "key": "8.3~tao:33",
+    "ref": "8.3",
+    "title": "Slavery to How Many Things",
+    "on": "force over others",
+    "href": "https://meditations.windupworkshop.com/#/m/8.3"
+   },
+   {
+    "key": "8.25~tao:33",
+    "ref": "8.25",
+    "title": "Then Lucilla",
+    "on": "dying and being remembered",
+    "href": "https://meditations.windupworkshop.com/#/m/8.25"
+   },
+   {
+    "key": "8.39~tao:33",
+    "ref": "8.39",
+    "title": "No Excellence Against Justice",
+    "on": "overcoming the self",
+    "href": "https://meditations.windupworkshop.com/#/m/8.39"
+   },
+   {
+    "key": "8.58~tao:33",
+    "ref": "8.58",
+    "title": "No Sensation, or Another",
+    "on": "death that does not end living",
+    "href": "https://meditations.windupworkshop.com/#/m/8.58"
+   },
+   {
+    "key": "9.18~tao:33",
+    "ref": "9.18",
+    "title": "Judges of Themselves",
+    "on": "knowing others, knowing the self",
+    "href": "https://meditations.windupworkshop.com/#/m/9.18"
+   },
+   {
+    "key": "9.22~tao:33",
+    "ref": "9.22",
+    "title": "Run to Three Guiding Parts",
+    "on": "knowing others and the self",
+    "href": "https://meditations.windupworkshop.com/#/m/9.22"
+   },
+   {
+    "key": "9.33~tao:33",
+    "ref": "9.33",
+    "title": "Level with the Untimely",
+    "on": "what a long life is",
+    "href": "https://meditations.windupworkshop.com/#/m/9.33"
+   }
+  ],
+  "34": [
+   {
+    "key": "5.24~tao:34",
+    "ref": "5.24",
+    "title": "What Part Are You?",
+    "on": "small and great",
+    "href": "https://meditations.windupworkshop.com/#/m/5.24"
+   }
+  ],
+  "37": [
+   {
+    "key": "9.5~tao:37",
+    "ref": "9.5",
+    "title": "Not Doing Something",
+    "on": "not-doing",
+    "href": "https://meditations.windupworkshop.com/#/m/9.5"
+   }
+  ],
+  "38": [
+   {
+    "key": "7.66~tao:38",
+    "ref": "7.66",
+    "title": "Telauges and Socrates",
+    "on": "the fruit, not the flower",
+    "href": "https://meditations.windupworkshop.com/#/m/7.66"
+   },
+   {
+    "key": "9.10~tao:38",
+    "ref": "9.10",
+    "title": "Fruit in Its Seasons",
+    "on": "fruit as what is real",
+    "href": "https://meditations.windupworkshop.com/#/m/9.10"
+   }
+  ],
+  "39": [
+   {
+    "key": "5.30~tao:39",
+    "ref": "5.30",
+    "title": "Set Under, Set Together",
+    "on": "high and low",
+    "href": "https://meditations.windupworkshop.com/#/m/5.30"
+   },
+   {
+    "key": "6.25~tao:39",
+    "ref": "6.25",
+    "title": "All at Once",
+    "on": "the one and all things",
+    "href": "https://meditations.windupworkshop.com/#/m/6.25"
+   },
+   {
+    "key": "7.9~tao:39",
+    "ref": "7.9",
+    "title": "One World, One Reason",
+    "on": "all things through the one",
+    "href": "https://meditations.windupworkshop.com/#/m/7.9"
+   },
+   {
+    "key": "9.8~tao:39",
+    "ref": "9.8",
+    "title": "One Soul, One Light",
+    "on": "the One shared out",
+    "href": "https://meditations.windupworkshop.com/#/m/9.8"
+   }
+  ],
+  "40": [
+   {
+    "key": "6.17~tao:40",
+    "ref": "6.17",
+    "title": "The Movement of Excellence",
+    "on": "a movement of its own",
+    "href": "https://meditations.windupworkshop.com/#/m/6.17"
+   },
+   {
+    "key": "7.50~tao:40",
+    "ref": "7.50",
+    "title": "Earth into Earth",
+    "on": "going back",
+    "href": "https://meditations.windupworkshop.com/#/m/7.50"
+   },
+   {
+    "key": "8.6~tao:40",
+    "ref": "8.6",
+    "title": "All Things Are Turnings",
+    "on": "a whole that moves by turning",
+    "href": "https://meditations.windupworkshop.com/#/m/8.6"
+   },
+   {
+    "key": "9.35~tao:40",
+    "ref": "9.35",
+    "title": "Loss Is Change",
+    "on": "change as the way things move",
+    "href": "https://meditations.windupworkshop.com/#/m/9.35"
+   }
+  ],
+  "41": [
+   {
+    "key": "7.72~tao:41",
+    "ref": "7.72",
+    "title": "Lower than Itself",
+    "on": "what ranks high and low",
+    "href": "https://meditations.windupworkshop.com/#/m/7.72"
+   }
+  ],
+  "42": [
+   {
+    "key": "4.40~tao:42",
+    "ref": "4.40",
+    "title": "One Living Being",
+    "on": "one breath through all things",
+    "href": "https://meditations.windupworkshop.com/#/m/4.40"
+   },
+   {
+    "key": "6.38~tao:42",
+    "ref": "6.38",
+    "title": "All Things Woven Together",
+    "on": "a breath that brings all things into accord",
+    "href": "https://meditations.windupworkshop.com/#/m/6.38"
+   },
+   {
+    "key": "7.75~tao:42",
+    "ref": "7.75",
+    "title": "Nature Set Out",
+    "on": "one first act, and what follows",
+    "href": "https://meditations.windupworkshop.com/#/m/7.75"
+   }
+  ],
+  "43": [
+   {
+    "key": "8.35~tao:43",
+    "ref": "8.35",
+    "title": "Every Hindrance Is Material",
+    "on": "what yields and still prevails",
+    "href": "https://meditations.windupworkshop.com/#/m/8.35"
+   }
+  ],
+  "44": [
+   {
+    "key": "2.6~tao:44",
+    "ref": "2.6",
+    "title": "In the Souls of Others",
+    "on": "the good kept near, or set in others",
+    "href": "https://meditations.windupworkshop.com/#/m/2.6"
+   },
+   {
+    "key": "2.12~tao:44",
+    "ref": "2.12",
+    "title": "A Work of Nature",
+    "on": "the name made by others",
+    "href": "https://meditations.windupworkshop.com/#/m/2.12"
+   },
+   {
+    "key": "3.6~tao:44",
+    "ref": "3.6",
+    "title": "Give Nothing Else Room",
+    "on": "which good is nearer",
+    "href": "https://meditations.windupworkshop.com/#/m/3.6"
+   },
+   {
+    "key": "5.33~tao:44",
+    "ref": "5.33",
+    "title": "Ash, Dry Bones, a Name",
+    "on": "a name and a body",
+    "href": "https://meditations.windupworkshop.com/#/m/5.33"
+   },
+   {
+    "key": "6.16~tao:44",
+    "ref": "6.16",
+    "title": "A Clatter of Tongues",
+    "on": "reputation and what is one’s own",
+    "href": "https://meditations.windupworkshop.com/#/m/6.16"
+   },
+   {
+    "key": "6.32~tao:44",
+    "ref": "6.32",
+    "title": "Only the Present",
+    "on": "what is near: the body or something else",
+    "href": "https://meditations.windupworkshop.com/#/m/6.32"
+   },
+   {
+    "key": "6.41~tao:44",
+    "ref": "6.41",
+    "title": "An Enemy’s Stand",
+    "on": "gain and loss",
+    "href": "https://meditations.windupworkshop.com/#/m/6.41"
+   },
+   {
+    "key": "6.51~tao:44",
+    "ref": "6.51",
+    "title": "Another’s Activity, One’s Own Action",
+    "on": "how far away a name is",
+    "href": "https://meditations.windupworkshop.com/#/m/6.51"
+   },
+   {
+    "key": "7.21~tao:44",
+    "ref": "7.21",
+    "title": "Forgetting, Both Ways",
+    "on": "a name, and what is near",
+    "href": "https://meditations.windupworkshop.com/#/m/7.21"
+   },
+   {
+    "key": "7.27~tao:44",
+    "ref": "7.27",
+    "title": "Counting What Is Here",
+    "on": "what is loved past measure",
+    "href": "https://meditations.windupworkshop.com/#/m/7.27"
+   },
+   {
+    "key": "7.34~tao:44",
+    "ref": "7.34",
+    "title": "Sand Carried on Sand",
+    "on": "a name kept by others",
+    "href": "https://meditations.windupworkshop.com/#/m/7.34"
+   },
+   {
+    "key": "7.44~tao:44",
+    "ref": "7.44",
+    "title": "Just or Unjust",
+    "on": "what is weighed against life",
+    "href": "https://meditations.windupworkshop.com/#/m/7.44"
+   },
+   {
+    "key": "8.1~tao:44",
+    "ref": "8.1",
+    "title": "So Where Is It?",
+    "on": "a name, and enough",
+    "href": "https://meditations.windupworkshop.com/#/m/8.1"
+   },
+   {
+    "key": "8.44~tao:44",
+    "ref": "8.44",
+    "title": "This Time, to Yourself",
+    "on": "name or what is near",
+    "href": "https://meditations.windupworkshop.com/#/m/8.44"
+   },
+   {
+    "key": "9.30~tao:44",
+    "ref": "9.30",
+    "title": "Herds, Rites and Voyages",
+    "on": "a name in the mouths of others",
+    "href": "https://meditations.windupworkshop.com/#/m/9.30"
+   }
+  ],
+  "45": [
+   {
+    "key": "3.2~tao:45",
+    "ref": "3.2",
+    "title": "The Split in the Loaf",
+    "on": "a flaw that belongs to the thing",
+    "href": "https://meditations.windupworkshop.com/#/m/3.2"
+   },
+   {
+    "key": "8.30~tao:45",
+    "ref": "8.30",
+    "title": "Sound Speech",
+    "on": "speech that does not show off",
+    "href": "https://meditations.windupworkshop.com/#/m/8.30"
+   }
+  ],
+  "46": [
+   {
+    "key": "2.10~tao:46",
+    "ref": "2.10",
+    "title": "The Heavier Offense",
+    "on": "ranking faults, with wanting at the top",
+    "href": "https://meditations.windupworkshop.com/#/m/2.10"
+   },
+   {
+    "key": "9.6~tao:46",
+    "ref": "9.6",
+    "title": "Enough for Now",
+    "on": "knowing enough",
+    "href": "https://meditations.windupworkshop.com/#/m/9.6"
+   },
+   {
+    "key": "9.26~tao:46",
+    "ref": "9.26",
+    "title": "But Enough",
+    "on": "not knowing enough",
+    "href": "https://meditations.windupworkshop.com/#/m/9.26"
+   },
+   {
+    "key": "9.40~tao:46",
+    "ref": "9.40",
+    "title": "Turn Your Prayers Around",
+    "on": "the wish itself as the trouble",
+    "href": "https://meditations.windupworkshop.com/#/m/9.40"
+   }
+  ],
+  "47": [
+   {
+    "key": "2.13~tao:47",
+    "ref": "2.13",
+    "title": "Round the Whole Circle",
+    "on": "the one who goes out and the one who stays",
+    "href": "https://meditations.windupworkshop.com/#/m/2.13"
+   },
+   {
+    "key": "3.15~tao:47",
+    "ref": "3.15",
+    "title": "Another Kind of Sight",
+    "on": "knowing without the eyes",
+    "href": "https://meditations.windupworkshop.com/#/m/3.15"
+   },
+   {
+    "key": "4.3~tao:47",
+    "ref": "4.3",
+    "title": "A Little Field of Your Own",
+    "on": "knowing without going out of the door",
+    "href": "https://meditations.windupworkshop.com/#/m/4.3"
+   },
+   {
+    "key": "6.3~tao:47",
+    "ref": "6.3",
+    "title": "Its Own Quality, Its Worth",
+    "on": "looking in with open eyes",
+    "href": "https://meditations.windupworkshop.com/#/m/6.3"
+   },
+   {
+    "key": "6.37~tao:47",
+    "ref": "6.37",
+    "title": "All in What Is Now",
+    "on": "knowing all without going far",
+    "href": "https://meditations.windupworkshop.com/#/m/6.37"
+   },
+   {
+    "key": "7.49~tao:47",
+    "ref": "7.49",
+    "title": "What More Will You See?",
+    "on": "seeing much from little",
+    "href": "https://meditations.windupworkshop.com/#/m/7.49"
+   },
+   {
+    "key": "7.54~tao:47",
+    "ref": "7.54",
+    "title": "The Impression at Hand",
+    "on": "what is here is enough",
+    "href": "https://meditations.windupworkshop.com/#/m/7.54"
+   },
+   {
+    "key": "8.52~tao:47",
+    "ref": "8.52",
+    "title": "Those Who Clap",
+    "on": "knowing the world from where one is",
+    "href": "https://meditations.windupworkshop.com/#/m/8.52"
+   }
+  ],
+  "48": [
+   {
+    "key": "3.14~tao:48",
+    "ref": "3.14",
+    "title": "Saved for Old Age",
+    "on": "putting down the stock of learning",
+    "href": "https://meditations.windupworkshop.com/#/m/3.14"
+   },
+   {
+    "key": "4.24~tao:48",
+    "ref": "4.24",
+    "title": "Do Few Things",
+    "on": "a practice of taking away",
+    "href": "https://meditations.windupworkshop.com/#/m/4.24"
+   },
+   {
+    "key": "5.15~tao:48",
+    "ref": "5.15",
+    "title": "What Falls to a Human Being",
+    "on": "growing by taking away",
+    "href": "https://meditations.windupworkshop.com/#/m/5.15"
+   }
+  ],
+  "49": [
+   {
+    "key": "2.1~tao:49",
+    "ref": "2.1",
+    "title": "Upper and Lower Teeth",
+    "on": "goodness given to the not good",
+    "href": "https://meditations.windupworkshop.com/#/m/2.1"
+   },
+   {
+    "key": "5.17~tao:49",
+    "ref": "5.17",
+    "title": "Chasing the Impossible",
+    "on": "meeting people who are not good",
+    "href": "https://meditations.windupworkshop.com/#/m/5.17"
+   },
+   {
+    "key": "6.27~tao:49",
+    "ref": "6.27",
+    "title": "Teach, Without Being Vexed",
+    "on": "the ones who go wrong",
+    "href": "https://meditations.windupworkshop.com/#/m/6.27"
+   },
+   {
+    "key": "6.47~tao:49",
+    "ref": "6.47",
+    "title": "Kindly to Liars",
+    "on": "goodness to those who are not good",
+    "href": "https://meditations.windupworkshop.com/#/m/6.47"
+   },
+   {
+    "key": "7.63~tao:49",
+    "ref": "7.63",
+    "title": "Deprived Against Its Will",
+    "on": "good to the not good",
+    "href": "https://meditations.windupworkshop.com/#/m/7.63"
+   },
+   {
+    "key": "8.43~tao:49",
+    "ref": "8.43",
+    "title": "With Kindly Eyes",
+    "on": "turning away from no one",
+    "href": "https://meditations.windupworkshop.com/#/m/8.43"
+   },
+   {
+    "key": "8.56~tao:49",
+    "ref": "8.56",
+    "title": "What Chooses in Me",
+    "on": "another’s not-good, and what I am",
+    "href": "https://meditations.windupworkshop.com/#/m/8.56"
+   },
+   {
+    "key": "9.11~tao:49",
+    "ref": "9.11",
+    "title": "Show a Better Way",
+    "on": "kindness to the not good",
+    "href": "https://meditations.windupworkshop.com/#/m/9.11"
+   },
+   {
+    "key": "9.38~tao:49",
+    "ref": "9.38",
+    "title": "The Bad Is There",
+    "on": "the one who is not good",
+    "href": "https://meditations.windupworkshop.com/#/m/9.38"
+   }
+  ],
+  "50": [
+   {
+    "key": "3.3~tao:50",
+    "ref": "3.3",
+    "title": "Step Off the Boat",
+    "on": "going out of life",
+    "href": "https://meditations.windupworkshop.com/#/m/3.3"
+   },
+   {
+    "key": "4.5~tao:50",
+    "ref": "4.5",
+    "title": "A Mystery of Nature",
+    "on": "coming out and going in",
+    "href": "https://meditations.windupworkshop.com/#/m/4.5"
+   },
+   {
+    "key": "6.2~tao:50",
+    "ref": "6.2",
+    "title": "Shivering or Warm",
+    "on": "dying inside the movement of life",
+    "href": "https://meditations.windupworkshop.com/#/m/6.2"
+   },
+   {
+    "key": "6.56~tao:50",
+    "ref": "6.56",
+    "title": "Those I Entered With",
+    "on": "coming in and going out",
+    "href": "https://meditations.windupworkshop.com/#/m/6.56"
+   },
+   {
+    "key": "7.32~tao:50",
+    "ref": "7.32",
+    "title": "Scattering, Quenching, or Migration",
+    "on": "death in a few words, read more than one way",
+    "href": "https://meditations.windupworkshop.com/#/m/7.32"
+   },
+   {
+    "key": "7.46~tao:50",
+    "ref": "7.46",
+    "title": "However Long a Time",
+    "on": "holding life too tight",
+    "href": "https://meditations.windupworkshop.com/#/m/7.46"
+   },
+   {
+    "key": "8.41~tao:50",
+    "ref": "8.41",
+    "title": "A Sphere, Round",
+    "on": "nowhere to strike",
+    "href": "https://meditations.windupworkshop.com/#/m/8.41"
+   },
+   {
+    "key": "8.48~tao:50",
+    "ref": "8.48",
+    "title": "Nothing Stronger to Flee To",
+    "on": "the one who cannot be taken",
+    "href": "https://meditations.windupworkshop.com/#/m/8.48"
+   }
+  ],
+  "51": [
+   {
+    "key": "6.40~tao:51",
+    "ref": "6.40",
+    "title": "The Power Within",
+    "on": "a power that makes things and stays with them",
+    "href": "https://meditations.windupworkshop.com/#/m/6.40"
+   },
+   {
+    "key": "8.33~tao:51",
+    "ref": "8.33",
+    "title": "To Take, to Let Go",
+    "on": "two acts kept apart",
+    "href": "https://meditations.windupworkshop.com/#/m/8.33"
+   }
+  ],
+  "52": [
+   {
+    "key": "4.14~tao:52",
+    "ref": "4.14",
+    "title": "Taken Back Into the Seed",
+    "on": "going back to the source",
+    "href": "https://meditations.windupworkshop.com/#/m/4.14"
+   },
+   {
+    "key": "6.12~tao:52",
+    "ref": "6.12",
+    "title": "A Stepmother and a Mother",
+    "on": "going back to the mother",
+    "href": "https://meditations.windupworkshop.com/#/m/6.12"
+   },
+   {
+    "key": "6.36~tao:52",
+    "ref": "6.36",
+    "title": "A Drop of the World",
+    "on": "going back to the source of all things",
+    "href": "https://meditations.windupworkshop.com/#/m/6.36"
+   },
+   {
+    "key": "7.17~tao:52",
+    "ref": "7.17",
+    "title": "Go the Way You Came",
+    "on": "keeping out what comes in",
+    "href": "https://meditations.windupworkshop.com/#/m/7.17"
+   },
+   {
+    "key": "9.15~tao:52",
+    "ref": "9.15",
+    "title": "Things Outside the Doors",
+    "on": "doors between inside and outside",
+    "href": "https://meditations.windupworkshop.com/#/m/9.15"
+   }
+  ],
+  "53": [
+   {
+    "key": "1.3~tao:53",
+    "ref": "1.3",
+    "title": "Far from the Rich Life",
+    "on": "the life of the rich",
+    "href": "https://meditations.windupworkshop.com/#/m/1.3"
+   },
+   {
+    "key": "4.18~tao:53",
+    "ref": "4.18",
+    "title": "Running on the Line",
+    "on": "the straight way and the side path",
+    "href": "https://meditations.windupworkshop.com/#/m/4.18"
+   },
+   {
+    "key": "4.46~tao:53",
+    "ref": "4.46",
+    "title": "Earth’s Death Is Water",
+    "on": "the road people leave",
+    "href": "https://meditations.windupworkshop.com/#/m/4.46"
+   },
+   {
+    "key": "4.51~tao:53",
+    "ref": "4.51",
+    "title": "The Short Road",
+    "on": "the short road and the shortcut",
+    "href": "https://meditations.windupworkshop.com/#/m/4.51"
+   },
+   {
+    "key": "5.34~tao:53",
+    "ref": "5.34",
+    "title": "A Good Flow, a Good Road",
+    "on": "going by a road",
+    "href": "https://meditations.windupworkshop.com/#/m/5.34"
+   },
+   {
+    "key": "6.22~tao:53",
+    "ref": "6.22",
+    "title": "Not Knowing the Road",
+    "on": "the road and those who leave it",
+    "href": "https://meditations.windupworkshop.com/#/m/6.22"
+   },
+   {
+    "key": "6.34~tao:53",
+    "ref": "6.34",
+    "title": "What Robbers and Tyrants Enjoyed",
+    "on": "the pleasures of robbers and rulers",
+    "href": "https://meditations.windupworkshop.com/#/m/6.34"
+   }
+  ],
+  "54": [
+   {
+    "key": "6.44~tao:54",
+    "ref": "6.44",
+    "title": "Rome, and the World",
+    "on": "widening circles",
+    "href": "https://meditations.windupworkshop.com/#/m/6.44"
+   },
+   {
+    "key": "8.27~tao:54",
+    "ref": "8.27",
+    "title": "Three Ties",
+    "on": "starting from the body",
+    "href": "https://meditations.windupworkshop.com/#/m/8.27"
+   },
+   {
+    "key": "8.37~tao:54",
+    "ref": "8.37",
+    "title": "Gore in a Sack",
+    "on": "offerings that do not stop",
+    "href": "https://meditations.windupworkshop.com/#/m/8.37"
+   }
+  ],
+  "58": [
+   {
+    "key": "4.39~tao:58",
+    "ref": "4.39",
+    "title": "Where the Bad Lives",
+    "on": "good and bad that turn",
+    "href": "https://meditations.windupworkshop.com/#/m/4.39"
+   },
+   {
+    "key": "8.14~tao:58",
+    "ref": "8.14",
+    "title": "What Principles Does This Person Hold?",
+    "on": "people long lost about the good",
+    "href": "https://meditations.windupworkshop.com/#/m/8.14"
+   }
+  ],
+  "59": [
+   {
+    "key": "1.16~tao:59",
+    "ref": "1.16",
+    "title": "The Robe from Lorium",
+    "on": "sparing, and ready early",
+    "href": "https://meditations.windupworkshop.com/#/m/1.16"
+   }
+  ],
+  "60": [
+   {
+    "key": "1.6~tao:60",
+    "ref": "1.6",
+    "title": "Disbelief, and a Hard Bed",
+    "on": "spirits under a ruler",
+    "href": "https://meditations.windupworkshop.com/#/m/1.6"
+   }
+  ],
+  "62": [
+   {
+    "key": "7.70~tao:62",
+    "ref": "7.70",
+    "title": "One of the Worthless",
+    "on": "nothing to throw away",
+    "href": "https://meditations.windupworkshop.com/#/m/7.70"
+   }
+  ],
+  "63": [
+   {
+    "key": "6.6~tao:63",
+    "ref": "6.6",
+    "title": "The Best Way to Defend",
+    "on": "answering a wrong",
+    "href": "https://meditations.windupworkshop.com/#/m/6.6"
+   },
+   {
+    "key": "6.19~tao:63",
+    "ref": "6.19",
+    "title": "Hard, Not Impossible",
+    "on": "treating the hard as hard",
+    "href": "https://meditations.windupworkshop.com/#/m/6.19"
+   },
+   {
+    "key": "6.26~tao:63",
+    "ref": "6.26",
+    "title": "Spelling Out a Name",
+    "on": "great things from small parts",
+    "href": "https://meditations.windupworkshop.com/#/m/6.26"
+   },
+   {
+    "key": "8.8~tao:63",
+    "ref": "8.8",
+    "title": "Reading Is Not Possible",
+    "on": "anger met with care",
+    "href": "https://meditations.windupworkshop.com/#/m/8.8"
+   }
+  ],
+  "64": [
+   {
+    "key": "7.8~tao:64",
+    "ref": "7.8",
+    "title": "Carrying the Same Reason",
+    "on": "meeting the future in the present",
+    "href": "https://meditations.windupworkshop.com/#/m/7.8"
+   },
+   {
+    "key": "8.20~tao:64",
+    "ref": "8.20",
+    "title": "A Ball Thrown Up",
+    "on": "the end weighed as much as the start",
+    "href": "https://meditations.windupworkshop.com/#/m/8.20"
+   },
+   {
+    "key": "8.36~tao:64",
+    "ref": "8.36",
+    "title": "A Boundary Around the Present",
+    "on": "the ground under the foot",
+    "href": "https://meditations.windupworkshop.com/#/m/8.36"
+   }
+  ],
+  "67": [
+   {
+    "key": "7.55~tao:67",
+    "ref": "7.55",
+    "title": "First, Second, Third",
+    "on": "a ranked three",
+    "href": "https://meditations.windupworkshop.com/#/m/7.55"
+   }
+  ],
+  "68": [
+   {
+    "key": "1.1~tao:68",
+    "ref": "1.1",
+    "title": "The Grandfather Without Anger",
+    "on": "the one who is not angry",
+    "href": "https://meditations.windupworkshop.com/#/m/1.1"
+   },
+   {
+    "key": "6.20~tao:68",
+    "ref": "6.20",
+    "title": "Sparring Partners",
+    "on": "fighting without anger",
+    "href": "https://meditations.windupworkshop.com/#/m/6.20"
+   },
+   {
+    "key": "7.5~tao:68",
+    "ref": "7.5",
+    "title": "Does My Thought Suffice?",
+    "on": "the skill of using others",
+    "href": "https://meditations.windupworkshop.com/#/m/7.5"
+   },
+   {
+    "key": "7.52~tao:68",
+    "ref": "7.52",
+    "title": "Better at the Throw",
+    "on": "skill that does not grip",
+    "href": "https://meditations.windupworkshop.com/#/m/7.52"
+   }
+  ],
+  "70": [
+   {
+    "key": "3.16~tao:70",
+    "ref": "3.16",
+    "title": "What Belongs to the Good",
+    "on": "what is held inside, unseen",
+    "href": "https://meditations.windupworkshop.com/#/m/3.16"
+   },
+   {
+    "key": "4.13~tao:70",
+    "ref": "4.13",
+    "title": "Reason Left Unused",
+    "on": "known, and not used",
+    "href": "https://meditations.windupworkshop.com/#/m/4.13"
+   },
+   {
+    "key": "7.15~tao:70",
+    "ref": "7.15",
+    "title": "An Emerald Keeps Its Color",
+    "on": "a gem that needs no one",
+    "href": "https://meditations.windupworkshop.com/#/m/7.15"
+   },
+   {
+    "key": "7.67~tao:70",
+    "ref": "7.67",
+    "title": "Divine and Unknown",
+    "on": "worth that is not seen",
+    "href": "https://meditations.windupworkshop.com/#/m/7.67"
+   }
+  ],
+  "71": [
+   {
+    "key": "6.21~tao:71",
+    "ref": "6.21",
+    "title": "Glad to Be Shown Wrong",
+    "on": "knowing what you do not know",
+    "href": "https://meditations.windupworkshop.com/#/m/6.21"
+   },
+   {
+    "key": "7.71~tao:71",
+    "ref": "7.71",
+    "title": "Which Badness to Flee",
+    "on": "one’s own sickness first",
+    "href": "https://meditations.windupworkshop.com/#/m/7.71"
+   },
+   {
+    "key": "8.13~tao:71",
+    "ref": "8.13",
+    "title": "On Every Impression",
+    "on": "catching the mind as it claims",
+    "href": "https://meditations.windupworkshop.com/#/m/8.13"
+   },
+   {
+    "key": "9.2~tao:71",
+    "ref": "9.2",
+    "title": "The Second Voyage",
+    "on": "a sickness of the mind",
+    "href": "https://meditations.windupworkshop.com/#/m/9.2"
+   }
+  ],
+  "74": [
+   {
+    "key": "6.33~tao:74",
+    "ref": "6.33",
+    "title": "The Foot’s Work",
+    "on": "the hand and its own work",
+    "href": "https://meditations.windupworkshop.com/#/m/6.33"
+   },
+   {
+    "key": "11.3~tao:74",
+    "ref": "11.3",
+    "title": "Ready, Without Tragedy",
+    "on": "people who do not fear death",
+    "href": "https://meditations.windupworkshop.com/#/m/11.3"
+   }
+  ],
+  "76": [
+   {
+    "key": "7.24~tao:76",
+    "ref": "7.24",
+    "title": "A Face Put Out",
+    "on": "what has hardened belongs with death",
+    "href": "https://meditations.windupworkshop.com/#/m/7.24"
+   },
+   {
+    "key": "9.21~tao:76",
+    "ref": "9.21",
+    "title": "A Kind of Death",
+    "on": "living and dying in one life",
+    "href": "https://meditations.windupworkshop.com/#/m/9.21"
+   }
+  ],
+  "77": [
+   {
+    "key": "7.73~tao:77",
+    "ref": "7.73",
+    "title": "A Third Thing",
+    "on": "no wish to show worth",
+    "href": "https://meditations.windupworkshop.com/#/m/7.73"
+   },
+   {
+    "key": "9.17~tao:77",
+    "ref": "9.17",
+    "title": "A Stone Thrown Up",
+    "on": "high and low",
+    "href": "https://meditations.windupworkshop.com/#/m/9.17"
+   }
+  ],
+  "78": [
+   {
+    "key": "4.49~tao:78",
+    "ref": "4.49",
+    "title": "Like the Headland",
+    "on": "water and the hard thing",
+    "href": "https://meditations.windupworkshop.com/#/m/4.49"
+   },
+   {
+    "key": "7.36~tao:78",
+    "ref": "7.36",
+    "title": "Do Well, Hear Badly",
+    "on": "the ruler and the dirt",
+    "href": "https://meditations.windupworkshop.com/#/m/7.36"
+   }
+  ],
+  "79": [
+   {
+    "key": "5.25~tao:79",
+    "ref": "5.25",
+    "title": "They Will See to It",
+    "on": "a wrong left with its owner",
+    "href": "https://meditations.windupworkshop.com/#/m/5.25"
+   },
+   {
+    "key": "7.26~tao:79",
+    "ref": "7.26",
+    "title": "What They Took to Be Good",
+    "on": "no claim pressed on the one who wronged you",
+    "href": "https://meditations.windupworkshop.com/#/m/7.26"
+   },
+   {
+    "key": "7.42~tao:79",
+    "ref": "7.42",
+    "title": "The Right on My Side",
+    "on": "what stands with the one who acts well",
+    "href": "https://meditations.windupworkshop.com/#/m/7.42"
+   },
+   {
+    "key": "9.20~tao:79",
+    "ref": "9.20",
+    "title": "Leave It There",
+    "on": "not holding a wrong against anyone",
+    "href": "https://meditations.windupworkshop.com/#/m/9.20"
+   },
+   {
+    "key": "9.27~tao:79",
+    "ref": "9.27",
+    "title": "Go In to Their Little Souls",
+    "on": "goodwill that keeps no score",
+    "href": "https://meditations.windupworkshop.com/#/m/9.27"
+   },
+   {
+    "key": "9.42~tao:79",
+    "ref": "9.42",
+    "title": "The Eye Asks No Pay",
+    "on": "giving without a claim",
+    "href": "https://meditations.windupworkshop.com/#/m/9.42"
+   }
+  ],
+  "80": [
+   {
+    "key": "4.31~tao:80",
+    "ref": "4.31",
+    "title": "Love the Small Craft",
+    "on": "a small life loved as it is",
+    "href": "https://meditations.windupworkshop.com/#/m/4.31"
+   }
+  ],
+  "81": [
+   {
+    "key": "1.7~tao:81",
+    "ref": "1.7",
+    "title": "Rusticus and the Cure for Display",
+    "on": "against fine words and argument",
+    "href": "https://meditations.windupworkshop.com/#/m/1.7"
+   },
+   {
+    "key": "6.1~tao:81",
+    "ref": "6.1",
+    "title": "A Substance Ready to Obey",
+    "on": "what governs does no harm",
+    "href": "https://meditations.windupworkshop.com/#/m/6.1"
+   },
+   {
+    "key": "6.45~tao:81",
+    "ref": "6.45",
+    "title": "Of Advantage to the Whole",
+    "on": "what helps others helps oneself",
+    "href": "https://meditations.windupworkshop.com/#/m/6.45"
+   },
+   {
+    "key": "7.74~tao:81",
+    "ref": "7.74",
+    "title": "No One Tires of Benefit",
+    "on": "the giver has more",
+    "href": "https://meditations.windupworkshop.com/#/m/7.74"
+   }
+  ]
+ }
+}

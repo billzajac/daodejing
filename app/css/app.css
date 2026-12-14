@@ -866,3 +866,17 @@ body:has(.listen-row.active) .back-chip, body:has(#toast:not([hidden])) .back-ch
 html:has(.jb) { scroll-padding-top: calc(1rem + var(--tap) + 1px + 4.5rem); }
 .jb .entries { margin: 0; }
 .jb .jb-list > .entry:first-child { border-top: 0; }
+
+/* In Meditations (chapters of Marcus Aurelius that share a thought) */
+.parallels { margin: 1.5rem 0; }
+.par-list { list-style: none; padding: 0; margin: .4rem 0; }
+.par-list li { border-left: 2px solid var(--rule); padding: .1rem 0 .1rem .8rem; margin: .3rem 0; display: flex; flex-direction: column; justify-content: center; min-height: var(--tap); }
+.par-link { display: inline-flex; align-items: center; gap: .1rem; min-height: var(--tap); color: var(--ink); overflow-wrap: anywhere; }
+.par-ref { font-variant-numeric: tabular-nums; color: var(--seal); margin-right: .3rem; }
+.par-on { margin-top: -.5rem; padding-bottom: .4rem; }
+.par-more > summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; color: var(--ink-2); }
+.par-credit a { display: inline-block; min-height: 0; }
+.par-more > summary { list-style: none; gap: .4rem; }
+.par-more > summary::-webkit-details-marker { display: none; }
+.par-more > summary::before { content: '▸'; display: inline-block; transition: transform .15s; }
+.par-more[open] > summary::before { transform: rotate(90deg); }

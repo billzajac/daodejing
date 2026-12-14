@@ -104,7 +104,7 @@ function libraryLinks() {
     h('h2', { id: 's-library', text: 'Part of the Library' }),
     h('p', {}, 'This app is one book in ', out('https://library.windupworkshop.com/', 'the Library'),
       ': old texts, read slowly. Each book has its own website, built the same way. You read the original text beside a new English translation. Tap an underlined phrase for a note on the Chinese. Nothing to install, and no account is needed.'),
-    h('p', {}, 'The ', out('https://yijing.windupworkshop.com/', 'Yi Jing'), ', the Book of Changes, is open beside this one. Meditations by Marcus Aurelius comes next. ',
+    h('p', {}, 'The ', out('https://yijing.windupworkshop.com/', 'Yi Jing'), ', the Book of Changes, is open beside this one. ', out('https://meditations.windupworkshop.com/', 'Meditations'), ' by Marcus Aurelius is open too. ',
       out('https://library.windupworkshop.com/atlas/?text=tao', 'The Atlas'), ' shows how and why the books were written as they are. It has a map, the powers of each age, the characters from oracle bone to brush, the readers, works paired with the passages, and the art.'));
 }
 const NAME = [['道', 'dào', 'way'], ['德', 'dé', 'power, virtue'], ['經', 'jīng', 'warp; classic']];

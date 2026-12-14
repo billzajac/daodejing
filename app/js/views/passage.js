@@ -1,7 +1,8 @@
 // One passage: rendering with notes, the Chinese column, lenses, plate, Legge, journal.
 import { h, fill, tetragram, lineNames, fmtDate, toast, keepAboveKeyboard } from '../ui.js';
 import { linesFor } from '../draw.js';
-import { getPassage, getLexicon, getArt, getEchoes, getWing, getCulture } from '../data.js';
+import { getPassage, getLexicon, getArt, getEchoes, getWing, getCulture, getParallels } from '../data.js';
+import { parallelsSection } from '../parallels.js';
 import { openSheet, closeAll, sheetOpen } from '../sheet.js';
 import { rich, openChar, hanify, linkRefs, openNote } from '../notes.js';
 import { isHan, passageChars, segmentsFor, plainLine, wordsOf, zhClauses, CLAUSE_END } from '../markup.js';
@@ -85,7 +86,7 @@ function linkedItemOpener(n, item, drawId) {
 
 export async function passageView(n, drawId, item = null) {
   if (!(n >= 1 && n <= 81)) return h('p', { text: 'There are 81 passages.' });
-  const [{ text, rich: p }, lex, art, echoes, wing, culture] = await Promise.all([getPassage(n), getLexicon(), getArt(), getEchoes(), getWing(), getCulture()]);
+  const [{ text, rich: p }, lex, art, echoes, wing, culture, parallels] = await Promise.all([getPassage(n), getLexicon(), getArt(), getEchoes(), getWing(), getCulture(), getParallels()]);
   const ctx = { notes: p?.notes || {} };
   const lines = linesFor(n);
   const draw = drawId ? state.journal.draws.find((d) => d.id === drawId) : null;
@@ -354,6 +355,10 @@ export async function passageView(n, drawId, item = null) {
   // Echoes from other classics
   const echoBox = echoSection(n, echoes, ctx);
   if (echoBox) { echoBox.dataset.mark = 'sec:echoes'; root.append(echoBox); }
+
+  // Chapters of Marcus Aurelius' Meditations that share a thought (data written by the Meditations app)
+  const parBox = parallelsSection(n, parallels);
+  if (parBox) { parBox.dataset.mark = 'sec:parallels'; root.append(parBox); }
 
   // Songs, films, books, shows: the passage in modern culture
   const cultureBox = cultureSection(n, culture);

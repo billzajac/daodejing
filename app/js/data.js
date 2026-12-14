@@ -21,6 +21,7 @@ export const getEchoes = () => json('data/echoes.json').catch(() => ({ passages:
 export const getGlossary = () => json('data/glossary.json').catch(() => ({}));
 export const getWing = () => json('data/wing.json').catch(() => ({ passages: {} }));
 export const getCulture = () => json('data/culture.json').catch(() => ({ passages: {} }));
+export const getParallels = () => json('data/parallels-meditations.json').catch(() => ({ units: {} }));
 export const getMap = () => json('data/map.json');
 export const getRareGlyphs = () => json('data/rare-glyphs.json').catch(() => ({}));
 export const getIndex = () => json('data/index.json').catch(() => ({ passages: {} }));
