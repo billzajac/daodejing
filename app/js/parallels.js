@@ -3,6 +3,8 @@
 import { h } from './ui.js';
 
 export const SHOWN = 5;
+// The only origin a link may point to. The data file's source.origin must equal it.
+export const ORIGIN = 'https://meditations.windupworkshop.com';
 const LICENCE = 'https://creativecommons.org/licenses/by-sa/4.0/';
 
 /** One link: the chapter (ref and title) opens the Meditations app; the phrase says what the texts share. */
@@ -15,8 +17,10 @@ function item(p) {
 
 /** The section for passage n, or null when there is nothing (no file, no links, or a bad shape). */
 export function parallelsSection(n, data) {
-  const raw = data?.units?.[n];
-  const list = (Array.isArray(raw) ? raw : []).filter((p) => p && typeof p.href === 'string' && /^https:\/\//.test(p.href) && p.ref && p.title);
+  const raw = data?.source?.origin === ORIGIN ? data?.units?.[n] : null;
+  const prefix = `${ORIGIN}/#/m/`;
+  const text = (v) => typeof v === 'string' && v.trim() !== '';
+  const list = (Array.isArray(raw) ? raw : []).filter((p) => p && text(p.ref) && text(p.title) && typeof p.href === 'string' && p.href.startsWith(prefix));
   if (!list.length) return null;
   const rest = list.slice(SHOWN);
   return h('section', { class: 'parallels', 'aria-label': 'In Meditations' },
@@ -24,7 +28,7 @@ export function parallelsSection(n, data) {
     h('p', { class: 'muted small', text: 'Chapters of Marcus Aurelius’ Meditations that share a thought with this passage.' }),
     h('ul', { class: 'par-list' }, list.slice(0, SHOWN).map(item)),
     rest.length ? h('details', { class: 'par-more' },
-      h('summary', { text: `${rest.length} more` }),
+      h('summary', { text: `${rest.length} more in Meditations` }),
       h('ul', { class: 'par-list' }, rest.map(item))) : null,
     h('p', { class: 'muted small par-credit' }, 'From the Meditations app’s notes. ',
       h('a', { href: LICENCE, rel: 'noopener noreferrer', text: 'CC BY-SA 4.0' }), '.'));
