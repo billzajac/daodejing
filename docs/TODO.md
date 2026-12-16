@@ -3,7 +3,7 @@
 ## Use the core Chinese column
 
 The vertical column now lives in the book-of-changes core: `app/js/core/column.js` and `app/css/column.css`
-(commit 50701d3). Diamond Sutra uses byte copies of them. Tao still builds its own column in
+(commit 7e80fef). Diamond Sutra uses byte copies of them. Tao still builds its own column in
 `app/js/views/passage.js` (about lines 150 to 300) with the CSS in `app/css/app.css` (`.column`, `.han`,
 `.col-more`, `.col-layout`).
 
