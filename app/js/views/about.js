@@ -47,7 +47,7 @@ export async function aboutView(section) {
   scrollToSection(section); // runs after route() attaches the page
   return linkRefsIn(h('section', { class: 'about' },
     h('h1', { text: 'About' }),
-    h('p', { class: 'lead', text: 'This is an interactive tool for exploring the Tao Te Ching. It offers a way to meet the text one passage at a time: by chance, slowly, with room to write. Below: where the text came from, who has used it and why, and how you might use it and this tool today.' }),
+    h('p', { class: 'lead', text: 'This is an interactive tool for exploring the Daodejing. It offers a way to meet the text one passage at a time: by chance, slowly, with room to write. Below: where the text came from, who has used it and why, and how you might use it and this tool today.' }),
     libraryLinks(),
 
     history(map),
@@ -138,7 +138,7 @@ function history(map) {
     h('p', {}, 'The book has two parts, named after their first lines. The Dao part, ', zh('道經'), ' (chapters 1–37), opens ', zh('道可道'), '. The De part, ', zh('德經'), ' (chapters 38–81), opens ', zh('上德不德'), ', “the highest de is not de”. So the title simply names the two parts and calls them a classic: “The Classic of the Way and its Power”. The two silk copies from Mawangdui are the oldest nearly complete copies, and in both the De part comes first. ', more('daojing', 'Dao part'), ' ', more('dejing', 'De part'), ' ', more('mawangdui', 'Mawangdui')),
     figure('laozi-ox-zhanglu', 'Laozi Riding an Ox, by Zhang Lu (Ming dynasty, early 1500s): the “Old Master” of the book’s first title.'),
     h('p', {}, 'For its first centuries the book had no grand title. People called it the Laozi, “the Old Master”, after its supposed author: ', zh('老'), ' is old, and ', zh('子'), ', a child, is also a title of respect for a teacher. The title with ', zh('經'), ' is traditionally traced to the Han dynasty (206 BCE–220 CE), when the court began to treat the book as a classic. ', more('laozi', 'Laozi')),
-    h('p', {}, '“Tao Te Ching” and “Daodejing” are one name in two spellings. “Tao Te Ching” is the older Wade–Giles spelling, in which T stands for a sound close to English d. “Daodejing” is pinyin, the spelling China adopted in 1958. The notes on this site use pinyin. ', more('daodejing', 'Daodejing')),
+    h('p', {}, '“Daodejing” and “Tao Te Ching” are one name in two spellings. “Daodejing” is pinyin, the spelling China adopted in 1958. “Tao Te Ching” is the older Wade–Giles spelling, in which T stands for a sound close to English d. This site uses pinyin. ', more('daodejing', 'Daodejing')),
     h('p', {}, 'You will meet other spellings too. For ', zh('老子'), ': Lao Tzu, Lao-tse, Laotse, Lao Tse, Lao Tsu. For ', zh('道德經'), ': Tâo Teh King (Legge’s 1891 title), Tao Te King (common in German and many French books), Tao-tö king (also French), Dao De Jing. They come from different ways of writing Chinese sounds in the Latin alphabet, and from different languages’ habits. All of them name the same figure and the same book.'),
 
     h('h2', { id: 's-text', text: 'The text' }),

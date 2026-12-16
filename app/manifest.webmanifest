@@ -1,7 +1,7 @@
 {
-  "name": "Tao Te Ching · Tao of Power",
+  "name": "Daodejing · Tao of Power",
   "short_name": "Tao",
-  "description": "An interactive tool for exploring the Tao Te Ching: draw a passage, read it slowly, write what arises.",
+  "description": "An interactive tool for exploring the Daodejing (also spelled Tao Te Ching): draw a passage, read it slowly, write what arises.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

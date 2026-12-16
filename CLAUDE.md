@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Tao Te Ching · Tao of Power: an interactive tool for exploring the Tao Te Ching
-(Daodejing). A reader draws one of 81 passages with a virtual 64-stick method,
+Daodejing · Tao of Power: an interactive tool for exploring the Daodejing
+(also spelled Tao Te Ching). A reader draws one of 81 passages with a virtual 64-stick method,
 reads a new English rendering with tap-to-open notes on the Chinese, answers
 questions, and writes a journal. Live at https://tao.windupworkshop.com (Cloudflare).
 The main user reads on a phone, in the Brave browser. Test at phone width.
@@ -15,7 +15,8 @@ npm run check        # content check + copyright guard + art check
 node scripts/check-content.mjs --all   # also requires all 81 passage files
 npm run precache     # rewrite the service-worker file list and version in app/sw.js
 npm run build        # merge lexicon, build text/index/strokes, then precache
-npm run deploy       # build + check + wrangler deploy (Worker + assets; needs Cloudflare login)
+npm run deploy       # build + check + wrangler deploy (Worker + assets; needs Cloudflare login),
+                     # then the dao.windupworkshop.com redirect (wrangler.dao.jsonc, worker/dao.js)
 npm run dev          # wrangler dev on http://localhost:8787 with local D1 (Worker + passkey sync; vars in .dev.vars)
 scripts/analytics.sh 7   # usage report from D1 (last 7 days)
 ```

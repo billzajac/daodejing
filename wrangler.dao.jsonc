@@ -1,0 +1,13 @@
+{
+  // dao.windupworkshop.com redirects to the app (worker/dao.js). It has no assets and no bindings, so it runs
+  // for every request and serves nothing itself. Deploy: npx wrangler deploy -c wrangler.dao.jsonc
+  "name": "tao-dao-redirect",
+  "account_id": "cb08826ea543ac8c950a73d3a0b982b2",
+  "compatibility_date": "2026-11-01",
+  "main": "worker/dao.js",
+  "routes": [
+    { "pattern": "dao.windupworkshop.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}

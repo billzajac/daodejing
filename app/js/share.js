@@ -6,7 +6,7 @@ import { mountShareMenu } from './share-menu.js';
 
 export { installMode } from './share-menu.js';
 
-const SITE = 'Tao Te Ching · Tao of Power';
+const SITE = 'Daodejing · Tao of Power';
 
 /** What to share for a page. A passage link drops the private draw id (?d=…). */
 export function shareTarget(href) {
@@ -15,15 +15,15 @@ export function shareTarget(href) {
   const m = hash.match(/^#\/p\/(\d{1,2})/);
   u.hash = m ? `#/p/${m[1]}` : hash;
   const url = u.hash === '#/' ? `${u.origin}${u.pathname}` : u.href;
-  const title = m ? `Tao Te Ching, passage ${m[1]}` : SITE;
+  const title = m ? `Daodejing, passage ${m[1]}` : SITE;
   const text = m
-    ? `Passage ${m[1]} of the Tao Te Ching, with notes on the Chinese.`
-    : 'Draw a passage of the Tao Te Ching, read it slowly, and write what arises.';
+    ? `Passage ${m[1]} of the Daodejing, with notes on the Chinese.`
+    : 'Draw a passage of the Daodejing, read it slowly, and write what arises.';
   return { title, text, url, path: m ? `/p/${m[1]}` : (hash.slice(1).split('?')[0] || '/') };
 }
 
 const b = (t) => h('b', { text: t });
-const after = () => h('p', {}, 'The icon opens the Tao Te Ching full screen, and it works offline. It keeps its own journal: on the Journal page there, tap ', b('Turn on sync'), ', then ', b('Sign in with passkey'), '.');
+const after = () => h('p', {}, 'The icon opens the Daodejing full screen, and it works offline. It keeps its own journal: on the Journal page there, tap ', b('Turn on sync'), ', then ', b('Sign in with passkey'), '.');
 
 /** Put the Share button in its slot in the top bar. Call once, early, so the browser's install offer is not lost. */
 export function initShare() {

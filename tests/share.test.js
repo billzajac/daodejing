@@ -12,7 +12,7 @@ test('shareTarget: home shares the bare site URL', () => {
 test('shareTarget: a passage link drops the private draw id', () => {
   const t = shareTarget('https://tao.windupworkshop.com/#/p/59?d=abc-123');
   assert.equal(t.url, 'https://tao.windupworkshop.com/#/p/59');
-  assert.equal(t.title, 'Tao Te Ching, passage 59');
+  assert.equal(t.title, 'Daodejing, passage 59');
   assert.equal(t.path, '/p/59');
 });
 
