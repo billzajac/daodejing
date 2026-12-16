@@ -28,7 +28,7 @@ function readJsonc(url) {
 
 const cfg = () => readJsonc(new URL('../wrangler.jsonc', import.meta.url));
 
-const current = 'https://tao.windupworkshop.com';
+const current = 'https://dao.windupworkshop.com';
 const other = 'https://other.example';
 const local = 'http://localhost:8787';
 const schema = new URL('../worker/sync-schema.sql', import.meta.url).pathname;

@@ -52,4 +52,4 @@ jobs:
             exit 0
           fi
           npx wrangler deploy
-          npx wrangler deploy -c wrangler.dao.jsonc
+          npx wrangler deploy -c wrangler.tao.jsonc

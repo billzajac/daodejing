@@ -1,0 +1,13 @@
+{
+  // tao.windupworkshop.com, the app's first address, sends readers to dao.windupworkshop.com (worker/old-address.js).
+  // It has no assets and no bindings, so it runs for every request. Deploy: npx wrangler deploy -c wrangler.tao.jsonc
+  "name": "tao-old-address",
+  "account_id": "cb08826ea543ac8c950a73d3a0b982b2",
+  "compatibility_date": "2026-11-01",
+  "main": "worker/old-address.js",
+  "routes": [
+    { "pattern": "tao.windupworkshop.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}

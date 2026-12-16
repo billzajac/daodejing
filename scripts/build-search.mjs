@@ -69,7 +69,7 @@ const passageHref = (d) => {
   const n = d.type === 'echo' || d.type === 'wing' ? d.key[0] : d.passages[0];
   return ITEM_ID[d.type] ? `#/p/${n}?${passageItemQuery({ kind: d.type, id: String(ITEM_ID[d.type](d.key)) })}` : `#/p/${n}`;
 };
-const BOOK = { id: 'tao', title: 'Daodejing', origin: 'https://tao.windupworkshop.com' };
+const BOOK = { id: 'tao', title: 'Daodejing', origin: 'https://dao.windupworkshop.com' };
 
 // The doc count that index.json was written with, read back from the file.
 export const indexCount = (out) => JSON.parse(readFileSync(new URL('index.json', out), 'utf8')).count;
