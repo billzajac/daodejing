@@ -58,7 +58,10 @@ export function receiveMove({ win, state, change, gate, journal, storage, toast,
     const report = () => {
       const entries = incoming?.entries.length || 0, draws = incoming?.draws?.length || 0;
       opener.postMessage({ type: 'tao-move-done', entries, draws, drafts: written, failed }, OLD);
-      toast(`Your journal is here: ${entries} ${entries === 1 ? 'entry' : 'entries'} and ${draws} ${draws === 1 ? 'draw' : 'draws'} from the old address.`, { ms: 8000 });
+      const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
+      const parts = [entries && n(entries, 'entry', 'entries'), draws && n(draws, 'draw', 'draws'), written && n(written, 'draft', 'drafts')].filter(Boolean);
+      toast(parts.length ? `Your journal is here: ${parts.join(', ').replace(/, ([^,]*)$/, ' and $1')} from the old address.`
+        : 'Your journal is here. Nothing new came from the old address.', { ms: 8000 });
       end();
     };
     // Drafts and the report wait for the same gate as the journal, so "done" is said only once all is written.

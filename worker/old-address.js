@@ -113,16 +113,17 @@ let journal = null;
 try { journal = JSON.parse(raw); } catch { /* not readable: offer the file */ }
 const entries = Array.isArray(journal?.entries) ? journal.entries.length : 0;
 const draws = Array.isArray(journal?.draws) ? journal.draws.length : 0;
-const kept = Object.keys(drafts).length;
+// A passage draft and its question draft (tao.draft.08, tao.draftq.08) are one draft.
+const kept = new Set(Object.keys(drafts).map((k) => k.replace(/^tao\\.draftq\\./, 'tao.draft.'))).size;
 const deletions = Array.isArray(journal?.tombstones) ? journal.tombstones.length : 0;
 let synced = false;
 try { synced = !!localStorage.getItem('tao.sync'); } catch {}
 // The same journal brought once already goes on at once; a journal that changed since is offered again.
 const sign = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return String(h >>> 0); };
-const print = sign((raw || '') + JSON.stringify(drafts) + (snapshot || ''));
+const print = sign((raw || '') + JSON.stringify(Object.keys(drafts).sort().map((k) => [k, drafts[k]])) + (snapshot || ''));
 let brought = null;
 try { brought = localStorage.getItem(MOVED); } catch {}
-const unreadable = raw != null && !journal;
+const unreadable = raw != null && !Array.isArray(journal?.entries);
 // ?stay shows this page even after the journal was brought, to bring it again or save the file.
 const stay = new URLSearchParams(location.search).has('stay');
 if ((!entries && !draws && !kept && !deletions && !snapshot && !unreadable && !synced) || (brought === print && !stay)) location.replace(there);
@@ -146,7 +147,8 @@ function show() {
   $('sync').hidden = !synced;
   // Drafts are not part of a journal file: they show here, to copy by hand if the hand-over does not work.
   if (kept) {
-    for (const text of Object.values(drafts)) {
+    for (const [k, text] of Object.entries(drafts)) {
+      if (k.startsWith('tao.draftq.')) continue; // the question it answers, not text
       const pre = document.createElement('pre');
       pre.textContent = text;
       $('draftlist').append(pre);
@@ -191,15 +193,27 @@ addEventListener('message', (e) => {
   }
 });
 
-function save() {
+async function save() {
   const d = new Date(), p = (x) => String(x).padStart(2, '0');
-  const url = URL.createObjectURL(new Blob([raw || ''], { type: 'application/json' }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: 'tao-journal-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '.json' });
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-  status('Saved. At the new address, open the Journal page and choose Import.');
+  const name = 'tao-journal-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '.json';
+  const blob = new Blob([raw || ''], { type: 'application/json' });
+  // An app on the home screen may not download: its share sheet can save the file (as the app's Export does).
+  const file = typeof File === 'function' ? new File([blob], name, { type: 'application/json' }) : null;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  try {
+    if (file && standalone && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: 'Tao journal' });
+    else {
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement('a'), { href: url, download: name });
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+    status('Saved. At the new address, open the Journal page and choose Import.');
+  } catch (e) {
+    if (e?.name !== 'AbortError') status('The file was not saved: ' + (e?.message || e));
+  }
 }
 `;
 
@@ -222,7 +236,9 @@ export default {
     return new Response(null, {
       status: 301,
       // Not kept by the browser: the same URL is the moving page when a page asks for it.
-      headers: { location: TARGET + url.pathname + url.search, 'cache-control': 'no-store', vary: 'Sec-Fetch-Dest, Accept' },
+      // A stale Library page may still ask here for /data/search/*: the redirect carries CORS too.
+      headers: { location: TARGET + url.pathname + url.search, 'cache-control': 'no-store', vary: 'Sec-Fetch-Dest, Accept',
+        'access-control-allow-origin': '*' },
     });
   },
 };

@@ -253,7 +253,7 @@ route();
 if (location.hash === '#/moved') {
   receiveMove({
     win: window, state, change: state.editor(), gate: (fn) => syncer.gate(fn), journal: journalStore,
-    storage: lsProxy, toast, finish: () => location.replace('#/journal'),
+    storage: lsProxy, toast, finish: () => { if (location.hash === '#/moved') location.replace('#/journal'); }, // not if the reader moved on
   });
 }
 

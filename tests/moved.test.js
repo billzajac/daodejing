@@ -46,7 +46,7 @@ test('it says ready to the old origin, merges a journal from there, adds missing
   s.send({ origin: OLD, source: s.opener, data: { type: 'tao-move', journal: J([entry('y', 'again')]) } });
   assert.equal(s.state.journal.entries.length, 2);
   assert.equal(s.done(), 1);
-  assert.match(s.toasts[0], /1 entry and 0 draws/);
+  assert.match(s.toasts[0], /1 entry and 2 drafts/);
 });
 
 test('a journal that does not validate changes nothing and reports why', () => {

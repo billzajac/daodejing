@@ -4,7 +4,9 @@ Daodejing · Tao of Power: an interactive tool for exploring the Daodejing
 (also spelled Tao Te Ching). A reader draws one of 81 passages with a virtual 64-stick method,
 reads a new English rendering with tap-to-open notes on the Chinese, answers
 questions, and writes a journal. Live at https://dao.windupworkshop.com (Cloudflare). Its first address, tao.windupworkshop.com, sends
-readers there (`worker/old-address.js`: a 301, and a last service worker at `/sw.js` that retires the old copy).
+readers there (`worker/old-address.js`): a page that offers to bring a journal kept at the old address (to
+`#/moved` here, `app/js/moved.js`, by postMessage), a last service worker at `/sw.js` that retires the old copy
+once its tabs close, and a 301 for everything else. Deploy order for a domain change: see `wrangler.tao.jsonc`.
 The main user reads on a phone, in the Brave browser. Test at phone width.
 
 ## Commands
