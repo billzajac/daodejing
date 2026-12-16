@@ -9,18 +9,22 @@
 //   offers the journal as a file, for the Journal page's Import.
 // - /sw.js is a last service worker. A reader who opened the app here has a service worker that serves every
 //   page from its cache and never reaches this Worker; the browser checks /sw.js without that cache. The last
-//   one clears the caches, unregisters itself, and reloads each open tab, which then gets the page above.
+//   one clears the caches and unregisters itself. The next load of a tab gets the page above.
+// Every way on to the new address carries a "moved" query: until 2026-12-17 a browser may keep dao's old
+// 301 back to here (cached for a day), and that kept redirect matches only the URL without it. The app
+// removes the query when it starts.
 // - Every other request gets a 301 to the same path and query at the new address.
 export const TARGET = 'https://dao.windupworkshop.com';
 
-export const RETIRE = `// The app moved to ${TARGET}. This service worker clears the old copy and reloads each tab from the network.
-self.addEventListener('install', () => self.skipWaiting());
+export const RETIRE = `// The app moved to ${TARGET}. This service worker clears the old copy. It has no fetch handler, so every
+// request after it goes to the network, where the old address shows the moving page.
+// No skipWaiting(): with it, the browser holds every new page load until the old worker is idle, and an open
+// request (a passage's audio) can keep it busy, so a reload hangs. This one takes over once the old tabs close.
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    for (const key of await caches.keys()) await caches.delete(key);
-    await self.registration.unregister();
-    for (const client of await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
-      client.navigate(client.url).catch(() => {});
+    for (const key of await caches.keys().catch(() => [])) await caches.delete(key).catch(() => {});
+    // No clients.claim(): a tab in use keeps its page and its unsaved text. Its next load gets the moving page.
+    self.registration.unregister().catch(() => {});
   })());
 });
 `;
@@ -45,11 +49,16 @@ export const MOVED_PAGE = `<!DOCTYPE html>
     <p id="holds"></p>
     <p>A browser keeps each address’s saved data apart, so your journal does not follow by itself. Bring it now:
       it merges with any journal you have at the new address, and nothing is removed here.</p>
-    <p><button id="bring" class="primary" type="button">Bring my journal</button></p>
+    <p><button id="bring" class="primary" type="button">Bring my journal</button> <span class="note">It opens the new address in a new tab.</span></p>
     <p id="status" role="status" aria-live="polite"></p>
-    <p>If you used sync, turn it on again at the new address. A passkey works only on the address where you made it.</p>
+    <p id="sync" hidden>You used sync here. A passkey works only on the address where you made it, so at the new
+      address turn sync on again with a new passkey. The journal this browser holds goes with you now.</p>
     <p class="quiet"><button id="file" type="button">Save it as a file</button>
       <a id="without" href="${TARGET}/">Go without it</a></p>
+    <details id="drafts" hidden>
+      <summary>Your unsaved drafts, to copy by hand</summary>
+      <div id="draftlist"></div>
+    </details>
   </section>
 </main>
 </body>
@@ -72,25 +81,32 @@ button.primary { background: var(--seal); border-color: var(--seal); color: var(
 button:disabled { opacity: 0.6; cursor: default; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--seal); outline-offset: 2px; }
 .quiet { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; color: var(--ink-2); }
-#status:empty { display: none; }
+#status:empty { margin: 0; }
+pre { white-space: pre-wrap; font: inherit; background: color-mix(in srgb, var(--ink) 6%, transparent); padding: 0.6rem 0.8rem;
+  border-radius: 6px; user-select: text; }
+summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.note { color: var(--ink-2); font-size: 1rem; }
 `;
 
 export const MOVED_SCRIPT = `// The app moved to ${TARGET}. Bring this browser's journal there (worker/old-address.js, app/js/moved.js).
 const TARGET = ${JSON.stringify(TARGET)};
-const KEY = 'tao.journal.v1', MOVED = 'tao.moved';
-// Until 2026-12-17 a browser may keep dao's old redirect back to here (a day's cache): a second visit within
-// a few seconds goes on with a query that the kept redirect does not match.
-let back = false;
-try { back = Date.now() - Number(sessionStorage.getItem('tao.left')) < 8000; sessionStorage.setItem('tao.left', String(Date.now())); } catch {}
-const there = TARGET + location.pathname + (back ? (location.search ? location.search + '&' : '?') + 'moved' : location.search) + location.hash;
+const KEY = 'tao.journal.v1', SNAPSHOT = 'tao.journal.snapshot', MOVED = 'tao.moved';
+// The "moved" query: the browser's kept 301 from dao back to here (until 2026-12-17) does not match it.
+const at = (path, hash) => {
+  const q = new URLSearchParams(location.search);
+  q.set('moved', String(Date.now()));
+  return TARGET + path + '?' + q + hash;
+};
+const there = at(location.pathname, location.hash);
 const $ = (id) => document.getElementById(id);
-let raw = null;
-const drafts = {};
+let raw = null, snapshot = null;
+const drafts = {}; // every key the app writes drafts under: passages, questions, margin notes
 try {
   raw = localStorage.getItem(KEY);
+  snapshot = localStorage.getItem(SNAPSHOT);
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k && /^tao\\.draft[a-z]*\\.\\d{2}$/.test(k) && localStorage.getItem(k)) drafts[k] = localStorage.getItem(k);
+    if (k && k.startsWith('tao.draft') && localStorage.getItem(k)) drafts[k] = localStorage.getItem(k);
   }
 } catch { /* storage blocked: nothing can be read, so nothing to bring */ }
 let journal = null;
@@ -98,23 +114,46 @@ try { journal = JSON.parse(raw); } catch { /* not readable: offer the file */ }
 const entries = Array.isArray(journal?.entries) ? journal.entries.length : 0;
 const draws = Array.isArray(journal?.draws) ? journal.draws.length : 0;
 const kept = Object.keys(drafts).length;
+const deletions = Array.isArray(journal?.tombstones) ? journal.tombstones.length : 0;
+let synced = false;
+try { synced = !!localStorage.getItem('tao.sync'); } catch {}
 // The same journal brought once already goes on at once; a journal that changed since is offered again.
 const sign = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return String(h >>> 0); };
-const print = sign((raw || '') + JSON.stringify(drafts));
+const print = sign((raw || '') + JSON.stringify(drafts) + (snapshot || ''));
 let brought = null;
 try { brought = localStorage.getItem(MOVED); } catch {}
 const unreadable = raw != null && !journal;
-if ((!entries && !draws && !kept && !unreadable) || brought === print) location.replace(there);
+// ?stay shows this page even after the journal was brought, to bring it again or save the file.
+const stay = new URLSearchParams(location.search).has('stay');
+if ((!entries && !draws && !kept && !deletions && !snapshot && !unreadable && !synced) || (brought === print && !stay)) location.replace(there);
 else show();
 
 function show() {
   for (const a of [$('go'), $('without')]) a.href = there;
   const n = (k, one, many) => k + ' ' + (k === 1 ? one : many);
   const parts = [entries && n(entries, 'entry', 'entries'), draws && n(draws, 'draw', 'draws'), kept && n(kept, 'unsaved draft', 'unsaved drafts')].filter(Boolean);
+  const nothing = !parts.length && !deletions && !snapshot;
   $('holds').textContent = unreadable
     ? 'This browser holds a journal at this address that could not be read. Save it as a file to keep it.'
-    : 'This browser holds ' + parts.join(', ').replace(/, ([^,]*)$/, ' and $1') + ' at this address.';
-  $('bring').hidden = unreadable;
+    : nothing
+      ? 'This browser holds no journal at this address. If you wrote one on another device, open this address there to bring it.'
+      : parts.length
+        ? 'This browser holds ' + parts.join(', ').replace(/, ([^,]*)$/, ' and $1') + ' at this address.'
+        : 'This browser holds a journal at this address (an earlier copy, or its deletions).';
+  $('bring').hidden = unreadable || nothing;
+  $('bring').parentNode.hidden = unreadable || nothing;
+  $('file').hidden = raw == null;
+  $('sync').hidden = !synced;
+  // Drafts are not part of a journal file: they show here, to copy by hand if the hand-over does not work.
+  if (kept) {
+    for (const text of Object.values(drafts)) {
+      const pre = document.createElement('pre');
+      pre.textContent = text;
+      $('draftlist').append(pre);
+    }
+    $('drafts').hidden = false;
+  }
+  $('journal').querySelector('h2').textContent = nothing ? 'Your journal' : 'Your journal is here';
   $('journal').hidden = false;
   $('bring').addEventListener('click', bring);
   $('file').addEventListener('click', save);
@@ -124,7 +163,7 @@ function status(text) { $('status').textContent = text; }
 
 let tab = null, timer;
 function bring() {
-  tab = window.open(TARGET + '/#/moved', 'dao-move');
+  tab = window.open(at('/', '#/moved'), 'dao-move');
   if (!tab) return status('The browser did not open the new address. Save the journal as a file, then use Import on the Journal page there.');
   $('bring').disabled = true;
   status('Opening the new address…');
@@ -132,18 +171,19 @@ function bring() {
   timer = setTimeout(() => {
     $('bring').disabled = false;
     status('No answer from the new address yet. Try again, or save the journal as a file and use Import on the Journal page there.');
-  }, 60000);
+  }, 30000);
 }
 
 addEventListener('message', (e) => {
   if (e.origin !== TARGET || !tab || e.source !== tab) return;
   const m = e.data || {};
-  if (m.type === 'tao-move-ready') tab.postMessage({ type: 'tao-move', journal: raw, drafts }, TARGET);
+  if (m.type === 'tao-move-ready') tab.postMessage({ type: 'tao-move', journal: raw, drafts, snapshot }, TARGET);
   else if (m.type === 'tao-move-done') {
     clearTimeout(timer);
-    try { localStorage.setItem(MOVED, print); } catch {}
     $('bring').disabled = false;
-    status('Done. Your journal is at the new address, in the other tab. This copy stays here too. You can close this tab.');
+    if (m.failed) return status('The journal is at the new address, and ' + m.failed + ' unsaved draft(s) could not be written there. They stay here: copy them from the list below.');
+    try { localStorage.setItem(MOVED, print); } catch {}
+    status('Done. Your journal is at the new address, in the other tab. This copy stays here too: tao.windupworkshop.com/?stay shows this page again. You can close this tab.');
   } else if (m.type === 'tao-move-failed') {
     clearTimeout(timer);
     $('bring').disabled = false;
@@ -167,7 +207,7 @@ const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; base-uri '
 const text = (body, type) =>
   new Response(body, {
     headers: { 'content-type': type + '; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': CSP,
-      'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer' },
+      'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', vary: 'Sec-Fetch-Dest, Accept' },
   });
 
 export default {
@@ -181,7 +221,8 @@ export default {
     if (get && page) return text(MOVED_PAGE, 'text/html');
     return new Response(null, {
       status: 301,
-      headers: { location: TARGET + url.pathname + url.search, 'cache-control': 'public, max-age=86400' },
+      // Not kept by the browser: the same URL is the moving page when a page asks for it.
+      headers: { location: TARGET + url.pathname + url.search, 'cache-control': 'no-store', vary: 'Sec-Fetch-Dest, Accept' },
     });
   },
 };

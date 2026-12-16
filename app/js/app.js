@@ -162,6 +162,13 @@ let shownPassage = null; // the passage number on screen, or null
 
 // Trail: taps blink, and Back or Forward to a page brings back the place the reader left it at (trail.js).
 // The router scrolls on a return, so the browser does not.
+// The old address sends readers on with a "moved" query (worker/old-address.js); the app's places live in the
+// #hash, so the query goes before anything reads or shares the address.
+if (new URLSearchParams(location.search).has('moved')) {
+  const u = new URL(location.href);
+  u.searchParams.delete('moved');
+  history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+}
 startTrail();
 showBuild(); // the commit in the footer
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -245,7 +252,7 @@ route();
 // Opened by the old address's "Bring my journal" (moved.js): take the journal, then show the Journal page.
 if (location.hash === '#/moved') {
   receiveMove({
-    win: window, state, change: state.change, gate: (fn) => syncer.gate(fn), journal: journalStore,
+    win: window, state, change: state.editor(), gate: (fn) => syncer.gate(fn), journal: journalStore,
     storage: lsProxy, toast, finish: () => location.replace('#/journal'),
   });
 }

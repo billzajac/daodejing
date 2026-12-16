@@ -2,26 +2,36 @@
 // (worker/old-address.js). That page can read the journal a reader kept there. "Bring my journal" opens this
 // app at #/moved in a new tab, with the old page as its opener; the two talk only with each other:
 //   this tab → opener: { type: 'tao-move-ready' }
-//   opener → this tab: { type: 'tao-move', journal: <the stored journal JSON, or null>, drafts: { key: text } }
-//   this tab → opener: { type: 'tao-move-done', entries, draws } or { type: 'tao-move-failed', reason }
-// The journal merges through state.change (the sync gate, as an import does); a draft goes in only where this
-// browser has none under that key.
+//   opener → this tab: { type: 'tao-move', journal: <stored journal JSON or null>, drafts: { key: text },
+//                        snapshot: <the Replace snapshot JSON or null> }
+//   this tab → opener: { type: 'tao-move-done', entries, draws, drafts, failed } or { type: 'tao-move-failed', reason }
+// The journal merges through a change stamped when this tab opened (state.editor(): if the sync account
+// changes meanwhile, the save is refused, as for an open editor). A passage's draft and its question draft go
+// together, and only where this browser has neither; a margin draft only where this browser has none; the
+// snapshot only where there is none.
 export const OLD = 'https://tao.windupworkshop.com';
-const DRAFT_KEY = /^tao\.draft[a-z]*\.\d{2}$/;
+const SNAPSHOT_KEY = 'tao.journal.snapshot';
+const group = (k) => k.match(/^tao\.draftq?\.(\d{2})$/)?.[1] ?? k; // tao.draft.08 with tao.draftq.08
 
 /**
  * win: the window (opener, addEventListener). change: state.change. gate: syncer.gate. journal: { validate,
  * merge }. state: holds journal. storage: localStorage. toast, finish (called once, when it ends either way).
  */
-export function receiveMove({ win, state, change, gate, journal, storage, toast, finish, wait = 60000 }) {
+const ALONE = 'The old address did not reach this tab. Go back to it, choose “Save it as a file”, then use Import here.';
+
+export function receiveMove({ win, state, change, gate, journal, storage, toast, finish, wait = 120000, every = 1500 }) {
   const opener = win.opener;
-  if (!opener) return finish();
-  let over = false;
+  if (!opener) {
+    toast(ALONE, { warn: true, ms: 12000 });
+    return finish();
+  }
+  let over = false, heard = false;
   const end = () => {
     if (over) return;
     over = true;
     win.removeEventListener('message', on);
     clearTimeout(timer);
+    clearInterval(ask);
     finish();
   };
   const fail = (reason) => {
@@ -30,7 +40,9 @@ export function receiveMove({ win, state, change, gate, journal, storage, toast,
     end();
   };
   function on(e) {
-    if (over || e.origin !== OLD || e.source !== opener || e.data?.type !== 'tao-move') return;
+    if (over || heard || e.origin !== OLD || e.source !== opener || e.data?.type !== 'tao-move') return;
+    heard = true;
+    clearInterval(ask);
     let incoming = null;
     if (e.data.journal != null) {
       let obj;
@@ -40,24 +52,43 @@ export function receiveMove({ win, state, change, gate, journal, storage, toast,
       incoming = r.journal;
     }
     const drafts = Object.entries(e.data.drafts && typeof e.data.drafts === 'object' ? e.data.drafts : {})
-      .filter(([k, v]) => DRAFT_KEY.test(k) && typeof v === 'string' && v);
-    let written = 0;
+      .filter(([k, v]) => k.startsWith('tao.draft') && typeof v === 'string' && v);
+    const snapshot = typeof e.data.snapshot === 'string' ? e.data.snapshot : null;
+    let written = 0, failed = 0;
     const report = () => {
       const entries = incoming?.entries.length || 0, draws = incoming?.draws?.length || 0;
-      opener.postMessage({ type: 'tao-move-done', entries, draws, drafts: written }, OLD);
+      opener.postMessage({ type: 'tao-move-done', entries, draws, drafts: written, failed }, OLD);
       toast(`Your journal is here: ${entries} ${entries === 1 ? 'entry' : 'entries'} and ${draws} ${draws === 1 ? 'draw' : 'draws'} from the old address.`, { ms: 8000 });
       end();
     };
+    // Drafts and the report wait for the same gate as the journal, so "done" is said only once all is written.
     const putDrafts = () => gate(() => {
-      for (const [k, v] of drafts)
-        try { if (!storage.getItem(k)) { storage.setItem(k, v); written++; } } catch { /* full: the text is still on the old address */ }
+      const groups = new Map();
+      for (const [k, v] of drafts) groups.set(group(k), [...(groups.get(group(k)) || []), [k, v]]);
+      for (const pairs of groups.values()) {
+        let here = true;
+        try { here = pairs.some(([k]) => storage.getItem(k)); } catch { /* unreadable: leave it */ }
+        if (here) continue; // this browser's own draft stays; the old one stays at the old address
+        for (const [k, v] of pairs) {
+          try { storage.setItem(k, v); written++; } catch { failed++; } // full: the text stays at the old address
+        }
+      }
+      try { if (snapshot && !storage.getItem(SNAPSHOT_KEY)) storage.setItem(SNAPSHOT_KEY, snapshot); } catch { /* the journal itself came */ }
+      report();
     });
-    if (!incoming) { putDrafts(); return report(); }
-    change(() => { state.journal = journal.merge(state.journal, incoming); return true; }, () => { putDrafts(); report(); },
+    if (!incoming) return putDrafts();
+    // A save that cannot happen (storage full) says so in its own toast and reports nothing: the old page then
+    // offers the file.
+    change(() => { state.journal = journal.merge(state.journal, incoming); return true; }, putDrafts,
       'The old journal was not saved here.');
   }
-  // A save that cannot happen (storage full) says so in its own toast; the old page offers the file then.
-  const timer = setTimeout(end, wait);
+  const timer = setTimeout(() => {
+    if (!heard) toast(ALONE, { warn: true, ms: 12000 });
+    end();
+  }, wait);
   win.addEventListener('message', on);
-  opener.postMessage({ type: 'tao-move-ready' }, OLD);
+  // Said again until heard: a phone can pause the old tab while this one is in front.
+  const say = () => opener.postMessage({ type: 'tao-move-ready' }, OLD);
+  const ask = setInterval(say, every);
+  say();
 }
