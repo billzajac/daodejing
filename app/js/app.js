@@ -20,6 +20,7 @@ import { trackView } from './track.js';
 import { passageQuery } from './passage-query.js';
 import { getGlossary, getRareGlyphs } from './data.js';
 import { initShare } from './share.js';
+import { receiveMove } from './moved.js';
 
 if (location.protocol === 'https:' && navigator.serviceWorker) {
   // During a release, the previous HTML can load this entry without the head script.
@@ -144,6 +145,7 @@ const routes = [
   [/^#?\/?$/, () => drawView()],
   [/^#\/p\/(\d{1,2})(?:\?([^#]*))?$/, (m) => { const q = passageQuery(m[2]); return passageView(Number(m[1]), q.d, q.item); }],
   [/^#\/journal$/, (m, { back }) => journalView({ restore: back })], // Back brings back the search and filters
+  [/^#\/moved$/, () => journalView()], // the journal arriving from the old address (moved.js)
   [/^#\/browse$/, () => browseView()],
   [/^#\/about(?:\?s=([\w-]+))?$/, (m) => aboutView(m[1])],
   [/^#\/how$/, () => howView()],
@@ -240,6 +242,13 @@ addEventListener('storage', (e) => {
 addEventListener('pageshow', (e) => { if (e.persisted) syncer.catchUp(); });
 await Promise.all([getGlossary().then(setGlossary), getRareGlyphs().then(setRareGlyphs)]);
 route();
+// Opened by the old address's "Bring my journal" (moved.js): take the journal, then show the Journal page.
+if (location.hash === '#/moved') {
+  receiveMove({
+    win: window, state, change: state.change, gate: (fn) => syncer.gate(fn), journal: journalStore,
+    storage: lsProxy, toast, finish: () => location.replace('#/journal'),
+  });
+}
 
 if (passkeysAvailable() || syncer.record()) {
   syncer.check();
