@@ -1,7 +1,7 @@
 // One clock drives the sticks, the figure and the passage change.
 import { h, fill, lineNames } from '../ui.js';
 import { linesFor } from '../draw.js';
-import { drawController, motionEnd, rowDelay, settled, sweep } from '../draw-steps.js';
+import { drawController, durations, motionEnd, rowDelay, settled, sweep } from '../draw-steps.js';
 
 const part = (t, start, length) => Math.max(0, Math.min(1, (t - start) / length));
 const ease = (p) => 1 - (1 - p) ** 3;
@@ -24,8 +24,7 @@ function castRow({ index, piles, total, line: value }, first) {
     const center = (start + size / 2) * 70 / 64 + column * 10 + 5;
     const count = h('span', { class: 'cast-size', text: size });
     count.style.left = `${center}%`;
-    const slot = h('span', { class: 'cast-slot' }, h('b', { text: kept }),
-      last === 3 && h('small', {}, 'None left?', h('br'), 'Keep 1.'));
+    const slot = h('b', { class: 'cast-slot', text: kept });
     slot.style.left = `${(column + .5) * 100 / 3}%`;
     const sticks = Array.from({ length: size }, () => h('i', { class: 'reed' }));
     const paths = sticks.map((_, i) => {
@@ -40,7 +39,7 @@ function castRow({ index, piles, total, line: value }, first) {
       const keep = step < 3 ? 0 : step === 3 ? ease(part(t, keepAt, 360)) : 1;
       const gap = step < 3 ? 0 : step === 3 ? ease(part(t, 0, 200)) : 1;
       count.style.opacity = step === 2 ? split : step === 3 ? 1 - part(t, 0, 160) : 0;
-      slot.style.opacity = part(keep, .85, .15); // Clear the note before it appears.
+      slot.style.opacity = part(keep, .85, .15); // The pile size is gone before it appears.
       sticks.forEach((stick, i) => {
         const k = start + i;
         const path = paths[i];
@@ -54,10 +53,10 @@ function castRow({ index, piles, total, line: value }, first) {
         const away = step < 3 || survivor ? 0 : step > 3 ? 1 :
           part(t, i >= size - last ? keepAt : 200 + group * (sweepMs - 160) / Math.max(1, groups - 2), 160);
         const grow = survivor ? keep : 0;
-        const target = (column + .5) * 100 / 3 - 5;
-        const shift = (i - size + (kept + 1) / 2) * 8 * grow;
+        const target = (column + .5) * 100 / 3;
+        const shift = (i - size + (kept + 1) / 2) * 12 * grow;
         // All four streams leave the mouth at the second row from the top.
-        const y = (1 - pour) ** 2 * (index - 2) * 100 - path.arc * Math.sin(Math.PI * pour) - away * 26 - 8 * grow;
+        const y = (1 - pour) ** 2 * (index - 2) * 100 - path.arc * Math.sin(Math.PI * pour) - away * 26 - 4 * grow;
         const opacity = Math.min(1, pour * 6) * (1 - away);
         if (path.opacity !== opacity) {
           stick.style.opacity = opacity;
@@ -66,7 +65,7 @@ function castRow({ index, piles, total, line: value }, first) {
         if (!opacity || (path.pour === pour && path.x === x && path.away === away && path.grow === grow)) return;
         if (!!path.grow !== (grow > 0)) stick.classList.toggle('saved', grow > 0);
         Object.assign(path, { pour, x, away, grow });
-        stick.style.transform = `translate(calc(${mix(mix(96, x, ease(pour)), target, grow)}cqw + ${shift}px), ${y}cqh) rotate(${(1 - pour) * path.angle}deg) scale(${1 + grow * 2}, ${1 - grow * .35})`;
+        stick.style.transform = `translate(calc(${mix(mix(96, x, ease(pour)), target, grow)}cqw + ${shift}px), ${y}cqh) rotate(${(1 - pour) * path.angle}deg) scale(${1 + grow * 2.4}, 1)`;
       });
     }
     return { el, paint };
@@ -102,7 +101,12 @@ function scene(result, rows, first) {
   const grid = h('div', { class: 'cast-grid' }, Array.from({ length: 81 }, (_, i) => {
     const n = i + 1;
     const cell = h('div', {}, h('div', {}, linesFor(n).map(line)), h('span', { text: n }));
-    if (n === result.n) { picked = cell; cell.className = 'picked'; }
+    if (n === result.n) {
+      picked = cell;
+      cell.className = 'picked';
+      // It is shown larger: grow toward the inside of the grid, away from the tray's edge.
+      cell.style.transformOrigin = `${Math.floor(i / 9) * 12.5}% ${(i % 9) * 12.5}%`;
+    }
     return cell;
   }));
   const el = h('div', { class: 'cast-scene', 'aria-hidden': 'true' }, field, grid);
@@ -133,6 +137,7 @@ function scene(result, rows, first) {
     if (!paths) { measure(); casts.forEach((c) => c.reset()); }
     const landed = ms >= 1160;
     grid.style.opacity = part(ms, 0, 440);
+    grid.style.setProperty('--rest', 1 - .62 * part(ms, 1160, 500)); // the other 80 step back
     casts.forEach(({ mark }, i) => {
       const fly = ease(part(ms, 60 + rowDelay(i), 600));
       const { x, y, w, h } = paths[i];
@@ -144,7 +149,11 @@ function scene(result, rows, first) {
   return { el, paint, resize: () => { paths = null; } };
 }
 
-export function drawStage(root, result, first, record) {
+/**
+ * practice: { again, play } for the How section. Nothing is recorded by it: `record` only gives the link, the
+ * stage waits for Play (or plays at once with play: true), stays on the figure, and offers another draw.
+ */
+export function drawStage(root, result, first, record, practice = null) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const picture = scene(result, settled(result, 1).rows, first);
   const caption = h('div', { class: 'cast-caption', 'aria-live': 'polite', 'aria-atomic': 'true' });
@@ -152,20 +161,31 @@ export function drawStage(root, result, first, record) {
     h('span', {}, i + 3, line(i), h('span', { class: 'sr-title', text: name }))));
   const button = (text, onclick) => h('button', { type: 'button', class: 'btn quiet', text, onclick });
   const back = button('Back', () => move(-1));
-  const play = button('Pause', () => update(draw.playing ? draw.pause : draw.play));
+  const play = button('', () => update(draw.playing ? draw.pause : draw.play));
   const next = button('Next', () => move(1));
   const skip = button('Skip', () => update(draw.skip));
   const read = button(`Read passage ${result.n}`, () => update(draw.read));
-  read.className = 'btn primary';
+  read.className = 'btn red';
+  play.className = 'cast-play';
+  const again = button('Draw again', () => practice.again());
+  again.hidden = true;
+  // One part per step; the part of the step on screen fills as it plays. A tap goes to
+  // that step; a keyboard has Back, Next and the arrows, and the caption tells a screen reader the step.
+  const bars = ['Cast', 'Split', 'Count', 'Add', 'Find'].map((name, i) => h('span', { onclick: () => update(() => draw.go(i + 1)) }, h('i'), name));
+  const steps = h('div', { class: 'cast-steps', 'aria-hidden': 'true' }, bars);
+  const times = durations(first);
   const stage = h('section', { class: 'stage', 'aria-label': 'Four casts of 64 sticks, one for each line' },
-    caption, picture.el, key, h('div', { class: 'cast-controls' }, back, play, next, skip, read),
-    h('a', { class: 'small', href: '#/about?s=how', text: 'How the draw works' }));
+    h('div', { class: 'cast-tray' }, steps, caption, picture.el, key),
+    h('div', { class: 'cast-controls' }, back, play, next, read),
+    h('div', { class: 'cast-more' },
+      practice ? h('span', { class: 'small', text: 'Practice: nothing is saved.' }) : h('a', { class: 'small', href: '#/about?s=how', text: 'How the draw works' }), skip, again));
   const hash = location.hash;
   const events = new AbortController();
   const { signal } = events;
   const stop = () => events.abort();
-  const draw = drawController({ first, reduced, record, navigate(link) { stop(); location.hash = link; } });
+  const draw = drawController({ first, reduced, record, practice: !!practice, navigate(link) { stop(); location.hash = link; } });
   let frame, shown, running;
+  let placed = false; // the How section builds its stage before the page is on screen
 
   function announce(step, playing) {
     const { caption: text, rows, picked, summed } = settled(result, step);
@@ -177,22 +197,22 @@ export function drawStage(root, result, first, record) {
         return summed ? values.join(' + ') + ' = ' + total : values.join(', ');
       });
       detail = (step === 2 ? 'Pile sizes' : summed ? 'Sums' : 'Kept sticks') + ' from the bottom: ' + counts.join('. ') + '.';
-      if (step === 3) detail += ' If a pile leaves none, keep 1.';
     }
-    fill(caption, h('small', { 'aria-hidden': 'true', text: step === 1 ? 'This is how we pick a random number from 1 to 81.' : `Step ${step} of 5` }),
-      h('span', { text }), detail && h('span', { class: 'sr-title', text: detail }));
+    const aside = { 1: 'This is how we pick a random number from 1 to 81.', 3: 'None left over? Keep 1.' }[step];
+    fill(caption, h('span', {}, h('span', { class: 'sr-title', text: `Step ${step} of 5. ` }), text), aside && h('small', { text: aside }), detail && h('span', { class: 'sr-title', text: detail }));
   }
 
   function move(delta) {
     const fromRead = document.activeElement === read;
     update(() => draw.move(delta));
-    if (draw.step === 5) read.focus();
-    else if (draw.step === 1) next.focus();
-    else if (fromRead) back.focus();
+    if (draw.step === 5) read.focus({ preventScroll: true });
+    else if (draw.step === 1) next.focus({ preventScroll: true });
+    else if (fromRead) back.focus({ preventScroll: true });
   }
 
   function update(action, resize = false) {
-    if (signal.aborted || !stage.isConnected || location.hash !== hash) return stop();
+    placed ||= stage.isConnected;
+    if (signal.aborted || (placed && !stage.isConnected) || location.hash !== hash) return stop();
     cancelAnimationFrame(frame);
     const before = draw.elapsed;
     action();
@@ -202,15 +222,24 @@ export function drawStage(root, result, first, record) {
     if (shown !== step || running !== playing) {
       stage.dataset.step = step;
       announce(step, playing);
-      play.textContent = playing ? 'Pause' : 'Play';
+      play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      play.classList.toggle('playing', playing);
+      bars.forEach((bar, i) => {
+        bar.classList.toggle('now', i === step - 1);
+        bar.firstChild.style.transform = `scaleX(${i < step - 1 ? 1 : 0})`;
+      });
       back.disabled = step === 1 && !playing;
     }
+    bars[step - 1].firstChild.style.transform = `scaleX(${Math.min(1, elapsed / times[step - 1])})`;
     if (resize || shown !== step || before < end) picture.paint(step, elapsed);
     if (shown !== step || (before < end && elapsed >= end)) {
       const done = step === 5 && elapsed >= end;
+      const held = [play, next, skip, read, again].find((b) => b === document.activeElement);
       read.hidden = !done;
       next.hidden = done;
       play.hidden = skip.hidden = reduced || done;
+      again.hidden = !(practice && done);
+      if (held?.hidden) (done ? read : next).focus({ preventScroll: true }); // the button in use went away
     }
     shown = step;
     running = playing;
@@ -218,19 +247,20 @@ export function drawStage(root, result, first, record) {
   }
 
   fill(root, stage);
-  window.scrollTo(0, 0);
+  if (!practice) window.scrollTo(0, 0);
   signal.addEventListener('abort', () => { draw.stop(); cancelAnimationFrame(frame); }, { once: true });
   addEventListener('hashchange', stop, { signal });
   addEventListener('pagehide', (e) => e.persisted ? update(draw.pause) : stop(), { signal });
   addEventListener('resize', () => update(picture.resize, true), { signal });
   document.addEventListener('visibilitychange', () => update(() => draw.hide(document.hidden)), { signal });
-  addEventListener('keydown', (e) => {
+  (practice ? stage : window).addEventListener('keydown', (e) => { // on the About page, only while the stage has focus
     if (e.altKey || e.metaKey || e.ctrlKey || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
     e.preventDefault();
     move(e.key === 'ArrowLeft' ? -1 : 1);
   }, { signal });
   update(() => draw.hide(document.hidden));
   stage.tabIndex = -1;
-  (reduced ? read : stage).focus({ preventScroll: true }); // the Draw button is gone; keep the reader's place
+  if (practice?.play) update(draw.play);
+  if (!practice || practice.play) (reduced && !practice ? read : stage).focus({ preventScroll: true }); // the pressed button is gone; keep the reader's place
   return events;
 }

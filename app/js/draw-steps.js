@@ -51,7 +51,8 @@ export function visit(previous, step) {
 }
 
 // The view supplies frame timestamps. Only visible, playing time counts.
-export function drawController({ first = false, reduced = false, record, navigate }) {
+// practice (the How section): waits for Play, and stays on the figure at the end.
+export function drawController({ first = false, reduced = false, practice = false, record, navigate }) {
   const times = durations(first);
   const last = times.length;
   let current, elapsed, playing, previous, hidden, stopped, link;
@@ -75,13 +76,14 @@ export function drawController({ first = false, reduced = false, record, navigat
     if (stopped || reduced || playing) return;
     if (elapsed < times[current.step - 1]) playing = true;
     else if (current.step < last) show(current.step + 1, true);
-    else read();
+    else if (!practice) read();
   }
   function move(delta) {
     show(manualStep(current.step, elapsed, delta, first), false);
   }
+  function go(step) { show(step, false); }
   function skip() {
-    if (!reduced) show(last, true, times[last - 1] - 650);
+    if (!reduced) show(last, true, Math.max(current.step === last ? elapsed : 0, times[last - 1] - 650));
   }
   function hide(value) { hidden = value; previous = undefined; }
   function tick(now) {
@@ -89,16 +91,17 @@ export function drawController({ first = false, reduced = false, record, navigat
     elapsed += now - (previous ?? now);
     previous = now;
     if (elapsed < times[current.step - 1]) return;
-    if (current.step === last) read();
+    if (current.step === last) { if (practice) pause(); else read(); }
     else show(current.step + 1, true, elapsed - times[current.step - 1]);
     previous = now;
   }
 
-  show(reduced ? last : 1, !reduced);
+  if (practice) show(1, false, reduced ? undefined : 0);
+  else show(reduced ? last : 1, !reduced);
   return {
     get step() { return current.step; },
     get elapsed() { return elapsed; },
     get playing() { return playing; },
-    play, pause, move, skip, tick, stop, hide, read,
+    play, pause, move, go, skip, tick, stop, hide, read,
   };
 }

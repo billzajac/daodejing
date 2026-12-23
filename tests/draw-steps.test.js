@@ -156,3 +156,41 @@ test('reduced motion waits for Read, including after a manual grid return', () =
   draw.read();
   assert.deepEqual(events, ['record', '#/p/7?d=id']);
 });
+
+test('a practice draw waits for Play, stays on the figure, and Read still opens it', () => {
+  const links = [];
+  const draw = drawController({ practice: true, record: () => '#/p/9', navigate: (l) => links.push(l) });
+  assert.deepEqual([draw.step, draw.elapsed, draw.playing], [1, 0, false]);
+  draw.tick(0); draw.tick(5000);
+  assert.equal(draw.step, 1);
+  draw.play();
+  for (let t = 5000; t < 40000; t += 100) draw.tick(t);
+  assert.deepEqual([draw.step, draw.playing, links.length], [5, false, 0]);
+  draw.play();
+  assert.equal(links.length, 0);
+  draw.read();
+  assert.deepEqual(links, ['#/p/9']);
+});
+
+test('go() shows any step at once, also the next one while a step still moves', () => {
+  const draw = drawController({ practice: true, record: () => '', navigate() {} });
+  draw.go(2);
+  assert.deepEqual([draw.step, draw.elapsed, draw.playing], [2, durations(false)[1], false]);
+  draw.go(5);
+  draw.go(1);
+  assert.equal(draw.step, 1);
+});
+
+test('Skip never moves the last step back', () => {
+  const draw = drawController({ record: () => '#/p/9', navigate() {} });
+  draw.skip();
+  draw.tick(0); draw.tick(300);
+  const before = draw.elapsed;
+  draw.skip();
+  assert.equal(draw.elapsed, before);
+});
+
+test('a practice draw under reduced motion starts settled on step 1', () => {
+  const draw = drawController({ practice: true, reduced: true, record: () => '', navigate() {} });
+  assert.deepEqual([draw.step, draw.elapsed, draw.playing], [1, durations(false)[0], false]);
+});
