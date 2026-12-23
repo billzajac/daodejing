@@ -148,7 +148,7 @@ p { margin: 0 0 1rem; }
 .home-head { max-width: 26rem; margin: 0 auto; }
 .home-head h1 { font-size: clamp(1.6rem, 7vw, 2.1rem); margin: 0; letter-spacing: .02em; }
 .home-head h1 .zh { font-family: var(--han); font-size: .8em; color: var(--ink-2); white-space: nowrap; }
-.home-head .sub { margin: .25rem 0 0; font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; color: var(--seal); }
+.home-head .sub { margin: .4rem 0 0; font-size: 1.1rem; line-height: 1.35; text-wrap: balance; color: var(--seal); }
 .home-head .intro { margin: .8rem 0 0; color: var(--ink-2); font-size: 1rem; }
 .home-head .intro a { color: var(--ink-3); white-space: nowrap; }
 .draw .lede { font-size: 1rem; font-style: normal; color: var(--ink-2); max-width: 22rem; margin: 1rem auto 1.75rem; text-wrap: balance; }

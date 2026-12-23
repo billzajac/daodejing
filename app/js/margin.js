@@ -17,6 +17,14 @@ export function jumpTo(n, key) {
   try { sessionStorage.setItem(JUMP, `${n}|${key}`); } catch { /* best effort */ }
 }
 
+/** At the start of each route: a request for another page is dropped (the reader left before that page showed). */
+export function dropJump(hash) {
+  try {
+    const n = sessionStorage.getItem(JUMP)?.split('|')[0];
+    if (n && hash.match(/^#\/p\/(\d+)/)?.[1] !== n) sessionStorage.removeItem(JUMP);
+  } catch { /* best effort */ }
+}
+
 const flat = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
 const snipOf = (el) => { const t = flat(el); return t.length > SNIP ? `${t.slice(0, SNIP)}…` : t; };
 // A line key is an index into the rendering, so a content edit can shift it onto another line.

@@ -31,9 +31,10 @@ const SUGGEST = ['letting go of control', 'fear of death', 'knowing when to stop
 
 async function openResult(d) {
   const k = d.key;
-  if (d.type === 'note') await openItem('note', k[1], k[0]);
-  else if (d.type === 'story' || d.type === 'art') await openItem(d.type, k);
-  else if (d.type === 'echo' || d.type === 'wing') await openItem(d.type, k[1], k[0]);
+  const here = () => location.hash.startsWith('#/search'); // the data may arrive after the reader left
+  if (d.type === 'note') await openItem('note', k[1], k[0], here);
+  else if (d.type === 'story' || d.type === 'art') await openItem(d.type, k, undefined, here);
+  else if (d.type === 'echo' || d.type === 'wing') await openItem(d.type, k[1], k[0], here);
   else if (d.type === 'glossary') openGlossary(k);
 }
 

@@ -28,9 +28,10 @@ export function refreshJournal() {
   return true;
 }
 
-export async function journalView({ restore = false } = {}) {
+export async function journalView({ restore = false, live = () => true } = {}) {
   const visit = journalVisit(); // before the await: the reader may leave meanwhile
   const idx = await getIndex();
+  if (!live()) return null;
   const root = h('section', {});
   const top = h('div', {});
   const below = h('div', {});

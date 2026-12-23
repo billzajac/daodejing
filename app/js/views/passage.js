@@ -84,9 +84,10 @@ function linkedItemOpener(n, item, drawId) {
   };
 }
 
-export async function passageView(n, drawId, item = null) {
+export async function passageView(n, drawId, item = null, { live = () => true } = {}) {
   if (!(n >= 1 && n <= 81)) return h('p', { text: 'There are 81 passages.' });
   const [{ text, rich: p }, lex, art, echoes, wing, culture, parallels] = await Promise.all([getPassage(n), getLexicon(), getArt(), getEchoes(), getWing(), getCulture(), getParallels()]);
+  if (!live()) return null;
   const ctx = { notes: p?.notes || {} };
   const lines = linesFor(n);
   const draw = drawId ? state.journal.draws.find((d) => d.id === drawId) : null;
@@ -372,7 +373,7 @@ export async function passageView(n, drawId, item = null) {
   const plates = p?.plates?.length ? p.plates : (p?.glyph ? [{ c: p.glyph }] : []);
   if (plates.length) {
     const box = h('section', { class: 'plates', 'aria-label': 'Characters' }, h('h2', { text: plates.length > 1 ? 'Characters to sit with' : 'A character to sit with' }));
-    for (const [i, pl] of plates.entries()) { const el = await plate(pl, lex[pl.c] || {}, ctx); el.dataset.mark = `plate:${pl.c}:${i}`; box.append(el); }
+    for (const [i, pl] of plates.entries()) { const el = await plate(pl, lex[pl.c] || {}, ctx); if (!live()) return null; el.dataset.mark = `plate:${pl.c}:${i}`; box.append(el); }
     root.append(box);
   }
 

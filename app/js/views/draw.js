@@ -11,14 +11,15 @@ import { onSyncNews } from './sync-ui.js';
 
 let activeDraw;
 
-export async function drawView() {
+export async function drawView({ live = () => true } = {}) {
   activeDraw?.abort();
   const [idx, art] = await Promise.all([getIndex(), getArt()]);
+  if (!live()) return null;
   const root = h('section', { class: 'draw' });
   const start = h('div', {},
     h('header', { class: 'home-head' },
       h('h1', {}, 'Daodejing ', h('span', { class: 'zh', lang: 'zh-Hant', text: '道德經' })),
-      h('p', { class: 'sub', text: 'Tao of Power' }),
+      h('p', { class: 'sub', text: 'Eighty-one ancient passages about how life moves, and how to move with it' }),
       h('p', { class: 'intro' }, 'An interactive tool for exploring the Daodejing (also spelled Tao Te Ching). Draw a passage by chance, read it slowly, look into the Chinese, and write what arises. ',
         h('a', { href: '#/about', text: 'About: the how and the why' }))),
     homeArt(art),

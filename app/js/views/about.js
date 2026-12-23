@@ -39,8 +39,9 @@ function scrollToSection(id) {
   if (document.readyState !== 'complete') addEventListener('load', later, { once: true });
 }
 
-export async function aboutView(section) {
+export async function aboutView(section, { live = () => true } = {}) {
   const [gl, wing, art, map] = await Promise.all([getGlossary(), getWing(), getArt(), getMap().catch(() => null)]);
+  if (!live()) return null;
   ART = art;
   const wingIntro = (wing.passages?.['0'] || [])[0];
   const li = (...c) => h('li', {}, ...c);

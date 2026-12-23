@@ -17,6 +17,7 @@ import { searchView, deepFilesUsed } from './views/search.js';
 import { galleryView, storiesView, cultureView } from './views/library.js';
 import { setGlossary, setRareGlyphs } from './notes.js';
 import { trackView } from './track.js';
+import { dropJump } from './margin.js';
 import { passageQuery } from './passage-query.js';
 import { getGlossary, getRareGlyphs } from './data.js';
 import { initShare } from './share.js';
@@ -141,13 +142,15 @@ function askPersistentStorage() {
   navigator.storage.persisted().then((p) => p || navigator.storage.persist()).catch(() => {});
 }
 
+// live(): false once a newer route has started. A view that takes something shared as it builds (the draft
+// editors, a window listener, the scroll) asks after each await, and returns null when it is no longer the newest.
 const routes = [
-  [/^#?\/?$/, () => drawView()],
-  [/^#\/p\/(\d{1,2})(?:\?([^#]*))?$/, (m) => { const q = passageQuery(m[2]); return passageView(Number(m[1]), q.d, q.item); }],
-  [/^#\/journal$/, (m, { back }) => journalView({ restore: back })], // Back brings back the search and filters
-  [/^#\/moved$/, () => journalView()], // the journal arriving from the old address (moved.js)
+  [/^#?\/?$/, (m, { live }) => drawView({ live })],
+  [/^#\/p\/(\d{1,2})(?:\?([^#]*))?$/, (m, { live }) => { const q = passageQuery(m[2]); return passageView(Number(m[1]), q.d, q.item, { live }); }],
+  [/^#\/journal$/, (m, { back, live }) => journalView({ restore: back, live })], // Back brings back the search and filters
+  [/^#\/moved$/, (m, { live }) => journalView({ live })], // the journal arriving from the old address (moved.js)
   [/^#\/browse$/, () => browseView()],
-  [/^#\/about(?:\?s=([\w-]+))?$/, (m) => aboutView(m[1])],
+  [/^#\/about(?:\?s=([\w-]+))?$/, (m, { live }) => aboutView(m[1], { live })],
   [/^#\/how$/, () => howView()],
   [/^#\/search(?:\?q=([^&]*))?$/, (m) => searchView(m[1] ? safeDecode(m[1]) : '')],
   [/^#\/art$/, () => galleryView()],
@@ -174,7 +177,8 @@ showBuild(); // the commit in the footer
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const returns = makeReturns();
 addEventListener('popstate', (e) => returns.pop(e.state, location.hash));
-let seq = 0, filled = 0; // routes in the order they started; the newest one shown
+let seq = 0; // routes in the order they started; only the newest one shows its page
+let loading = null; // the newest route while its page is not on screen yet: { hash, first, back }
 // The first route: Back from another site brings the link left by (or the noted place); a reload, the place.
 const navType = globalThis.performance?.getEntriesByType?.('navigation')?.[0]?.type;
 let firstPlace = navType === 'back_forward' ? returnPlace(history.state) : placeOnLoad() != null ? { rec: null, y: placeOnLoad() } : null;
@@ -188,14 +192,19 @@ addEventListener('pageshow', (e) => {
 async function route(e) {
   closeAll({ leaving: true });
   const mine = ++seq;
-  const first = firstPlace; firstPlace = null;
-  const back = returns.take(location.hash, Boolean(e?.oldURL)); // code that dispatches hashchange sends no oldURL
+  dropJump(location.hash);
+  // The place to bring back. A route that replaces a loading one for the same page keeps that one's place.
+  const kept = loading?.hash === location.hash ? loading : null;
+  const first = firstPlace || kept?.first; firstPlace = null;
+  const back = returns.take(location.hash, Boolean(e?.oldURL)) || kept?.back; // code that dispatches hashchange sends no oldURL
+  loading = { hash: location.hash, first, back };
   // The old page stays a moment, so the link just tapped is seen to blink. Before the view runs, so the view's
   // own scrolling finds the new page in place.
   const t = lastTap();
   const wait = back ? 0 : waitLeft(t?.at, t?.kb);
   if (wait) await new Promise((r) => setTimeout(r, wait));
-  if (mine !== seq) return;
+  const live = () => mine === seq;
+  if (!live()) return;
   if (wait) closeAll({ leaving: true }); // a note tapped on the old page during the wait
   const view = document.getElementById('view');
   const hash = location.hash || '#/';
@@ -203,17 +212,16 @@ async function route(e) {
   try {
     for (const [re, fn] of routes) {
       const m = hash.match(re);
-      if (m) { node = await fn(m, { back: !!back }); break; }
+      if (m) { node = await fn(m, { back: !!back, live }); break; }
     }
     if (!node) node = h('p', {}, 'Nothing here. ', h('a', { href: '#/', text: 'Return to the draw.' }));
   } catch (err) {
+    if (!live()) return;
     console.error(err);
     node = h('div', { class: 'pending' }, h('p', { text: 'This page could not load. If you are offline, the offline copy may be incomplete.' }), h('p', { class: 'small', text: String(err.message || err) }));
   }
-  // A route that ends after a newer one was shown: its view took the page's editors (journal drafts) as it was
-  // built, so the newest page is built again (and gets them back) in place of showing this one.
-  if (mine < filled) { route(); return; }
-  filled = mine;
+  if (!live()) return; // a newer route started while this page loaded; its view took no editors (live, above)
+  loading = null;
   clear(view).append(node);
   const section = (hash.split('/')[1] || 'draw').split('?')[0];
   const navKey = { art: 'browse', stories: 'browse', culture: 'browse' }[section] || section;
