@@ -5,6 +5,7 @@
 @font-face { font-family: "Brush TC"; src: url("../fonts/wenkaitc.woff2") format("woff2"); font-display: swap; }
 
 :root {
+  --tube-mouth: #191410;
   --paper: #f4efe4;
   --paper-2: #ebe4d4;
   --ink: #1d1b18;
@@ -166,18 +167,21 @@ p { margin: 0 0 1rem; }
 .reed.saved { background: var(--seal); }
 .cast-size, .cast-slot { position: absolute; transform: translateX(-50%); line-height: 1; }
 .cast-size { bottom: 6%; font-size: .95rem; }
-.cast-slot { top: 38%; width: 33.333%; transform: translate(-50%, -50%); }
+.cast-row { --count-y: 37%; }
+.cast-row strong { align-self: start; position: relative; top: var(--count-y); transform: translateY(-50%); line-height: 1; }
+.cast-slot { top: var(--count-y); width: 33.333%; transform: translate(-50%, -50%); }
 .cast-slot b { padding-left: 17px; }
-.cast-slot small { position: absolute; top: calc(100% + 4px); left: 0; width: 100%; font: 11px/1.05 system-ui, sans-serif; color: var(--ink-2); text-wrap: balance; }
-.cast-math { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-evenly; font-size: 1.3rem; color: var(--ink-3); }
+.cast-slot small { position: absolute; top: calc(50% + 19px); left: 0; width: 100%; font: 11px/1.05 system-ui, sans-serif; color: var(--ink-2); text-wrap: balance; }
+.cast-math { position: absolute; inset: var(--count-y) 0 auto; transform: translateY(-50%); display: flex; line-height: 1; font-size: 1.55rem; color: var(--ink-3); }
 .cast-math span { flex: 1; transform: translateX(50%); }
-.cast-print { background: var(--paper-2); }
+.cast-print { align-self: start; position: relative; top: var(--count-y); transform: translateY(-50%); }
+.cast-print.unfilled { outline: 1px dashed var(--ink-3); outline-offset: -1px; }
 .cast-line { display: flex; gap: 12%; height: 7px; transform-origin: left center; }
 .cast-line i { flex: 1; background: currentColor; border-radius: 1px; }
 .cast-tube { position: absolute; top: calc(37.5% - 98px); left: calc(69.12% + 38px); width: 40px; height: 89px; border-radius: 6px 6px 45% 45% / 5px 5px 8px 8px; background: linear-gradient(90deg, var(--ink-3), var(--rule) 30%, var(--ink-3) 95%); transform-origin: center 75%; }
 .cast-tube::before, .cast-tube::after { content: ""; position: absolute; inset: 12% 0 auto; height: 4px; background: var(--seal); border-block: 1px solid var(--ink-2); }
 .cast-tube::after { top: 78%; }
-.cast-tube i { position: absolute; inset: -4px -1px auto; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--ink-3); }
+.cast-tube i { position: absolute; inset: -4px -1px auto; height: 11px; border-radius: 50%; background: var(--tube-mouth); border: 2px solid var(--ink-3); }
 .cast-key { display: flex; justify-content: space-evenly; align-items: center; min-height: 40px; border-block: 1px solid var(--rule); }
 .cast-key > span { display: flex; align-items: center; gap: .5rem; }
 .cast-key .cast-line { width: 36px; height: 4px; }
@@ -189,11 +193,11 @@ p { margin: 0 0 1rem; }
 .landing { z-index: 1; }
 .landing .cast-row { border-color: transparent; }
 .landing .cast-bed, .landing strong { visibility: hidden; }
-.landing .cast-print { background: none; }
-.cast-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 10px 0 4px; }
+.landing .cast-print { outline: none; }
+.cast-controls { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin: 10px 0 4px; }
 .stage .btn { padding: 0 .25rem; letter-spacing: 0; font-size: 1.05rem; }
 .cast-controls .btn:nth-child(2) { color: var(--seal); border-color: var(--seal); }
-.stage .primary { display: block; margin: 6px auto 0; padding-inline: 1.5rem; }
+.cast-controls .primary { grid-column: span 2; }
 .stage a { display: inline-flex; align-items: center; min-height: var(--tap); text-underline-offset: 3px; }
 .draw .actions { margin-top: 1.25rem; justify-content: center; }
 .recent { margin-top: 2.5rem; text-align: left; }

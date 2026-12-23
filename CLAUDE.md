@@ -36,6 +36,7 @@ the old files.
   modules, hash router (`#/`, `#/p/N`, `#/browse`, `#/journal`, `#/about`, `#/how`).
   - `js/app.js` router, app state, service-worker update flow.
   - `js/ui.js` `h()` DOM helper. Text goes in through `textContent` only.
+  - `js/draw-steps.js` draw states and playback clock. `js/views/draw-stage.js` animation and controls.
   - `js/sheet.js` bottom sheet (notes drawer) with a back stack and pull-down to close.
   - `js/notes.js` `[[text|noteId]]` markup, character sheets, note kind labels.
   - `js/journal.js` localStorage journal: entries, draws, tombstones, merge-safe import/export, drafts.

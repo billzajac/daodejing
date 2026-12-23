@@ -1,7 +1,7 @@
 // One clock drives the sticks, the figure and the passage change.
 import { h, fill, lineNames } from '../ui.js';
 import { linesFor } from '../draw.js';
-import { durations, manualStep, motionEnd, rowDelay, settled, visit } from '../draw-steps.js';
+import { drawController, motionEnd, rowDelay, settled, sweep } from '../draw-steps.js';
 
 const part = (t, start, length) => Math.max(0, Math.min(1, (t - start) / length));
 const ease = (p) => 1 - (1 - p) ** 3;
@@ -11,7 +11,9 @@ function line(value) {
   return h('span', { class: 'cast-line' }, Array.from({ length: value + 1 }, () => h('i')));
 }
 
-function castRow({ index, piles, total, line: value }) {
+function castRow({ index, piles, total, line: value }, first) {
+  const sweepMs = sweep(first);
+  const keepAt = 200 + sweepMs + 200;
   const mark = line(value);
   const sum = h('strong', { text: total });
   let offset = 0;
@@ -26,29 +28,45 @@ function castRow({ index, piles, total, line: value }) {
       last === 3 && h('small', {}, 'None left?', h('br'), 'Keep 1.'));
     slot.style.left = `${(column + .5) * 100 / 3}%`;
     const sticks = Array.from({ length: size }, () => h('i', { class: 'reed' }));
+    const paths = sticks.map((_, i) => {
+      // Stable scatter for this row and stick, including when replayed.
+      const hash = Math.imul(index * 64 + start + i + 1, 0x9e3779b1) >>> 0;
+      return { start: 280 + (hash & 511), angle: (hash >>> 9 & 255) - 128, arc: 18 + (hash >>> 17 & 31) };
+    });
     const el = h('div', { 'data-pile': side, 'data-size': size, 'data-kept': kept }, sticks, count, slot);
 
     function paint(step, t) {
       const split = step === 1 ? 0 : step === 2 ? ease(part(t, 0, 560)) : 1;
-      const keep = step < 3 ? 0 : step === 3 ? ease(part(t, 690, 390)) : 1;
+      const keep = step < 3 ? 0 : step === 3 ? ease(part(t, keepAt, 360)) : 1;
+      const gap = step < 3 ? 0 : step === 3 ? ease(part(t, 0, 200)) : 1;
       count.style.opacity = step === 2 ? split : step === 3 ? 1 - part(t, 0, 160) : 0;
-      slot.style.opacity = keep;
+      slot.style.opacity = part(keep, .85, .15); // Clear the note before it appears.
       sticks.forEach((stick, i) => {
         const k = start + i;
-        const pour = step === 1 ? part(t, 250 + k * 9, 650) : 1;
-        const x = mix(2 + (k + .5) * 96 / 64, center + (i - (size - 1) / 2) * 70 / 64, split);
+        const path = paths[i];
+        const pour = step === 1 ? part(t, path.start, 650) : 1;
+        const group = Math.floor(i / 3);
+        const groups = Math.ceil(size / 3);
+        const spread = (group - (groups - 1) / 2) * .35 + (1 - i % 3) * .2;
+        const x = mix(2 + (k + .5) * 96 / 64, center + (i - (size - 1) / 2) * 70 / 64, split) + spread * gap;
         const survivor = i >= size - kept;
         // Leave the last complete three together for a beat before two slip away.
         const away = step < 3 || survivor ? 0 : step > 3 ? 1 :
-          part(t, i >= size - last ? 660 : Math.floor(i / 3) * 430 / Math.ceil(size / 3), 160);
+          part(t, i >= size - last ? keepAt : 200 + group * (sweepMs - 160) / Math.max(1, groups - 2), 160);
         const grow = survivor ? keep : 0;
         const target = (column + .5) * 100 / 3 - 5;
         const shift = (i - size + (kept + 1) / 2) * 8 * grow;
         // All four streams leave the mouth at the second row from the top.
-        const y = (1 - pour) ** 2 * (index - 2) * 100 - 32 * Math.sin(Math.PI * pour) - away * 26 - 7 * grow;
-        stick.style.opacity = Math.min(1, pour * 6) * (1 - away);
-        stick.style.transform = `translate(calc(${mix(mix(96, x, ease(pour)), target, grow)}cqw + ${shift}px), ${y}cqh) rotate(${(1 - pour) * (k % 2 ? 65 : -48)}deg) scaleX(${1 + grow * 2})`;
-        stick.classList.toggle('saved', grow > 0);
+        const y = (1 - pour) ** 2 * (index - 2) * 100 - path.arc * Math.sin(Math.PI * pour) - away * 26 - 8 * grow;
+        const opacity = Math.min(1, pour * 6) * (1 - away);
+        if (path.opacity !== opacity) {
+          stick.style.opacity = opacity;
+          path.opacity = opacity;
+        }
+        if (!opacity || (path.pour === pour && path.x === x && path.away === away && path.grow === grow)) return;
+        if (!!path.grow !== (grow > 0)) stick.classList.toggle('saved', grow > 0);
+        Object.assign(path, { pour, x, away, grow });
+        stick.style.transform = `translate(calc(${mix(mix(96, x, ease(pour)), target, grow)}cqw + ${shift}px), ${y}cqh) rotate(${(1 - pour) * path.angle}deg) scale(${1 + grow * 2}, ${1 - grow * .35})`;
       });
     }
     return { el, paint };
@@ -60,7 +78,7 @@ function castRow({ index, piles, total, line: value }) {
   let lastStep, lastTime;
   function paint(step, ms) {
     const delay = step === 1 ? 0 : rowDelay(index);
-    const end = motionEnd(step) - (step === 1 ? 0 : rowDelay(3));
+    const end = motionEnd(step, first) - (step === 1 ? 0 : rowDelay(3));
     const t = Math.max(0, Math.min(end, ms - delay));
     if (step === lastStep && t === lastTime) return;
     if (step !== 4 || lastStep !== 4) groups.forEach((g) => g.paint(step, t));
@@ -69,14 +87,15 @@ function castRow({ index, piles, total, line: value }) {
     const add = step < 4 ? 0 : ease(part(t, 0, 340));
     math.style.opacity = add;
     sum.style.opacity = add;
+    mark.parentNode.classList.toggle('unfilled', add < 1);
     mark.style.opacity = add;
     mark.style.transform = `scaleX(${add})`;
   }
   return { el, paint, mark, reset: () => { lastStep = null; } };
 }
 
-function scene(result, rows) {
-  const casts = rows.map(castRow);
+function scene(result, rows, first) {
+  const casts = rows.map((row) => castRow(row, first));
   const tube = h('div', { class: 'cast-tube' }, h('i'));
   const field = h('div', { class: 'cast-field' }, casts.map((c) => c.el), tube);
   let picked;
@@ -102,7 +121,7 @@ function scene(result, rows) {
     if (step === 1) {
       const tip = ease(part(ms, 0, 480));
       tube.style.transform = `rotate(${35 - tip * 154}deg)`;
-      tube.style.opacity = 1 - part(ms, 810, 300);
+      tube.style.opacity = 1 - part(ms, 1010, 300);
     }
     if (step !== 5) {
       paths = null;
@@ -127,103 +146,91 @@ function scene(result, rows) {
 
 export function drawStage(root, result, first, record) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const times = durations(first);
-  const last = times.length;
-  const picture = scene(result, settled(result, 1).rows);
+  const picture = scene(result, settled(result, 1).rows, first);
   const caption = h('div', { class: 'cast-caption', 'aria-live': 'polite', 'aria-atomic': 'true' });
   const key = h('div', { class: 'cast-key' }, ['solid', 'one break', 'two breaks'].map((name, i) =>
     h('span', {}, i + 3, line(i), h('span', { class: 'sr-title', text: name }))));
   const button = (text, onclick) => h('button', { type: 'button', class: 'btn quiet', text, onclick });
   const back = button('Back', () => move(-1));
-  const play = button('Pause', () => {
-    if (playing) pause();
-    else if (elapsed >= duration()) {
-      if (current.step === last) go();
-      else show(current.step + 1, true);
-    } else { playing = true; sync(); }
-  });
+  const play = button('Pause', () => update(draw.playing ? draw.pause : draw.play));
   const next = button('Next', () => move(1));
-  const skip = button('Skip', () => show(last, true, times[last - 1] - 650));
-  const read = button(`Read passage ${result.n}`, go);
+  const skip = button('Skip', () => update(draw.skip));
+  const read = button(`Read passage ${result.n}`, () => update(draw.read));
   read.className = 'btn primary';
   const stage = h('section', { class: 'stage', 'aria-label': 'Four casts of 64 sticks, one for each line' },
-    caption, picture.el, key, h('div', { class: 'cast-controls' }, back, play, next, skip),
-    read, h('a', { class: 'small', href: '#/about?s=how', text: 'How the draw works' }));
+    caption, picture.el, key, h('div', { class: 'cast-controls' }, back, play, next, skip, read),
+    h('a', { class: 'small', href: '#/about?s=how', text: 'How the draw works' }));
   const hash = location.hash;
   const events = new AbortController();
   const { signal } = events;
-  let current, link, playing, elapsed, frame, previous;
-  const duration = () => times[current.step - 1];
-  const active = () => !signal.aborted && stage.isConnected && location.hash === hash;
+  const stop = () => events.abort();
+  const draw = drawController({ first, reduced, record, navigate(link) { stop(); location.hash = link; } });
+  let frame, shown, running;
 
-  function stop() {
-    events.abort();
-  }
-  function go() {
-    if (!active() || !link) return;
-    stop();
-    location.hash = link;
-  }
-  function pause() { playing = false; sync(); }
-  function move(delta) {
-    show(manualStep(current.step, elapsed, delta), false);
-  }
-  function show(step, autoplay, start = autoplay ? 0 : times[step - 1]) {
-    if (!active()) return;
-    current = visit(current, step);
-    if (current.record) link = record();
-    playing = autoplay;
-    elapsed = start;
-    stage.dataset.step = step;
-    const state = settled(result, step);
-    fill(caption, h('small', { text: step === 1 ? 'This is how we pick a random number from 1 to 81.' : `Step ${step} of ${last}` }),
-      h('span', { text: state.caption }),
-      state.summed && h('span', { class: 'sr-title', text: state.picked ? lineNames(result.lines) :
-        state.rows.map((r) => r.piles.map((p) => p.kept).join(' + ') + ' = ' + r.total).join('. ') }));
-    picture.paint(step, reduced ? duration() : elapsed);
-    sync();
-  }
-  function sync() {
-    cancelAnimationFrame(frame);
-    previous = undefined;
-    play.textContent = playing ? 'Pause' : 'Play';
-    back.disabled = current.step === 1 && !playing;
-    next.disabled = current.step === last && elapsed >= duration();
-    read.hidden = current.step !== last || playing;
-    if (playing && !document.hidden && active()) frame = requestAnimationFrame(tick);
-  }
-  function tick(now) {
-    if (!active()) return stop();
-    if (document.hidden) return;
-    const before = elapsed;
-    elapsed += now - (previous ?? now);
-    previous = now;
-    if (elapsed >= duration()) {
-      if (current.step === last) go();
-      else show(current.step + 1, true);
-      return;
+  function announce(step, playing) {
+    const { caption: text, rows, picked, summed } = settled(result, step);
+    let detail = '';
+    if (!playing && picked) detail = `Lines from the bottom: ${lineNames(result.lines)}.`;
+    else if (!playing && step > 1) {
+      const counts = rows.map(({ piles, total }) => {
+        const values = piles.map((p) => step === 2 ? p.size : p.kept);
+        return summed ? values.join(' + ') + ' = ' + total : values.join(', ');
+      });
+      detail = (step === 2 ? 'Pile sizes' : summed ? 'Sums' : 'Kept sticks') + ' from the bottom: ' + counts.join('. ') + '.';
+      if (step === 3) detail += ' If a pile leaves none, keep 1.';
     }
-    if (!reduced && before < motionEnd(current.step)) picture.paint(current.step, elapsed);
-    frame = requestAnimationFrame(tick);
+    fill(caption, h('small', { 'aria-hidden': 'true', text: step === 1 ? 'This is how we pick a random number from 1 to 81.' : `Step ${step} of 5` }),
+      h('span', { text }), detail && h('span', { class: 'sr-title', text: detail }));
+  }
+
+  function move(delta) {
+    const fromRead = document.activeElement === read;
+    update(() => draw.move(delta));
+    if (draw.step === 5) read.focus();
+    else if (draw.step === 1) next.focus();
+    else if (fromRead) back.focus();
+  }
+
+  function update(action, resize = false) {
+    if (signal.aborted || !stage.isConnected || location.hash !== hash) return stop();
+    cancelAnimationFrame(frame);
+    const before = draw.elapsed;
+    action();
+    if (signal.aborted) return;
+    const { step, elapsed, playing } = draw;
+    const end = motionEnd(step, first);
+    if (shown !== step || running !== playing) {
+      stage.dataset.step = step;
+      announce(step, playing);
+      play.textContent = playing ? 'Pause' : 'Play';
+      back.disabled = step === 1 && !playing;
+    }
+    if (resize || shown !== step || before < end) picture.paint(step, elapsed);
+    if (shown !== step || (before < end && elapsed >= end)) {
+      const done = step === 5 && elapsed >= end;
+      read.hidden = !done;
+      next.hidden = done;
+      play.hidden = skip.hidden = reduced || done;
+    }
+    shown = step;
+    running = playing;
+    if (playing && !document.hidden) frame = requestAnimationFrame((now) => update(() => draw.tick(now)));
   }
 
   fill(root, stage);
   window.scrollTo(0, 0);
-  signal.addEventListener('abort', () => cancelAnimationFrame(frame), { once: true });
+  signal.addEventListener('abort', () => { draw.stop(); cancelAnimationFrame(frame); }, { once: true });
   addEventListener('hashchange', stop, { signal });
-  addEventListener('pagehide', (e) => e.persisted ? pause() : stop(), { signal });
-  addEventListener('resize', () => {
-    picture.resize();
-    picture.paint(current.step, reduced ? duration() : elapsed);
-  }, { signal });
-  document.addEventListener('visibilitychange', sync, { signal });
+  addEventListener('pagehide', (e) => e.persisted ? update(draw.pause) : stop(), { signal });
+  addEventListener('resize', () => update(picture.resize, true), { signal });
+  document.addEventListener('visibilitychange', () => update(() => draw.hide(document.hidden)), { signal });
   addEventListener('keydown', (e) => {
     if (e.altKey || e.metaKey || e.ctrlKey || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
     e.preventDefault();
     move(e.key === 'ArrowLeft' ? -1 : 1);
   }, { signal });
-  show(reduced ? last : 1, !reduced);
+  update(() => draw.hide(document.hidden));
   stage.tabIndex = -1;
-  stage.focus({ preventScroll: true });
+  (reduced ? read : stage).focus({ preventScroll: true }); // the Draw button is gone; keep the reader's place
   return events;
 }

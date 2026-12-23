@@ -244,7 +244,7 @@ export function howSection({ standalone = false } = {}) {
   root.append(
     standalone ? h('h1', { text: 'How the draw works' }) : h('h3', { text: 'How the draw works' }),
     h('p', { text: 'The draw uses 64 sticks to make one line at a time. Four lines make a figure, and the figure names one of the 81 passages.' }),
-    h('p', { text: 'The tube in the animation comes from temple fortune sticks (求籤, asking by drawing a stick): people shake a bamboo tube until one stick falls out. The counting comes from another practice, dividing plant stalks into piles by hand. Yang Xiong’s Taixuan jing (太玄經), an old book of 81 figures, counts 36 stalks by threes. In the sources we found, the version with 64 sticks and three piles is modern; Russell Cottrell credits it to Derek Walters.' }),
+    h('p', { text: 'The tube in the animation comes from temple fortune sticks (求籤, asking by drawing a stick): people shake a bamboo tube until one stick falls out. The counting comes from another practice, dividing plant stalks into piles by hand. Yang Xiong’s Taixuan jing (太玄經), an old book of 81 figures, starts with 36 stalks. It sets a few apart, divides the rest and counts by threes. In the sources we found, the version with 64 sticks and three piles is modern; Russell Cottrell credits it to Derek Walters.' }),
     h('p', { text: 'By hand, you cast the same 64 sticks four times, and the animation shows all four casts at once.' }),
     h('ol', { class: 'how-steps' },
       h('li', {}, h('b', { text: 'Split. ' }), 'Divide the 64 sticks at random into three piles.'),

@@ -2,20 +2,24 @@
 import { bundleRemainder } from './draw.js';
 
 export function durations(first) {
-  return first ? [3200, 2600, 3600, 2800, 2800] : [2000, 1600, 2200, 1800, 2000];
+  return first ? [3200, 2600, 3600, 2800, 2800] : [2000, 1600, 2500, 1800, 2000];
 }
 
 export function rowDelay(index) {
   return [0, 300, 400, 500][index];
 }
 
-// Time for the last moving part to settle, before the reading pause.
-export function motionEnd(step) {
-  return [1470, 560 + rowDelay(3), 1080 + rowDelay(3), 340 + rowDelay(3), 1920][step - 1];
+export function sweep(first) {
+  return first ? 1100 : 700;
 }
 
-export function manualStep(step, elapsed, delta) {
-  if (delta > 0 && elapsed < motionEnd(step)) return step;
+// Time for the last moving part to settle, before the reading pause.
+export function motionEnd(step, first) {
+  return [1470, 560 + rowDelay(3), 200 + sweep(first) + 200 + 360 + rowDelay(3), 340 + rowDelay(3), 1920][step - 1];
+}
+
+export function manualStep(step, elapsed, delta, first) {
+  if (delta > 0 && elapsed < motionEnd(step, first)) return step;
   return Math.max(1, Math.min(5, step + delta));
 }
 
@@ -37,11 +41,64 @@ export function settled(result, step) {
       kept: bundleRemainder(size),
     })),
   }));
-  return { caption, rows, split: step >= 2, counted: step >= 3, summed: step >= 4, picked: step === 5 ? result.n : null };
+  return { caption, rows, summed: step >= 4, picked: step === 5 ? result.n : null };
 }
 
 /** Record on entry to the grid, even when the reader skips straight there. */
 export function visit(previous, step) {
   const record = step === 5 && !previous?.recorded;
   return { step, recorded: record || !!previous?.recorded, record };
+}
+
+// The view supplies frame timestamps. Only visible, playing time counts.
+export function drawController({ first = false, reduced = false, record, navigate }) {
+  const times = durations(first);
+  const last = times.length;
+  let current, elapsed, playing, previous, hidden, stopped, link;
+
+  function show(step, auto, start = auto ? 0 : times[step - 1]) {
+    if (stopped) return;
+    current = visit(current, step);
+    elapsed = start;
+    playing = auto;
+    previous = undefined;
+    if (current.record) link = record();
+  }
+  function stop() { stopped = true; playing = false; }
+  function read() {
+    if (stopped || current.step !== last) return;
+    stop();
+    navigate(link);
+  }
+  function pause() { playing = false; previous = undefined; }
+  function play() {
+    if (stopped || reduced || playing) return;
+    if (elapsed < times[current.step - 1]) playing = true;
+    else if (current.step < last) show(current.step + 1, true);
+    else read();
+  }
+  function move(delta) {
+    show(manualStep(current.step, elapsed, delta, first), false);
+  }
+  function skip() {
+    if (!reduced) show(last, true, times[last - 1] - 650);
+  }
+  function hide(value) { hidden = value; previous = undefined; }
+  function tick(now) {
+    if (!playing || hidden) return;
+    elapsed += now - (previous ?? now);
+    previous = now;
+    if (elapsed < times[current.step - 1]) return;
+    if (current.step === last) read();
+    else show(current.step + 1, true, elapsed - times[current.step - 1]);
+    previous = now;
+  }
+
+  show(reduced ? last : 1, !reduced);
+  return {
+    get step() { return current.step; },
+    get elapsed() { return elapsed; },
+    get playing() { return playing; },
+    play, pause, move, skip, tick, stop, hide, read,
+  };
 }
