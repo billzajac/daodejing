@@ -7,6 +7,8 @@ questions, and writes a journal. Live at https://dao.windupworkshop.com (Cloudfl
 readers there (`worker/old-address.js`): a page that offers to bring a journal kept at the old address (to
 `#/moved` here, `app/js/moved.js`, by postMessage), a last service worker at `/sw.js` that retires the old copy
 once its tabs close, and a 301 for everything else. Deploy order for a domain change: see `wrangler.tao.jsonc`.
+The repo and folder were `tao-of-power` until 2026-12-22 (GitHub redirects; `~/code/tao-of-power` is a symlink for the sibling apps' paths).
+The Google Cloud project ID is still `tao-of-power`: do not rename it in the audio scripts.
 The main user reads on a phone, in the Brave browser. Test at phone width.
 
 ## Commands
