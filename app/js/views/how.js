@@ -8,9 +8,9 @@ import { openSheet } from '../sheet.js';
 
 const EXAMPLES = [
   { label: '20 · 25 · 19', bundles: [20, 25, 19], note: 'An ordinary cast.' },
-  { label: '21 · 22 · 21', bundles: [21, 22, 21], note: 'Two bundles come out even.' },
+  { label: '21 · 22 · 21', bundles: [21, 22, 21], note: 'Two piles come out even.' },
   { label: '17 · 30 · 17', bundles: [17, 30, 17], note: 'The most sticks set aside.' },
-  { label: '31 · 2 · 31', bundles: [31, 2, 31], note: 'A tiny middle bundle.' },
+  { label: '31 · 2 · 31', bundles: [31, 2, 31], note: 'A tiny middle pile.' },
 ];
 const LINE_NAME = ['a solid line', 'a line broken once', 'a line broken twice'];
 const PLACE = ['first (bottom)', 'second', 'third', 'fourth (top)'];
@@ -30,7 +30,7 @@ export function lineGlyph(v, width = 72) {
   return svg;
 }
 
-/** Rows of sticks grouped by threes; count() animates one bundle. */
+/** Rows of sticks grouped by threes; count() animates one pile. */
 function stickRow(name, n, { whole = false } = {}) {
   const sticks = Array.from({ length: n }, () => h('span', { class: 'st' }));
   const groups = [];
@@ -56,12 +56,12 @@ function stickRow(name, n, { whole = false } = {}) {
         const [s1, s2, s3] = last.children;
         s1.classList.add('dim'); s2.classList.add('dim'); s3.classList.add('kept');
         tally.textContent = 'none left → 1 set aside';
-        return `${name}: ${n} is exactly ${n / 3} threes, nothing left. The rule: take one stick out and set it aside. This bundle gives 1.`;
+        return `${name}: ${n} is exactly ${n / 3} threes, nothing left. The rule: take one stick out and set it aside. This pile gives 1.`;
       }
       last.classList.add('kept-grp');
       tally.textContent = `${rem} left → ${rem} set aside`;
-      if (n < 3) return `${name}: only ${n} ${n > 1 ? 'sticks' : 'stick'} — fewer than three, so there is nothing to count off. Set ${n > 1 ? 'both' : 'it'} aside. This bundle gives ${rem}.`;
-      return `${name}: ${Math.floor(n / 3)} threes make ${n - rem}; ${rem} ${rem > 1 ? 'sticks are' : 'stick is'} left. Set ${rem > 1 ? 'them' : 'it'} aside. This bundle gives ${rem}.`;
+      if (n < 3) return `${name}: only ${n} ${n > 1 ? 'sticks' : 'stick'} — fewer than three, so there is nothing to count off. Set ${n > 1 ? 'both' : 'it'} aside. This pile gives ${rem}.`;
+      return `${name}: ${Math.floor(n / 3)} threes make ${n - rem}; ${rem} ${rem > 1 ? 'sticks are' : 'stick is'} left. Set ${rem > 1 ? 'them' : 'it'} aside. This pile gives ${rem}.`;
     },
   };
 }
@@ -76,9 +76,9 @@ function castSteps(bundles, ui, { intro, onLine }) {
   });
   steps.push(() => {
     rows.length = 0;
-    ['Right bundle', 'Middle bundle', 'Left bundle'].forEach((name, i) => rows.push(stickRow(name, bundles[i])));
+    ['Right pile', 'Middle pile', 'Left pile'].forEach((name, i) => rows.push(stickRow(name, bundles[i])));
     ui.stage.replaceChildren(...rows.map((r) => r.el));
-    ui.caption.textContent = `Divide them at random into three bundles: ${bundles.join(', ')} (together 64). Count the right one first.`;
+    ui.caption.textContent = `Divide them at random into three piles: ${bundles.join(', ')} (together 64). Count the right one first.`;
   });
   [0, 1, 2].forEach((i) => steps.push(async () => { const alive = ui.alive; const text = await rows[i].count(alive); if (alive() && text) ui.caption.textContent = text; }));
   steps.push(() => {
@@ -95,9 +95,9 @@ function whyThreeToFive() {
   openSheet({
     kind: 'Why?', title: 'Why the total is always 3, 4, or 5',
     build: () => h('div', {},
-      h('p', {}, h('b', { text: 'Never less than 3. ' }), 'Every bundle gives at least 1 stick. If a bundle leaves 1 or 2, you set those aside. If it comes out even (nothing left), the rule says to take one stick out anyway. So three bundles always give at least 1 + 1 + 1 = 3. That is why 0, 1, or 2 can never happen.'),
-      h('p', {}, h('b', { text: 'Never more than 5. ' }), 'Every bundle gives at most 2, so the most you could imagine is 2 + 2 + 2 = 6. But for all three bundles to leave 2, each bundle must be a multiple of 3 plus 2. Add three of those and you get a multiple of 3 plus 6 — which is a multiple of 3. 64 is not: it is 63 + 1. So 6 can never happen.'),
-      h('p', {}, h('b', { text: 'Why 64 matters. ' }), 'The three remainders (before the take-one rule) must add up to what 64 leaves when divided by 3 — that is 1, or 1 + 3 = 4. With 63 sticks they would have to add up to 0, 3, or 6, and all three bundles could come out even at once. The 64th stick is what tilts every cast into 3, 4, or 5.'),
+      h('p', {}, h('b', { text: 'Never less than 3. ' }), 'Every pile gives at least 1 stick. If a pile leaves 1 or 2, you set those aside. If it comes out even (nothing left), the rule says to take one stick out anyway. So three piles always give at least 1 + 1 + 1 = 3. That is why 0, 1, or 2 can never happen.'),
+      h('p', {}, h('b', { text: 'Never more than 5. ' }), 'Every pile gives at most 2, so the most you could imagine is 2 + 2 + 2 = 6. But for all three piles to leave 2, each pile must be a multiple of 3 plus 2. Add three of those and you get a multiple of 3 plus 6 — which is a multiple of 3. 64 is not: it is 63 + 1. So 6 can never happen.'),
+      h('p', {}, h('b', { text: 'Why 64 matters. ' }), 'The three remainders (before the take-one rule) must add up to what 64 leaves when divided by 3 — that is 1, or 1 + 3 = 4. With 63 sticks they would have to add up to 0, 3, or 6, and all three piles could come out even at once. The 64th stick is what tilts every cast into 3, 4, or 5.'),
       h('div', { class: 'how-key' },
         h('div', {}, lineGlyph(0, 64), h('span', { text: '3 → solid' })),
         h('div', {}, lineGlyph(1, 64), h('span', { text: '4 → broken once' })),
@@ -138,7 +138,7 @@ function figureTable() {
 }
 
 export function howSection({ standalone = false } = {}) {
-  const root = h('section', { class: 'how' });
+  const root = h('section', { class: 'how', id: 's-how' });
   const stage = h('div', { class: 'how-stage', 'aria-live': 'polite' });
   const caption = h('p', { class: 'how-caption' });
   const result = h('div', { class: 'how-result' });
@@ -244,11 +244,13 @@ export function howSection({ standalone = false } = {}) {
   root.append(
     standalone ? h('h1', { text: 'How the draw works' }) : h('h3', { text: 'How the draw works' }),
     h('p', { text: 'The draw uses 64 sticks to make one line at a time. Four lines make a figure, and the figure names one of the 81 passages.' }),
+    h('p', { text: 'The tube in the animation comes from temple fortune sticks (求籤, asking by drawing a stick): people shake a bamboo tube until one stick falls out. The counting comes from another practice, dividing plant stalks into piles by hand. Yang Xiong’s Taixuan jing (太玄經), an old book of 81 figures, counts 36 stalks by threes. In the sources we found, the version with 64 sticks and three piles is modern; Russell Cottrell credits it to Derek Walters.' }),
+    h('p', { text: 'By hand, you cast the same 64 sticks four times, and the animation shows all four casts at once.' }),
     h('ol', { class: 'how-steps' },
-      h('li', {}, h('b', { text: 'Split. ' }), 'Divide the 64 sticks at random into three bundles.'),
-      h('li', {}, h('b', { text: 'Count by threes. ' }), 'Take one bundle and remove sticks three at a time until fewer than three are left.'),
-      h('li', {}, h('b', { text: 'Set aside the rest. ' }), 'One or two sticks are left: set them aside. If none are left, take one stick out and set that aside instead. So every bundle gives 1 or 2.'),
-      h('li', {}, h('b', { text: 'Repeat ' }), 'for the other two bundles, then add up what you set aside. ',
+      h('li', {}, h('b', { text: 'Split. ' }), 'Divide the 64 sticks at random into three piles.'),
+      h('li', {}, h('b', { text: 'Count by threes. ' }), 'Take one pile and remove sticks three at a time until fewer than three are left.'),
+      h('li', {}, h('b', { text: 'Set aside the rest. ' }), 'One or two sticks are left: set them aside. If none are left, take one stick out and set that aside instead. So every pile gives 1 or 2.'),
+      h('li', {}, h('b', { text: 'Repeat ' }), 'for the other two piles, then add up what you set aside. ',
         h('button', { type: 'button', class: 'mark', 'aria-haspopup': 'dialog', onclick: whyThreeToFive }, 'The total is always 3, 4, or 5.'),
         h('sup', { class: 'fn-q', 'aria-hidden': 'true', text: ' why?' })),
       h('li', {}, h('b', { text: 'Make the bottom line first. ' }), 'Then gather all 64 sticks again for each new line, until there are four lines, one above the other.')),
