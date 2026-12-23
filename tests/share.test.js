@@ -6,7 +6,7 @@ test('shareTarget: home shares the bare site URL', () => {
   const t = shareTarget('https://dao.windupworkshop.com/#/');
   assert.equal(t.url, 'https://dao.windupworkshop.com/');
   assert.equal(t.path, '/');
-  assert.match(t.title, /Tao of Power/);
+  assert.equal(t.title, 'Daodejing');
 });
 
 test('shareTarget: a passage link drops the private draw id', () => {

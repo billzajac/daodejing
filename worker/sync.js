@@ -15,7 +15,7 @@ const SESSION_DAYS = 400;
 const CHALLENGE_MS = 5 * 60000;
 const MAX_BODY = 512 * 1024;
 const SIGNUPS_PER_DAY = 300;
-const RP_NAME = 'Daodejing · Tao of Power';
+const RP_NAME = 'Daodejing';
 
 const LIB = { generateRegistrationOptions, verifyRegistrationResponse, generateAuthenticationOptions, verifyAuthenticationResponse };
 

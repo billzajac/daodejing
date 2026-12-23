@@ -6,7 +6,7 @@ import { mountShareMenu } from './share-menu.js';
 
 export { installMode } from './share-menu.js';
 
-const SITE = 'Daodejing · Tao of Power';
+const SITE = 'Daodejing';
 
 /** What to share for a page. A passage link drops the private draw id (?d=…). */
 export function shareTarget(href) {

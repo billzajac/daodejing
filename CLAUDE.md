@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Daodejing · Tao of Power: an interactive tool for exploring the Daodejing
+Daodejing (called "Daodejing · Tao of Power" until 2026-12-22): an interactive tool for exploring the Daodejing
 (also spelled Tao Te Ching). A reader draws one of 81 passages with a virtual 64-stick method,
 reads a new English rendering with tap-to-open notes on the Chinese, answers
 questions, and writes a journal. Live at https://dao.windupworkshop.com (Cloudflare). Its first address, tao.windupworkshop.com, sends
