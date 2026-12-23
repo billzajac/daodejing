@@ -275,6 +275,7 @@ b.cast-slot { font-size: min(1.3rem, 5.6vw); color: var(--ivory); }
   font: inherit; color: inherit; cursor: pointer; border-radius: 3px;
   min-width: 1.2em;
 }
+.about .han, .how .han { min-width: 24px; } /* smaller text: keep room for a thumb */
 .han.glossed { color: var(--seal); }
 .han:active, .han.open { background-color: var(--wash); }
 

@@ -200,7 +200,7 @@ export function drawStage(root, result, first, record, practice = null) {
   const { signal } = events;
   const stop = () => events.abort();
   const draw = drawController({ first, reduced, record, practice: !!practice, navigate(link) { stop(); location.hash = link; } });
-  let frame, shown, running;
+  let frame, shown, running, said;
   let title = ''; // the passage's title, under its number at the end; loaded long before, except on a slow first visit
   let placed = false; // the How section builds its stage before the page is on screen
 
@@ -216,7 +216,16 @@ export function drawStage(root, result, first, record, practice = null) {
       detail = (step === 2 ? 'Pile sizes' : summed ? 'Sums' : 'Kept sticks') + ' from the bottom: ' + counts.join('. ') + '.';
     }
     const aside = { 1: 'This is how we pick a random number from 1 to 81.', 3: 'None left over? Keep 1.' }[step];
-    fill(caption, h('span', {}, h('span', { class: 'sr-title', text: `Step ${step} of 5. ` }), text), aside && h('small', { text: aside }), picked && title && h('small', { class: 'cast-title', text: title }), detail && h('span', { class: 'sr-title', text: detail }));
+    // A new step is read out whole. Later in the same step (the title came late, or playback stopped) only the
+    // added part is: the parts already there stay as they are.
+    const fresh = said !== step;
+    said = step;
+    caption.setAttribute('aria-atomic', String(fresh));
+    if (fresh) fill(caption, h('span', {}, h('span', { class: 'sr-title', text: `Step ${step} of 5. ` }), text), aside && h('small', { text: aside }));
+    const spoken = caption.querySelector('.cast-detail');
+    if (spoken && spoken.textContent !== detail) spoken.remove();
+    if (picked && title && !caption.querySelector('.cast-title')) caption.firstChild.after(h('small', { class: 'cast-title', text: title }));
+    if (detail && !caption.querySelector('.cast-detail')) caption.append(h('span', { class: 'sr-title cast-detail', text: detail }));
   }
 
   function move(delta) {
