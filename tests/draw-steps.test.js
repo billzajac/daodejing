@@ -42,9 +42,14 @@ test('each step settles independently of the previous step', () => {
   }
 });
 
-test('first draw lasts 15 seconds and later draws last 9.9 seconds', () => {
-  assert.deepEqual(durations(true), [3200, 2600, 3600, 2800, 2800]);
-  assert.deepEqual(durations(false), [2000, 1600, 2500, 1800, 2000]);
+test('Count and Add hold still for over a second before the next step; the last only shows Read', () => {
+  assert.deepEqual(durations(true), [3200, 2600, 5600, 3900, 2700]);
+  assert.deepEqual(durations(false), [2000, 1600, 4400, 3000, 2700]);
+  for (const first of [true, false]) {
+    const still = durations(first).map((ms, i) => ms - motionEnd(i + 1, first));
+    assert.ok(still.slice(0, 2).every((ms) => ms >= 500) && still.slice(2, 4).every((ms) => ms >= 1000), String(still));
+    assert.ok(still[4] >= 0 && still[4] < 500, String(still));
+  }
   assert.deepEqual([0, 1, 2, 3].map(rowDelay), [0, 300, 400, 500]);
 });
 
@@ -61,7 +66,7 @@ test('only the first grid visit records a draw, including Skip and reduced motio
 
 test('Next finishes motion first and advances during the reading pause', () => {
   const end = motionEnd(3, false);
-  assert.equal(motionEnd(3, true) - end, 400);
+  assert.equal(Math.round(motionEnd(3, true) - end), 560);
   assert.equal(manualStep(3, end, 1, true), 3);
   assert.equal(manualStep(3, end, 1, false), 4);
   assert.equal(manualStep(2, 100, 1), 2);

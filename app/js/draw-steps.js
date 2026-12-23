@@ -1,9 +1,13 @@
 // Five steps: pour, split, count, add, find the figure.
 import { bundleRemainder } from './draw.js';
 
+// Each step moves, then holds still long enough to look (Billy, 2026-12-22: slower from Count on).
 export function durations(first) {
-  return first ? [3200, 2600, 3600, 2800, 2800] : [2000, 1600, 2500, 1800, 2000];
+  return first ? [3200, 2600, 5600, 3900, 2700] : [2000, 1600, 4400, 3000, 2700];
 }
+
+/** How much slower a step's movement runs than the times written in draw-stage.js: the threes leave slowest. */
+export const pace = (step) => [1, 1, 1.4, 1.25, 1.25][step - 1];
 
 export function rowDelay(index) {
   return [0, 300, 400, 500][index];
@@ -15,7 +19,7 @@ export function sweep(first) {
 
 // Time for the last moving part to settle, before the reading pause.
 export function motionEnd(step, first) {
-  return [1470, 560 + rowDelay(3), 200 + sweep(first) + 200 + 360 + rowDelay(3), 340 + rowDelay(3), 1920][step - 1];
+  return pace(step) * [1470, 560 + rowDelay(3), 200 + sweep(first) + 200 + 360 + rowDelay(3), 340 + rowDelay(3), 1920][step - 1];
 }
 
 export function manualStep(step, elapsed, delta, first) {

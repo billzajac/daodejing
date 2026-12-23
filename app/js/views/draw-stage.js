@@ -1,7 +1,7 @@
 // One clock drives the sticks, the figure and the passage change.
 import { h, fill, lineNames } from '../ui.js';
 import { linesFor } from '../draw.js';
-import { drawController, durations, motionEnd, rowDelay, settled, sweep } from '../draw-steps.js';
+import { drawController, durations, motionEnd, pace, rowDelay, settled, sweep } from '../draw-steps.js';
 
 const part = (t, start, length) => Math.max(0, Math.min(1, (t - start) / length));
 const ease = (p) => 1 - (1 - p) ** 3;
@@ -77,7 +77,7 @@ function castRow({ index, piles, total, line: value }, first) {
   let lastStep, lastTime;
   function paint(step, ms) {
     const delay = step === 1 ? 0 : rowDelay(index);
-    const end = motionEnd(step, first) - (step === 1 ? 0 : rowDelay(3));
+    const end = motionEnd(step, first) / pace(step) - (step === 1 ? 0 : rowDelay(3));
     const t = Math.max(0, Math.min(end, ms - delay));
     if (step === lastStep && t === lastTime) return;
     if (step !== 4 || lastStep !== 4) groups.forEach((g) => g.paint(step, t));
@@ -93,7 +93,7 @@ function castRow({ index, piles, total, line: value }, first) {
   return { el, paint, mark, reset: () => { lastStep = null; } };
 }
 
-function scene(result, rows, first) {
+function scene(result, rows, first, onPick) {
   const casts = rows.map((row) => castRow(row, first));
   const tube = h('div', { class: 'cast-tube' }, h('i'));
   const field = h('div', { class: 'cast-field' }, casts.map((c) => c.el), tube);
@@ -104,6 +104,7 @@ function scene(result, rows, first) {
     if (n === result.n) {
       picked = cell;
       cell.className = 'picked';
+      cell.onclick = () => { if (cell.classList.contains('landed')) onPick(); }; // the same as Read, which a keyboard and a screen reader have
       // It is shown larger: grow toward the inside of the grid, away from the tray's edge.
       cell.style.transformOrigin = `${Math.floor(i / 9) * 12.5}% ${(i % 9) * 12.5}%`;
     }
@@ -136,6 +137,7 @@ function scene(result, rows, first) {
     field.classList.add('landing');
     if (!paths) { measure(); casts.forEach((c) => c.reset()); }
     const landed = ms >= 1160;
+    picked.classList.toggle('landed', landed);
     grid.style.opacity = part(ms, 0, 440);
     grid.style.setProperty('--rest', 1 - .62 * part(ms, 1160, 500)); // the other 80 step back
     casts.forEach(({ mark }, i) => {
@@ -155,10 +157,11 @@ function scene(result, rows, first) {
  */
 export function drawStage(root, result, first, record, practice = null) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const picture = scene(result, settled(result, 1).rows, first);
+  const picture = scene(result, settled(result, 1).rows, first, () => update(draw.read));
   const caption = h('div', { class: 'cast-caption', 'aria-live': 'polite', 'aria-atomic': 'true' });
   const key = h('div', { class: 'cast-key' }, ['solid', 'one break', 'two breaks'].map((name, i) =>
     h('span', {}, i + 3, line(i), h('span', { class: 'sr-title', text: name }))));
+  caption.onclick = () => { if (caption.classList.contains('opens')) update(draw.read); }; // "Your figure is number N."
   const button = (text, onclick) => h('button', { type: 'button', class: 'btn quiet', text, onclick });
   const back = button('Back', () => move(-1));
   const play = button('', () => update(draw.playing ? draw.pause : draw.play));
@@ -231,7 +234,7 @@ export function drawStage(root, result, first, record, practice = null) {
       back.disabled = step === 1 && !playing;
     }
     bars[step - 1].firstChild.style.transform = `scaleX(${Math.min(1, elapsed / times[step - 1])})`;
-    if (resize || shown !== step || before < end) picture.paint(step, elapsed);
+    if (resize || shown !== step || before < end) picture.paint(step, elapsed / pace(step));
     if (shown !== step || (before < end && elapsed >= end)) {
       const done = step === 5 && elapsed >= end;
       const held = [play, next, skip, read, again].find((b) => b === document.activeElement);
@@ -240,6 +243,7 @@ export function drawStage(root, result, first, record, practice = null) {
       next.hidden = done;
       play.hidden = skip.hidden = reduced || done;
       again.hidden = !(practice && done);
+      caption.classList.toggle('opens', done);
       if (held?.hidden || (done && waiting)) (done ? read : next).focus({ preventScroll: true }); // the button in use went away
     }
     shown = step;

@@ -155,12 +155,12 @@ export function makeSyncer({ fetch, getJournal, setJournal, snapshot = () => tru
    * that refused() stops is not applied (now or from the queue): it returns false, the editor keeps its text
    * on screen (its after() does not run), and onBlocked() says so.
    */
-  function gate(fn, st = null) {
+  function gate(fn, st = null, dropped = null) {
     if (guardWrite()) {
-      if (refused(st)) { onBlocked(); return false; }
+      if (refused(st)) { onBlocked(); dropped?.(); return false; }
       fn(); return true;
     }
-    queue.push({ fn, st: st || stamp() }); // guardWrite() caught up: stamp() is the account and WIPED of now
+    queue.push({ fn, st: st || stamp(), dropped }); // guardWrite() caught up: stamp() is the account and WIPED of now
     if (!draining) { draining = true; onDefer(); onWaiting(true); drain(); }
     return false;
   }
@@ -169,8 +169,8 @@ export function makeSyncer({ fetch, getJournal, setJournal, snapshot = () => tru
     draining = false;
     let blocked = false;
     for (const it of queue.splice(0)) {
-      if (refused(it.st)) { blocked = true; continue; }
-      gate(it.fn, it.st);
+      if (refused(it.st)) { blocked = true; it.dropped?.(); continue; }
+      gate(it.fn, it.st, it.dropped);
     }
     if (blocked) onBlocked();
     if (!draining) onWaiting(false);

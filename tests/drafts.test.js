@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { draftWriter, releaseDrafts, setDraftGate, typedText } from '../app/js/drafts.js';
+import { draftWriter, releaseGone, setDraftGate, typedText } from '../app/js/drafts.js';
 
 /** One draft key in storage. */
 function key(v = '') {
@@ -78,17 +78,40 @@ test('S2: while the gate is closed a write is queued once, and writes the text o
   assert.equal(k.v, 'abc');
 });
 
-test('S4: releaseDrafts writes what is unsaved and ends every open writer (the text box and the question line)', () => {
+test('S4: releaseGone writes what is unsaved and ends the writers whose box left the page (the text box and the question line)', () => {
   const t = key(); const q = key('null');
   let text = ''; let qv = 'null';
-  const a = writer(t, () => text, { delay: 600 });
-  const b = writer(q, () => qv, { delay: 600 });
+  const el = { isConnected: true };
+  const a = writer(t, () => text, { delay: 600, el });
+  const b = writer(q, () => qv, { delay: 600, el });
+  const m = key(); let note = 'n';
+  const margin = writer(m, () => note); // a margin note has no el: its sheet releases it
   text = 'half a thought'; a.schedule();
   qv = '{"id":"q1"}'; b.schedule();
-  releaseDrafts(); // navigation: both timers are still waiting
-  assert.deepEqual([t.v, q.v], ['half a thought', '{"id":"q1"}']);
+  releaseGone(); // the next page still loads: the box is on screen and takes typing
+  text = 'half a thought and more'; a.schedule();
+  el.isConnected = false;
+  releaseGone(); // the next page shows: both timers are still waiting
+  assert.deepEqual([t.v, q.v], ['half a thought and more', '{"id":"q1"}']);
   text = 'later'; a.schedule(); a.flush();
-  assert.equal(t.v, 'half a thought', 'ended');
+  assert.equal(t.v, 'half a thought and more', 'ended');
+  note = 'typed on'; margin.schedule();
+  assert.equal(m.v, 'typed on', 'the margin note goes on');
+  margin.release();
+});
+
+test('a write the gate refused does not block the next one', () => {
+  let drop;
+  setDraftGate((fn, dropped) => { drop = dropped; return false; });
+  const k = key();
+  let text = 'a';
+  const w = writer(k, () => text);
+  w.schedule();
+  drop();
+  setDraftGate(openGate);
+  text = 'ab'; w.schedule();
+  assert.equal(k.v, 'ab');
+  w.release();
 });
 
 test('A8: a writer made before a removal writes nothing until the reader types again after it', () => {

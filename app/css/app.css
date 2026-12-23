@@ -206,8 +206,9 @@ b.cast-slot { font-size: min(1.3rem, 5.6vw); color: var(--ivory); }
 .cast-grid > div { display: grid; align-content: center; justify-items: center; gap: 3px; font: 12px/1 var(--serif); color: var(--bamboo); opacity: var(--rest, 1); }
 .cast-grid > div > div { display: flex; flex-direction: column-reverse; gap: 2px; width: 61%; }
 .cast-grid .cast-line { height: 2px; }
+.cast-grid .picked.landed, .cast-caption.opens { cursor: pointer; }
 .cast-grid .picked { background: var(--cinnabar-2); color: var(--seal-ink-2); border-radius: 5px; font-weight: 700; transform: scale(1.9); box-shadow: 0 0 26px 4px var(--cinnabar-glow); z-index: 1; }
-.landing { z-index: 2; }
+.landing { z-index: 2; pointer-events: none; } /* a tap reaches the figure under it */
 .landing .cast-bed, .landing strong { visibility: hidden; }
 .landing .cast-print { background: none; }
 .cast-controls { display: flex; justify-content: center; align-items: center; gap: .75rem; min-height: 60px; margin: 12px 0 0; }

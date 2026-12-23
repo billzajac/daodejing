@@ -144,7 +144,8 @@ the old files.
   entry (`reviseEntry`). A save rebuilds a list only when no other text box
   in it holds typed text (text that differs from its `defaultValue`). A
   removal in another tab never clears a text box that holds typed text.
-  Drafts: the last writer wins. A draft writer made before the latest
+  Drafts: the last writer wins. The passage box saves its draft until the next page shows (`releaseGone()` in
+  the router), not until `hashchange`: the old page takes typing while the next one loads. A draft writer made before the latest
   removal writes only after the reader types again. Saving an entry clears
   its draft only if the draft still holds the saved text. A new writer must
   use the gate. Opening or reloading checks for updates. A visible, untouched

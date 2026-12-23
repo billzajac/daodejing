@@ -8,7 +8,7 @@ const open = new Set();
 let gate = (fn) => { fn(); return true; };
 let generation = () => null;
 
-/** Set the gate every draft write goes through, and how to read the removal count (the WIPED value). */
+/** Set the gate every draft write goes through (it calls its second argument when it refuses a write that waited), and how to read the removal count (the WIPED value). */
 export function setDraftGate(fn, gen = () => null) { gate = fn; generation = gen; }
 
 /**
@@ -17,9 +17,10 @@ export function setDraftGate(fn, gen = () => null) { gate = fn; generation = gen
  * a pause in typing.
  * schedule(): the reader changed something; write after the delay (at once when delay is 0). flush(): write
  * now if something is unsaved. clearIf(v): remove the draft if it still holds v (the text just saved).
- * release(): the editor goes away; write what is unsaved, then stop.
+ * release(): the editor goes away; write what is unsaved, then stop. `el`: the text box; releaseGone() ends the
+ * writer once it has left the page. A writer without `el` (a margin note) is released by its owner.
  */
-export function draftWriter({ load, save, value, delay = 0 }) {
+export function draftWriter({ load, save, value, el, delay = 0 }) {
   let gen = generation(); // the removal this writer last saw the reader type after
   let timer = null;
   let pending = false; // changed since the last write that storage took
@@ -34,9 +35,10 @@ export function draftWriter({ load, save, value, delay = 0 }) {
       queued = false;
       if (generation() !== gen) return; // removed since the reader last typed: the old text stays removed
       if (save(value()) !== false) pending = false;
-    });
+    }, () => { queued = false; }); // refused (another account signed in meanwhile): the next write may run
   };
   const w = {
+    gone: () => Boolean(el) && !el.isConnected,
     schedule() {
       if (!live) return;
       gen = generation();
@@ -53,8 +55,11 @@ export function draftWriter({ load, save, value, delay = 0 }) {
   return w;
 }
 
-/** Leaving the page: every open writer writes what is unsaved, then stops. */
-export function releaseDrafts() { for (const w of [...open]) w.release(); }
+/**
+ * The router showed a page: each writer whose text box is no longer in the document writes what is unsaved,
+ * then stops. Not at hashchange: the old page stays, and takes typing, until the new one has loaded.
+ */
+export function releaseGone() { for (const w of [...open]) if (w.gone()) w.release(); }
 
 /**
  * True when a text box under `root` holds typed text that is not saved: its text differs from the text it

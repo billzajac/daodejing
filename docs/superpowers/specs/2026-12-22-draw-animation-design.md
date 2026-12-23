@@ -88,7 +88,8 @@ order; the draw recorded once under back/next/skip.
 8. **A pile that comes out even** keeps its last three on screen; one of them is kept, two go. This settled state has a test.
 
 ## Changes on the evening of 2026-12-22 (Billy; these win over all of the above)
-1. **The passage opens only on "Read passage N".** The draw, and Skip, stop on the figure and wait. The figure is the moment of the draw.
+1. **The passage opens only when the reader asks: "Read passage N", or a tap on the highlighted figure or on "Your figure is number N."** The draw, and Skip, stop on the figure and wait. The figure is the moment of the draw.
 2. **Lacquer tray.** The stage is a dark lacquer tray in both themes, with red-tipped bamboo sticks, an ivory figure, and a progress bar of five
    named steps (Cast, Split, Count, Add, Find); a tap on a name goes to that step. The picked figure steps out of the grid.
 3. **Practice draws.** The How section runs the same stage; nothing is saved.
+4. **Slower from Count on.** Cast and Split keep their pace. The threes leave 1.4 times slower, Add and Find move 1.25 times slower, and Count and Add hold still for over a second. About 18 s for a first draw, 14 s for later ones.

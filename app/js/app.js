@@ -5,7 +5,7 @@ import { showBuild } from './build-stamp.js';
 import { startTrail, makeReturns, lastTap, waitLeft, bringBack, placeOnLoad, returnPlace, findRecord, blink, focusQuiet } from './trail.js';
 import * as journalStore from './journal.js';
 import { makeSyncer, available as passkeysAvailable, REC, WIPED, BLOCKED } from './sync.js';
-import { setDraftGate, typedText } from './drafts.js';
+import { releaseGone, setDraftGate, typedText } from './drafts.js';
 import { makeState } from './store.js';
 import { drawView } from './views/draw.js';
 import { passageView } from './views/passage.js';
@@ -114,7 +114,7 @@ function afterWipe() {
   dispatchEvent(new HashChangeEvent('hashchange'));
 }
 syncer.onWipedElsewhere(afterWipe);
-setDraftGate((fn) => syncer.gate(fn), () => { try { return localStorage.getItem(WIPED); } catch { return null; } });
+setDraftGate((fn, dropped) => syncer.gate(fn, null, dropped), () => { try { return localStorage.getItem(WIPED); } catch { return null; } });
 
 // While a passkey sign-in or sign-up runs, the Journal page is not built again from another tab's change (its
 // account prompt must stay on screen). A change skipped meanwhile builds the page when the ceremony ends.
@@ -223,6 +223,7 @@ async function route(e) {
   if (!live()) return; // a newer route started while this page loaded; its view took no editors (live, above)
   loading = null;
   clear(view).append(node);
+  releaseGone(); // the old page's text box saved drafts until now
   const section = (hash.split('/')[1] || 'draw').split('?')[0];
   const navKey = { art: 'browse', stories: 'browse', culture: 'browse' }[section] || section;
   for (const a of document.querySelectorAll('[data-nav]')) {

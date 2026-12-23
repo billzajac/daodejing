@@ -11,7 +11,7 @@ import { planLine, wrapWords, wordCell } from '../words.js';
 import { state } from '../app.js';
 import { syncCard } from './sync-ui.js';
 import { addEntry, saveDraft, loadDraft, saveDraftQ, loadDraftQ, byNewest } from '../journal.js';
-import { draftWriter, releaseDrafts, typedText } from '../drafts.js';
+import { draftWriter, typedText } from '../drafts.js';
 import { entryList } from './journal.js';
 import { marginTabs } from '../margin.js';
 import { brushPanel } from '../brush.js';
@@ -727,22 +727,21 @@ function questionSection(qs, jbox) {
   return box;
 }
 
-// One set of global listeners saves the drafts on screen (the text box and the question line). Leaving the
-// page writes what is unsaved and ends every writer (releaseDrafts), so a timer cannot write later.
+// One set of global listeners saves the drafts on screen (the text box and the question line). When the
+// router has put another page in place, it ends them (releaseGone): what is unsaved is written first.
 let current = [];
 addEventListener('pagehide', () => { for (const w of current) w.flush(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) for (const w of current) w.flush(); });
-addEventListener('hashchange', () => { releaseDrafts(); current = []; });
 
 const qText = (q) => (q ? JSON.stringify({ id: q.id, claim: q.claim }) : ''); // '' is "no draft", as for text
 
 function journalBox(n, draw) {
   const ta = keepAboveKeyboard(h('textarea', { id: 'jtext', 'aria-label': 'Your thoughts on this passage', placeholder: 'What arises?' }));
+  for (const w of current) w.release(); // before the draft is read: the same passage may be built again
   ta.value = loadDraft(n);
   let q = loadDraftQ(n);
-  for (const w of current) w.release();
-  const writer = draftWriter({ load: () => loadDraft(n), save: (v) => saveDraft(n, v), value: () => ta.value, delay: 600 });
-  const qWriter = draftWriter({ load: () => qText(loadDraftQ(n)), save: (v) => saveDraftQ(n, v ? JSON.parse(v) : null), value: () => qText(q) });
+  const writer = draftWriter({ load: () => loadDraft(n), save: (v) => saveDraft(n, v), value: () => ta.value, el: ta, delay: 600 });
+  const qWriter = draftWriter({ load: () => qText(loadDraftQ(n)), save: (v) => saveDraftQ(n, v ? JSON.parse(v) : null), value: () => qText(q), el: ta });
   current = [writer, qWriter];
   const qLine = h('div', { class: 'jq', hidden: true });
   const showQ = () => {
