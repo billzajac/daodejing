@@ -53,3 +53,4 @@ jobs:
           fi
           npx wrangler deploy
           npx wrangler deploy -c wrangler.tao.jsonc
+          node scripts/check-live.mjs https://dao.windupworkshop.com/
