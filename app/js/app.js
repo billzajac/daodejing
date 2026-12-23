@@ -230,10 +230,10 @@ async function route(e) {
     const on = a.dataset.nav === (section === 'p' ? '' : navKey || 'draw');
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
-  // A passage page keeps its place while the same passage builds again; another passage starts at the top
-  // (a link in a note or a sheet can go there from far down the page). Other pages always start at the top.
+  // A passage page keeps its place while the same passage builds again. Every other page starts at the top, also a
+  // passage opened from far down a long page (About, Art) or from a link in a sheet.
   const passageNo = hash.match(/^#\/p\/(\d+)/)?.[1] || null;
-  if (back || first) { /* bringBack below */ } else if (!passageNo || (shownPassage && passageNo !== shownPassage)) window.scrollTo(0, 0);
+  if (back || first) { /* bringBack below */ } else if (!passageNo || passageNo !== shownPassage) window.scrollTo(0, 0);
   shownPassage = passageNo;
   trackView(hash, routes.map(([re]) => re));
   view.focus({ preventScroll: true });
