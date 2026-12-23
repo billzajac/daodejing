@@ -71,3 +71,18 @@ Time: about 10 s from tap to passage at most, captions readable. No step longer 
 ## Tests
 Pure step logic in its own module with node tests: settled states for remainders 0, 1, 2; piles smaller than 3; totals 3/4/5; the row to line
 order; the draw recorded once under back/next/skip.
+
+## Changes after Fable's review (these win over the text above)
+1. **First draw is slower.** With no earlier draws in the journal, about 15 s; later draws about 9–10 s. Both open the passage by themselves
+   at the end (Billy's request), unless the reader has used Back, Next, or Pause.
+2. **One row leads.** In steps 2 to 5 the bottom row (first line) runs about 300 ms ahead, and the others follow it upward.
+3. **Kept sticks are large.** A stick in a pile is about 2 px wide on a phone. Kept sticks move out to a count slot, about 3× wider, with
+   the number beside them. The threes fade away in a quick sweep.
+4. **Captions of about 6 to 10 words.** Merge steps 3 and 4: "Take away threes. Keep what is left." Show "None left? Keep 1." only at a pile where
+   that happens. The key (3 solid, 4 one break, 5 two breaks) is on screen from step 1.
+5. **Figure into grid.** The finished figure moves into its cell. Cells show the figure and its number; 9 columns fit 360 px.
+6. **One pile order.** Left, middle, right on screen, and the sum is written in the same order. `cast.bundles` is `[right, middle, left]`.
+   The How section may keep its own order (it counts the right one first).
+7. **"Four sets" is a way of showing it.** By hand, one set of 64 is gathered and cast four times. Caption: "64 sticks, cast four times. Here, all at once."
+   The How section says the same in one sentence.
+8. **A pile that comes out even** keeps its last three on screen; one of them is kept, two go. This settled state has a test.
