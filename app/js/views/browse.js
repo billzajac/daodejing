@@ -1,5 +1,5 @@
 // All 81 tetragrams in the grid the draw ends on (nine columns, read down), filterable by theme.
-import { h, tetragram } from '../ui.js';
+import { h, tetragram, visitChoice } from '../ui.js';
 import { linesFor } from '../draw.js';
 import { getIndex } from '../data.js';
 import { libraryLinks } from './library.js';
@@ -10,10 +10,10 @@ const THEMES = [
 ];
 
 export async function browseView() {
+  const theme = visitChoice('theme', 'all', THEMES.map(([k]) => k));
   const idx = await getIndex();
-  let theme = 'all';
   const chips = THEMES.map(([k, label]) => h('button', {
-    type: 'button', class: 'chip', text: label, onclick: () => { theme = k; show(); },
+    type: 'button', class: 'chip', text: label, onclick: () => { theme.set(k); show(); },
   }));
   const titles = Array.from({ length: 81 }, (_, i) => idx.passages?.[i + 1]?.title || '');
   const name = (i) => `Passage ${i + 1}${titles[i] ? `: ${titles[i]}` : ''}`;
@@ -36,16 +36,16 @@ export async function browseView() {
   };
   const grid = h('div', { class: 'grid', onpointerover: (e) => { if (e.pointerType === 'mouse') point(e); }, onpointerleave: point, onfocusin: point, onfocusout: point }, cells);
   const show = () => {
-    chips.forEach((chip, i) => chip.setAttribute('aria-pressed', String(THEMES[i][0] === theme)));
-    const label = THEMES.find(([k]) => k === theme)[1];
+    chips.forEach((chip, i) => chip.setAttribute('aria-pressed', String(THEMES[i][0] === theme.value)));
+    const label = THEMES.find(([k]) => k === theme.value)[1];
     const lit = cells.filter((cell, i) => {
-      const on = theme !== 'all' && idx.passages?.[i + 1]?.theme === theme;
+      const on = theme.value !== 'all' && idx.passages?.[i + 1]?.theme === theme.value;
       cell.classList.toggle('lit', on);
       cell.setAttribute('aria-label', on ? `${name(i)}. Theme: ${label}` : name(i));
       return on;
     });
-    grid.classList.toggle('themed', theme !== 'all');
-    status.textContent = theme === 'all' ? 'Tap a figure to read its passage.' : `${label}: ${lit.length} passages`;
+    grid.classList.toggle('themed', theme.value !== 'all');
+    status.textContent = theme.value === 'all' ? 'Tap a figure to read its passage.' : `${label}: ${lit.length} passages`;
   };
   show();
   return h('section', {}, libraryLinks('browse'), h('h1', { text: 'The 81 passages' }),

@@ -2,6 +2,7 @@
 import { h, tetragram, lineNames } from '../ui.js';
 import { drawTetragram } from '../draw.js';
 import { openSheet } from '../sheet.js';
+import { hanIn } from '../notes.js';
 import { drawStage } from './draw-stage.js';
 
 /** One line on its own (not a whole tetragram). */
@@ -111,5 +112,5 @@ export function howSection({ standalone = false } = {}) {
 }
 
 export function howView() {
-  return howSection({ standalone: true });
+  return hanIn(howSection({ standalone: true }));
 }

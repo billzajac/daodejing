@@ -10,6 +10,8 @@ const want = new Set();
 for (const ch of src) for (const s of ch.segments) for (const c of hanOnly(s.zh)) want.add(c);
 // Also cover characters in Wang Bi notes so notes can be tappable.
 for (const ch of src) for (const s of ch.segments) for (const c of hanOnly(s.wangbi || '')) want.add(c);
+// And the characters in the About and How pages' own text and in the glossary, which are tappable too.
+for (const f of ['app/js/views/about.js', 'app/js/views/how.js', 'app/data/glossary.json']) for (const c of hanOnly(readFileSync(new URL(f, root), 'utf8'))) want.add(c);
 
 const out = {};
 const lines = readFileSync(new URL('sources/raw/unihan/Unihan_Readings.txt', root), 'utf8').split('\n');

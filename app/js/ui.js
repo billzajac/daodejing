@@ -15,6 +15,19 @@ export function h(tag, attrs = {}, ...children) {
   return el;
 }
 
+/**
+ * A choice on a page (an order, a filter) that belongs to this visit: it is kept in the history entry, so Back and
+ * a reload show it again and a new visit starts fresh. Call it before the view's first await.
+ */
+export function visitChoice(key, first, allowed) {
+  const was = history.state?.choice?.[key];
+  let value = allowed.includes(was) ? was : first;
+  return {
+    get value() { return value; },
+    set(v) { value = v; history.replaceState({ ...history.state, choice: { ...history.state?.choice, [key]: v } }, ''); },
+  };
+}
+
 export function s(tag, attrs = {}, ...children) {
   return h(tag, { ...attrs, svg: true }, ...children);
 }

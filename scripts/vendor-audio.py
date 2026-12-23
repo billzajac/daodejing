@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'app' / 'audio'
 BASE = 'https://raw.githubusercontent.com/hugolpz/audio-cmn/master/24k-abr/syllabs/'
 TREE = 'https://api.github.com/repos/hugolpz/audio-cmn/git/trees/master?recursive=1'
-H = {'User-Agent': 'TaoAudioVendor/1.0'}
+H = {'User-Agent': 'audio-vendor/1.0'}
 MARKS = {'ā': 'a1', 'á': 'a2', 'ǎ': 'a3', 'à': 'a4', 'ē': 'e1', 'é': 'e2', 'ě': 'e3', 'è': 'e4', 'ī': 'i1', 'í': 'i2', 'ǐ': 'i3', 'ì': 'i4',
          'ō': 'o1', 'ó': 'o2', 'ǒ': 'o3', 'ò': 'o4', 'ū': 'u1', 'ú': 'u2', 'ǔ': 'u3', 'ù': 'u4', 'ǖ': 'ü1', 'ǘ': 'ü2', 'ǚ': 'ü3', 'ǜ': 'ü4'}
 

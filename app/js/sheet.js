@@ -31,7 +31,7 @@ function onPopState() {
     if (depth > base) { go(base - depth); return; } // landed on stale entries: keep going back
     const trimmed = depth < base;
     if (trimmed) stack.splice(depth, base - depth); // the step we started removed levels
-    for (let i = 1; i <= queued; i++) history.pushState({ sheet: depth + i }, '');
+    for (let i = 1; i <= queued; i++) history.pushState(entry(depth + i), '');
     queued = 0;
     if (trimmed) { if (stack.length) render('back'); else hide(); }
     return;
@@ -39,6 +39,12 @@ function onPopState() {
   // A move by the reader (back or forward gesture, browser buttons).
   if (depth < stack.length) popTo(depth);
   else if (depth > stack.length) go(stack.length - depth); // stale entries (after a link or a forward move)
+}
+
+/** A sheet's history entry. It carries the page's choices (visitChoice in ui.js), so a reload with a sheet open keeps them. */
+function entry(level) {
+  const choice = history.state?.choice;
+  return choice ? { choice, sheet: level } : { sheet: level };
 }
 
 if (typeof window !== 'undefined') {
@@ -288,7 +294,7 @@ export function openSheet({ title, kind, build, key, onClose, origin: from, focu
   if (!opening && el && bodyEl.contains(el)) stack.at(-1).ret = { ...recordOf(bodyEl, el, bodyEl), scrollTop: bodyEl.scrollTop };
   closes++; // an open cancels the return of a close still under way
   stack.push({ title, kind, build, key, onClose });
-  if (pending) queued++; else history.pushState({ sheet: stack.length }, '');
+  if (pending) queued++; else history.pushState(entry(stack.length), '');
   const wait = waitLeft(tap?.at, tap?.kb);
   if (opening) {
     const view = document.getElementById('view');

@@ -50,6 +50,12 @@ the old files.
     the Journal page (`route` passes `{ back }`) brings that visit's search and filters back (a visit id in
     `history.state.jbVisit`, read by `journalVisit()` before the view's await); other opens start fresh.
   - `js/draw.js` stick-draw logic (crypto random). `js/brush.js` stroke-by-stroke calligraphy.
+  - `js/connections.js` which passages a picture, story, or modern work goes with (`artUses`, `works`), and the
+    links to them (`passageLinks`). Works match by title without a closing bracket note: keep a work's title the same under each passage.
+  - `visitChoice()` in `js/ui.js` keeps an order or a filter in the history entry (Browse, Stories, In our time): Back and a reload
+    show it again, a new visit starts fresh. `hanIn()` in `js/notes.js` makes the Chinese in a built page tappable (About, How);
+    each character there and in the glossary needs a lexicon entry (`tests/lexicon-pages.test.js`): run `build-unihan.mjs`,
+    `build-lexicon-base.mjs`, `subset-fonts.sh`, `vendor-audio.py`.
   - `js/views/*` one module per page.
   - `data/passages/NN.json` one file per passage (rendering, notes, lenses, plates, questions).
   - `data/lexicon.json` is generated: `lexicon-add/merged/*.json` merges into it (`scripts/merge-lexicon.mjs`).

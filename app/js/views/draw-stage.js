@@ -1,6 +1,7 @@
 // One clock drives the sticks, the figure and the passage change.
 import { h, fill, lineNames } from '../ui.js';
 import { linesFor } from '../draw.js';
+import { getIndex } from '../data.js';
 import { counting, drawController, durations, motionEnd, pace, rowDelay, settled, threes } from '../draw-steps.js';
 
 const part = (t, start, length) => Math.max(0, Math.min(1, (t - start) / length));
@@ -200,6 +201,7 @@ export function drawStage(root, result, first, record, practice = null) {
   const stop = () => events.abort();
   const draw = drawController({ first, reduced, record, practice: !!practice, navigate(link) { stop(); location.hash = link; } });
   let frame, shown, running;
+  let title = ''; // the passage's title, under its number at the end; loaded long before, except on a slow first visit
   let placed = false; // the How section builds its stage before the page is on screen
 
   function announce(step, playing) {
@@ -214,7 +216,7 @@ export function drawStage(root, result, first, record, practice = null) {
       detail = (step === 2 ? 'Pile sizes' : summed ? 'Sums' : 'Kept sticks') + ' from the bottom: ' + counts.join('. ') + '.';
     }
     const aside = { 1: 'This is how we pick a random number from 1 to 81.', 3: 'None left over? Keep 1.' }[step];
-    fill(caption, h('span', {}, h('span', { class: 'sr-title', text: `Step ${step} of 5. ` }), text), aside && h('small', { text: aside }), detail && h('span', { class: 'sr-title', text: detail }));
+    fill(caption, h('span', {}, h('span', { class: 'sr-title', text: `Step ${step} of 5. ` }), text), aside && h('small', { text: aside }), picked && title && h('small', { class: 'cast-title', text: title }), detail && h('span', { class: 'sr-title', text: detail }));
   }
 
   function move(delta) {
@@ -275,6 +277,7 @@ export function drawStage(root, result, first, record, practice = null) {
     e.preventDefault();
     move(e.key === 'ArrowLeft' ? -1 : 1);
   }, { signal });
+  getIndex().then((idx) => { title = idx.passages?.[result.n]?.title || ''; if (shown === 5 && !signal.aborted) announce(5, running); }).catch(() => {});
   update(() => draw.hide(document.hidden));
   stage.tabIndex = -1;
   if (practice?.play) update(draw.play);

@@ -3,6 +3,7 @@ import { h, fill, tetragram, lineNames, fmtDate, toast, keepAboveKeyboard } from
 import { linesFor } from '../draw.js';
 import { getPassage, getLexicon, getArt, getEchoes, getWing, getCulture, getParallels } from '../data.js';
 import { parallelsSection } from '../parallels.js';
+import { artUses, passageLinks, workKey, works } from '../connections.js';
 import { openSheet, closeAll, sheetOpen } from '../sheet.js';
 import { rich, openChar, hanify, linkRefs, openNote } from '../notes.js';
 import { isHan, passageChars, segmentsFor, plainLine, wordsOf, zhClauses, CLAUSE_END } from '../markup.js';
@@ -56,13 +57,13 @@ const LENS = [
  */
 export async function openItem(kind, id, n, guard = () => true) {
   if (kind === 'note') { const { rich: p } = await getPassage(n); if (!hasItem(p?.notes, id)) return false; if (!guard()) return false; openNote(id, { notes: p.notes }, { passage: n }); return true; }
-  if (kind === 'story') { const art = await getArt(); const st = hasItem(art.stories, id) ? art.stories[id] : null; if (!st) return false; if (!guard()) return false; openStory(st, {}, { links: true }); return true; }
+  if (kind === 'story') { const art = await getArt(); const st = hasItem(art.stories, id) ? art.stories[id] : null; if (!st) return false; if (!guard()) return false; openStory(st, {}, { from: n ?? null }); return true; }
   if (kind === 'art') {
     const art = await getArt();
     const a = hasItem(art.catalog, id) ? art.catalog[id] : null;
     const used = Object.entries(art.passages || {}).flatMap(([m, l]) => l.filter((e) => e.id === id).map((e) => [Number(m), e]));
     if (!a || !used.length) return false;
-    if (!guard()) return false; openArt(a, used[0][1], {}, { passages: used.map(([m]) => m) });
+    if (!guard()) return false; openArt(a, used[0][1], {}, { passages: used.map(([m]) => m), from: n ?? null });
     return true;
   }
   if (kind === 'echo') { const ec = await getEchoes(); const e = (hasItem(ec.passages, String(n)) ? ec.passages[n] : []).find((x) => x.id === id); if (!e) return false; if (!guard()) return false; openEcho(e, {}, { passages: [n] }); return true; }
@@ -537,7 +538,8 @@ function sourceName(url) {
   return 'Wikimedia Commons';
 }
 
-export function openArt(a, entry, ctx, { passages } = {}) {
+/** passages: those the picture goes with; from: the passage on screen, which the links leave out. */
+export function openArt(a, entry, ctx, { passages, from = null } = {}) {
   track('art', String(a.file).replace(/^art\//, '').replace(/\.jpg$/, ''));
   openSheet({
     kind: 'Painting', title: a.title,
@@ -547,17 +549,13 @@ export function openArt(a, entry, ctx, { passages } = {}) {
       h('p', { class: 'muted small', text: credit(a) }),
       entry.look ? rich(entry.look, ctx, { block: true }) : null,
       h('p', { class: 'src' }, `${a.license}. `, h('a', { href: a.source, target: '_blank', rel: 'noopener noreferrer', text: `Source: ${sourceName(a.source)}` })),
-      passageLinks(passages)),
+      goesWith(passages, from)),
   });
 }
 
-/** "Read passage N" chips, for sheets opened outside a passage page. */
-export function passageLinks(passages) {
-  if (!passages?.length) return null;
-  return h('p', { class: 'links' }, [...new Set(passages)].sort((x, y) => x - y).map((n) => h('a', { href: `#/p/${n}`, text: `Passage ${n}` })));
-}
+const goesWith = (passages, from) => passageLinks(passages, { label: from ? 'Also goes with' : 'Goes with', except: from });
 
-export function openStory(st, ctx = {}, { links = false } = {}) {
+export function openStory(st, ctx = {}, { from = null } = {}) {
   track('story', st.title);
   openSheet({
     kind: 'A story', title: st.title,
@@ -565,7 +563,8 @@ export function openStory(st, ctx = {}, { links = false } = {}) {
       const box = h('div', {});
       for (const para of String(st.text).split(/\n{2,}/)) box.append(rich(para, ctx, { block: true }));
       if (st.source) box.append(h('p', { class: 'src' }, 'From ', linkRefs(st.source), '. Retold for this page.'));
-      if (links) { const l = passageLinks(st.passages); if (l) box.append(l); }
+      const links = goesWith(st.passages, from);
+      if (links) box.append(links);
       return box;
     },
   });
@@ -606,7 +605,7 @@ export function openEcho(e, ctx = {}, { passages } = {}) {
         h('p', { lang }, hanify(e.quote, ctx)),
         e.quoteEn ? h('p', { class: 'muted' }, linkRefs(e.quoteEn)) : null) : null,
       ...String(e.body || '').split(/\n{2,}/).map((para) => rich(para, ctx, { block: true })),
-      passageLinks(passages)),
+      goesWith(passages)),
   });
 }
 
@@ -640,6 +639,7 @@ export function cultureLinks(c) {
 function cultureSection(n, culture) {
   const list = culture.passages?.[n] || [];
   if (!list.length) return null;
+  const all = works(culture);
   return h('section', { class: 'culture', 'aria-label': 'In our time' },
     h('h2', { text: 'In our time' }),
     h('p', { class: 'muted small', text: 'Songs, films, books, and shows that explore this passage, or show its opposite. “Watch” and “Listen” open a YouTube search for the work.' }),
@@ -649,7 +649,8 @@ function cultureSection(n, culture) {
         h('a', { href: c.link, target: '_blank', rel: 'noopener noreferrer', class: 'c-title', text: c.title }),
         h('span', { class: 'muted small', text: [c.creator, c.year].filter(Boolean).join(', ') })),
       h('p', { class: 'c-why' }, linkRefs(c.why)),
-      cultureLinks(c)))));
+      cultureLinks(c),
+      passageLinks(all.get(workKey(c)).map(([m]) => m), { label: 'Also goes with', except: n })))));
 }
 
 function echoSection(n, echoes, ctx) {
@@ -667,19 +668,21 @@ function artSection(n, art, ctx) {
   const entries = (art.passages?.[n] || []).filter((e) => art.catalog?.[e.id]);
   const stories = Object.values(art.stories || {}).filter((st) => (st.passages || []).includes(n));
   if (!entries.length && !stories.length) return null;
+  const uses = artUses(art);
   const box = h('section', { class: 'old-masters', 'aria-label': 'Paintings and stories' }, h('h2', { text: 'From the old masters' }));
   for (const e of entries) {
     const a = art.catalog[e.id];
+    const look = () => openArt(a, e, ctx, { passages: uses[e.id].map(([m]) => m), from: n });
     box.append(h('figure', { class: 'art' },
-      h('button', { class: 'art-btn', type: 'button', 'aria-label': `Look closer: ${a.title}`, onclick: () => openArt(a, e, ctx) },
+      h('button', { class: 'art-btn', type: 'button', 'aria-label': `Look closer: ${a.title}`, onclick: look },
         h('img', { src: a.file, alt: a.alt || a.title, width: a.w, height: a.h, loading: 'lazy', decoding: 'async' })),
       h('figcaption', {},
         h('b', { text: a.title }), ' ', h('span', { class: 'muted small', text: credit(a) }),
         e.caption ? h('span', { class: 'art-cap' }, rich(e.caption, ctx)) : null,
-        h('button', { class: 'btn quiet small-btn', type: 'button', text: 'How to look at it', onclick: () => openArt(a, e, ctx) }))));
+        h('button', { class: 'btn quiet small-btn', type: 'button', text: 'How to look at it', onclick: look }))));
   }
   for (const st of stories) {
-    box.append(h('button', { class: 'story-btn', type: 'button', onclick: () => openStory(st, ctx) },
+    box.append(h('button', { class: 'story-btn', type: 'button', onclick: () => openStory(st, ctx, { from: n }) },
       h('span', { class: 'kind', text: 'A story' }), h('span', { text: st.title })));
   }
   return box;

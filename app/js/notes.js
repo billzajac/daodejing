@@ -147,6 +147,22 @@ export function linkRefsIn(root) {
   return root;
 }
 
+/** Walk a built subtree and make the Chinese characters in its text tappable (not in links, buttons and headings). */
+export function hanIn(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.parentElement?.closest('a, button, summary, h1, h2, h3, h4, svg') || ![...n.textContent].some(isHan) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  const seen = new Set(); // the Tab key stops at a character once, not at each of its repeats
+  for (const n of nodes) {
+    const frag = hanify(n.textContent);
+    for (const b of frag.querySelectorAll('.han')) { if (seen.has(b.textContent)) b.tabIndex = -1; seen.add(b.textContent); }
+    n.replaceWith(frag);
+  }
+  return root;
+}
+
 /** Plain text → text + glossary buttons + tappable Han characters. Marks each term once per ctx.glossSeen. */
 const refHan = (t, ctx) => linkRefs(t, (x) => hanify(x, ctx));
 

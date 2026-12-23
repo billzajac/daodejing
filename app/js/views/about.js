@@ -1,7 +1,7 @@
 // How the draw works, sources, licenses, and where your data lives.
 import { h, s as svgEl, tetragram } from '../ui.js';
 import { getGlossary, getArt, getMap } from '../data.js';
-import { openGlossary, openChar, linkRefsIn } from '../notes.js';
+import { openGlossary, openChar, hanIn, linkRefsIn } from '../notes.js';
 import { howSection } from './how.js';
 import { getWing } from '../data.js';
 import { openWingNote, openArt } from './passage.js';
@@ -46,7 +46,7 @@ export async function aboutView(section, { live = () => true } = {}) {
   const wingIntro = (wing.passages?.['0'] || [])[0];
   const li = (...c) => h('li', {}, ...c);
   scrollToSection(section); // runs after route() attaches the page
-  return linkRefsIn(h('section', { class: 'about' },
+  return hanIn(linkRefsIn(h('section', { class: 'about' },
     h('h1', { text: 'About' }),
     h('p', { class: 'lead', text: 'This is an interactive tool for exploring the Daodejing. It offers a way to meet the text one passage at a time: by chance, slowly, with room to write. Below: where the text came from, who has used it and why, and how you might use it and this tool today.' }),
     libraryLinks(),
@@ -94,7 +94,7 @@ export async function aboutView(section, { live = () => true } = {}) {
     h('h3', { text: 'What this site counts' }),
     h('p', { text: 'To learn which parts of the site people use, the site counts page visits and a few actions (a draw, a search, a tap on a character or a note), with a random ID kept in your browser and the route you came from. It does not record your journal, the words you search for, your IP address, or anything that names you. If your browser sends “Do Not Track” or Global Privacy Control, nothing is counted. Cloudflare Web Analytics also counts page loads, without cookies.' }),
     h('p', { class: 'muted small', text: 'Tip: add this page to your home screen. It then works offline.' }),
-  ));
+  )));
 }
 
 const para = (t) => h('p', { text: t });

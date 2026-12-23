@@ -200,6 +200,12 @@
   ],
   "def": "ride, ascend; avail oneself of; numerary adjunct for vehicles"
  },
+ "乙": {
+  "py": [
+   "yǐ"
+  ],
+  "def": "second; 2nd heavenly stem"
+ },
  "九": {
   "py": [
    "jiǔ",
@@ -391,6 +397,12 @@
    "fù"
   ],
   "def": "give, deliver, pay, hand over; entrust"
+ },
+ "仙": {
+  "py": [
+   "xiān"
+  ],
+  "def": "Taoist super-being, transcendent, immortal; cent"
  },
  "代": {
   "py": [
@@ -840,6 +852,12 @@
   "story": "A person plus “to make”. For Xunzi it is a proud word: what is good in people is made, not born. For the Laozi it is what appears when cleverness comes out (18). The Guodian slips are reported to have it in passage 19 as a thing to cut off.",
   "gap": "“Hypocrisy” judges a motive. 偽 only says “made”; it is the reader who decides if made is false."
  },
+ "傅": {
+  "py": [
+   "fù"
+  ],
+  "def": "tutor, teacher; assist; surname"
+ },
  "備": {
   "py": [
    "bèi"
@@ -911,6 +929,12 @@
   ],
   "story": "儉 is the conduct of a person who holds in: few wants, little display, small cost to others. Confucians praised it in ritual and in a ruler’s household. The Laozi uses the word only in passage 67, as the second of three precious things: 儉故能廣, sparing and so able to be wide. Wang Bi explains that when cost is spared the world does not run short. Passage 59 praises a related quality with another word, 嗇, the farmer’s care in storing. The opposite is 奢, lavish, “stretched open”. The Mawangdui silk texts are reported to write the word with the character 檢.",
   "gap": "“Economy” is bookkeeping, “moderation” is a mean between extremes, “frugality” is about money. 儉 is a general drawing-in of the self, so that there is more room around it."
+ },
+ "儋": {
+  "py": [
+   "dān"
+  ],
+  "def": "a small jar; to bear a burden; a load of two"
  },
  "儼": {
   "py": [
@@ -1370,6 +1394,12 @@
   ],
   "def": "punishment, penalty; law"
  },
+ "列": {
+  "py": [
+   "liè"
+  ],
+  "def": "a line; to arrange in order, classify"
+ },
  "別": {
   "py": [
    "bié"
@@ -1602,6 +1632,12 @@
   "story": "Strength beside a weight. In the Laozi the good in movement is timing (8); the bellows, when it moves, gives more and more (5); who can bring the still thing to life by slow movement (15)? People move toward the place of death (50). The Dao has one movement: turning back (40). The short form is 动.",
   "gap": "English “movement” suggests progress or a cause. The Dao’s 動 goes back to where it came from."
  },
+ "勘": {
+  "py": [
+   "kān"
+  ],
+  "def": "investigate; compare; collate"
+ },
  "務": {
   "py": [
    "wù",
@@ -1736,6 +1772,12 @@
   "story": "Two human figures, one upright and one overturned: a thing becomes its other. Confucians used the word for the moral change that a ruler’s teaching works in the people. The Laozi adds 自: the ten thousand things will 自化, change of themselves, if lords and kings keep to not-doing (37), and “I do not act, and the people change of themselves” (57). The Zhuangzi makes 化 its word for the endless turning of one form of life into the next.",
   "gap": "“Transform” and “reform” suggest an agent and a goal. 化 can be a process with no agent and no better or worse: ice to water, a living thing to earth."
  },
+ "北": {
+  "py": [
+   "běi"
+  ],
+  "def": "north; northern; northward"
+ },
  "匠": {
   "py": [
    "jiàng"
@@ -1809,6 +1851,12 @@
   ],
   "def": "soldier; servant; at last, finally"
  },
+ "南": {
+  "py": [
+   "nán"
+  ],
+  "def": "south; southern part; southward"
+ },
  "博": {
   "py": [
    "bó"
@@ -1845,6 +1893,13 @@
    "jí"
   ],
   "def": "promptly, quickly, immediately"
+ },
+ "卷": {
+  "py": [
+   "juàn",
+   "juǎn"
+  ],
+  "def": "scroll; curl; make a comeback"
  },
  "卻": {
   "py": [
@@ -2077,6 +2132,12 @@
    "kè"
   ],
   "def": "may, can, -able; possibly"
+ },
+ "史": {
+  "py": [
+   "shǐ"
+  ],
+  "def": "history, chronicle, annals"
  },
  "右": {
   "py": [
@@ -2899,6 +2960,12 @@
   "story": "Hardness as of packed earth. In the Laozi it is the mark of death and of that which loses. People are soft and weak at birth and 堅 and stiff at death; the hard and strong are followers of death (76). Nothing is better than water at attacking the 堅 (78). The softest gallops over the most 堅 (43).",
   "gap": "“Firm” is praise in English. In the Laozi 堅 is a warning."
  },
+ "堆": {
+  "py": [
+   "duī"
+  ],
+  "def": "heap, pile, crowd; pile up"
+ },
  "堪": {
   "py": [
    "kān",
@@ -3047,6 +3114,12 @@
    "duō"
   ],
   "def": "much, many; more than, over"
+ },
+ "夢": {
+  "py": [
+   "mèng"
+  ],
+  "def": "dream; visionary; wishful"
  },
  "大": {
   "py": [
@@ -3263,6 +3336,12 @@
   ],
   "story": "A strip of wood or bamboo, written on, notched, and split; each party kept a half, and the halves were matched when the debt was due. In passage 79 the sage holds the left tally and makes no claim on anyone, and the one with 德 keeps the tally while the one without keeps the tithe. From the object comes the sense “to fit as two halves fit”: 默契, a silent understanding.",
   "gap": "“Contract” is paper and law courts. A 契 is a thing in the hand, and half of it is in the hand of someone else."
+ },
+ "奕": {
+  "py": [
+   "yì"
+  ],
+  "def": "in sequence, orderly; abundant"
  },
  "奢": {
   "py": [
@@ -3598,6 +3677,12 @@
   ],
   "story": "An old person above, a child below, and the child carries. 孝 was the root virtue of the Confucian family and later of imperial law. The Laozi names it twice, each time paired with 慈, a parent’s care. When the six kin are out of tune, there are 孝慈 (18). Drop the slogans of humaneness and duty, and the people return to 孝慈 (19). So the book has no quarrel with the thing. It notes when the word becomes loud.",
   "gap": "“Filial piety” is a term from Latin and the church. 孝 is concrete: to feed, to carry, to bury, to remember."
+ },
+ "孟": {
+  "py": [
+   "mèng"
+  ],
+  "def": "first in series; great, eminent"
  },
  "孤": {
   "py": [
@@ -4590,6 +4675,12 @@
   "story": "The Shuowen has no entry for 希 itself; it has 稀, with the grain sign, defined as “thinly spaced”. In the Laozi, 希 is the word for sound at its thinnest. What the ear cannot hear is named 希 (14); sparse speech is natural (23); the great note has sparse sound (41); few in the world attain the teaching without words (43). The modern sense “to hope” (希望) is later.",
   "gap": "“Inaudible” says the sound is absent. 希 says it is thin: the notes are far apart, and most of what is there is the interval."
  },
+ "帛": {
+  "py": [
+   "bó"
+  ],
+  "def": "silks, fabrics; wealth, property"
+ },
  "帝": {
   "py": [
    "dì"
@@ -4721,6 +4812,12 @@
    "pǐ"
   ],
   "def": "cover, shield, shelter, protect"
+ },
+ "店": {
+  "py": [
+   "diàn"
+  ],
+  "def": "shop, store; inn, hotel"
  },
  "度": {
   "py": [
@@ -5015,6 +5112,12 @@
    "yǐng"
   ],
   "def": "shadow; image, reflection; photograph"
+ },
+ "彳": {
+  "py": [
+   "chì"
+  ],
+  "def": "step with left foot; rad. no 60"
  },
  "役": {
   "py": [
@@ -5407,6 +5510,12 @@
   "gap": "“Mind” cuts off feeling and the body. “Heart” cuts off thought. Translators write “heart-mind”, which is exact and is not English.",
   "shuowen": "人心，土藏，在身之中。象形。",
   "shuowenEn": "The human heart, the organ of earth, in the middle of the body. A picture."
+ },
+ "忄": {
+  "py": [
+   "xīn"
+  ],
+  "def": "heart; radical number 61"
  },
  "必": {
   "py": [
@@ -6374,6 +6483,12 @@
   ],
   "def": "place; collect, arrange; employ"
  },
+ "揚": {
+  "py": [
+   "yáng"
+  ],
+  "def": "scatter, spread; praise"
+ },
  "握": {
   "py": [
    "wò",
@@ -7068,6 +7183,12 @@
   ],
   "def": "why? what? where?"
  },
+ "書": {
+  "py": [
+   "shū"
+  ],
+  "def": "book, letter, document; writings"
+ },
  "最": {
   "py": [
    "zuì",
@@ -7211,6 +7332,12 @@
    "bēn"
   ],
   "def": "root, origin, source; basis"
+ },
+ "東": {
+  "py": [
+   "dōng"
+  ],
+  "def": "east, eastern, eastward"
  },
  "枉": {
   "py": [
@@ -7469,6 +7596,12 @@
   ],
   "def": "bar of door, bolt of lock"
  },
+ "楚": {
+  "py": [
+   "chǔ"
+  ],
+  "def": "name of feudal state; clear"
+ },
  "業": {
   "py": [
    "yè"
@@ -7501,6 +7634,12 @@
   ],
   "story": "The top beam of a house, where the two slopes of the roof meet; then any utmost point. The Laozi asks who knows the 極 of disaster and fortune (58), and says that nobody knows the 極 of one who stores up 德 (59). Passage 28 speaks of a return to 無極, “that which has no ridge”, a term with a long later life in philosophy.",
   "gap": "“Limit” and “end” are flat. 極 is the ridge-line where one side becomes the other."
+ },
+ "楷": {
+  "py": [
+   "kǎi"
+  ],
+  "def": "model style of Chinese writing"
  },
  "榮": {
   "py": [
@@ -8041,6 +8180,12 @@
   "story": "A picture of a current. The Shuowen’s first word for it is “the level”: water is the thing that makes itself even, and builders found the horizontal with it. In the Laozi, water is the nearest visible thing to Dao. The highest good is like water: it benefits all things, does not contend, and stays in the low place that people hate (8). Nothing under heaven is softer or weaker than water, and nothing is better at attacking the hard and strong (78). The words written with water carry much of the book’s thought: 沖, 淵, 湛, 治, 江海, the rivers and seas that are kings of the valleys (66).",
   "gap": "For English, water is a substance, H2O. In this book it is a way of acting: to go down, to give, to take any shape, to wear away stone."
  },
+ "氵": {
+  "py": [
+   "shuǐ"
+  ],
+  "def": "water; radical number 85"
+ },
  "永": {
   "py": [
    "yǒng"
@@ -8151,6 +8296,12 @@
   ],
   "story": "Two words meet in this character. One is the Shuowen’s: water that wells up and rocks. The other is “hollow”, properly written 盅, a dish with 中 above it; the Shuowen defines 盅 as “the emptiness of a vessel” and quotes Laozi 4 as its example. Scribes used 沖 for both. The Laozi uses the word three times: Dao is 沖 and use does not fill it (4); the breaths 沖 and make harmony (42); great fullness seems 沖 (45). In later Chinese the word means mild and modest, as in 沖和 and 謙沖, and also to dash against. So the character holds a waiting bowl and moving water together.",
   "gap": "English “empty” is a lack, and often a sad one: an empty house, an empty life. 沖 is emptiness as capacity, with a hint of movement in it. No English adjective does both."
+ },
+ "河": {
+  "py": [
+   "hé"
+  ],
+  "def": "river; stream; the Yellow River"
  },
  "沸": {
   "py": [
@@ -8465,6 +8616,12 @@
   ],
   "def": "pure, clean, unspoiled"
  },
+ "淮": {
+  "py": [
+   "huái"
+  ],
+  "def": "river in Anhui province"
+ },
  "深": {
   "py": [
    "shēn"
@@ -8685,6 +8842,12 @@
   ],
   "story": "Water at the rim and over it. The Shuowen defines it by 盈 and adds 溢, to spill. The proverb 滿招損，謙受益, “fullness invites loss, modesty receives gain”, comes from the Book of Documents. In the Laozi the received text has 滿 once: gold and jade fill the hall (9). The Mawangdui silk texts are reported to read 盈 there. 滿 is commonly explained as a Han replacement, made to avoid the personal name of Emperor Hui, Liu Ying.",
   "gap": "“Full” is the end of a process in English. 滿 already includes the next moment: the spill."
+ },
+ "漢": {
+  "py": [
+   "hàn"
+  ],
+  "def": "the Chinese people, Chinese language"
  },
  "潔": {
   "py": [
@@ -9019,6 +9182,12 @@
   "story": "A word with two opposite faces. The usual sense is brightness and freshness: 爽 is the clear morning and the cool wind, and in modern speech it is anything that feels great. The other sense is to miss the mark: 爽約 is to break an appointment. The Laozi uses the second: the five flavors make a person’s mouth 爽 (12). Wang Bi glosses it as “to go wrong, to lose the mouth’s function”. The Zhuangzi and the Songs of Chu use it in the same way for a spoiled palate.",
   "gap": "No English word means both “fresh” and “ruined”. The line plays on the instant in which a reader hears the first sense before the second."
  },
+ "版": {
+  "py": [
+   "bǎn"
+  ],
+  "def": "printing blocks; edition"
+ },
  "牖": {
   "py": [
    "yǒu"
@@ -9046,6 +9215,12 @@
   ],
   "story": "Early Chinese kept two kinds of window apart. An opening in the roof, for smoke and light, was a 囱 (later 窗). An opening in a wall was a 牖, with a lattice of wood. The Analects tells that Confucius came to see a student who was very sick, did not go in, and held the man’s hand through the 牖. The Laozi names it twice: you chisel door and 牖 to make a room (11), and without a look out of the 牖 one may see heaven’s way (47). The Book of Odes uses it as a verb: Heaven 牖 the people, opens and leads them.",
   "gap": "“Window” suggests glass and a view. A 牖 was a cut in a thick earth wall: light, air, and a hand could go through it."
+ },
+ "牛": {
+  "py": [
+   "niú"
+  ],
+  "def": "cow, ox, bull; Kangxi radical 93; 9th lunar mansion, determinative star β Capricorni (Dabih)"
  },
  "牝": {
   "py": [
@@ -9718,6 +9893,12 @@
   ],
   "def": "all, every, everybody"
  },
+ "皇": {
+  "py": [
+   "huáng"
+  ],
+  "def": "royal, imperial; ruler, superior"
+ },
  "皦": {
   "py": [
    "jiǎo"
@@ -9974,6 +10155,12 @@
   ],
   "def": "stone, rock, mineral; Kangxi radical 112"
  },
+ "磔": {
+  "py": [
+   "zhé"
+  ],
+  "def": "to dismember, tear apart; downward stroke slanting right"
+ },
  "示": {
   "py": [
    "shì",
@@ -10209,6 +10396,12 @@
   ],
   "story": "The Shuowen’s 私 is grain, and its 厶 is the older word for “private”: Han Fei said that the maker of the script drew “a circle round oneself” for 厶 and “a back turned on 厶” for 公, the public. In the old picture of the fields, each family had its 私 plot beside the lord’s 公 plot. By the Warring States 私 was a word of politics: private interest against the state. The Laozi uses it in two places. The sage is without 私, and so the sage’s 私 is completed (7). Show the plain, hold the uncarved; less 私, few desires (19).",
   "gap": "English “private” is neutral or even good: private life, privacy. “Selfish” is a moral fault. 私 is between them: one’s own share, fenced off."
+ },
+ "秦": {
+  "py": [
+   "qín"
+  ],
+  "def": "feudal state of Qin; the Qin dynasty (from which the name 'China' comes)"
  },
  "移": {
   "py": [
@@ -10479,12 +10672,24 @@
   ],
   "def": "scheme, plan; to whip; urge"
  },
+ "管": {
+  "py": [
+   "guǎn"
+  ],
+  "def": "pipe, tube, duct; woodwind music"
+ },
  "節": {
   "py": [
    "jié",
    "jiē"
   ],
   "def": "knot, node, joint; section; hexagram ䷻"
+ },
+ "篆": {
+  "py": [
+   "zhuàn"
+  ],
+  "def": "seal script; seal, official stamp"
  },
  "篇": {
   "py": [
@@ -10535,6 +10740,12 @@
    "táo"
   ],
   "def": "chip, tally, token; raise money"
+ },
+ "籤": {
+  "py": [
+   "qiān"
+  ],
+  "def": "tally; lot; marker"
  },
  "籥": {
   "py": [
@@ -10634,6 +10845,12 @@
   ],
   "def": "treaty, agreement, covenant"
  },
+ "紅": {
+  "py": [
+   "hóng"
+  ],
+  "def": "red, vermillion; blush, flush"
+ },
  "納": {
   "py": [
    "nà"
@@ -10672,6 +10889,12 @@
   ],
   "story": "Silk cloth as it leaves the loom, before any dye. Thinkers of every school used it as the image of what a person is before teaching and habit colour them. The Laozi says it once: 見素抱樸, “show the undyed silk, hold the uncarved wood” (19). The Shuowen defines 樸, the wood, as 木素: the 素 of wood. Together the two became the ordinary word 樸素, plain.",
   "gap": "“Purity” is a moral word with dirt as its opposite. 素 has no dirt in view. Its opposite is colour and pattern."
+ },
+ "紫": {
+  "py": [
+   "zǐ"
+  ],
+  "def": "purple, violet; amethyst; surname"
  },
  "累": {
   "py": [
@@ -11097,6 +11320,12 @@
   "story": "The second great Confucian virtue, joined with 仁 by Mencius as a pair. It is duty as fitted to a role. The Laozi places it low: when the great Dao falls there are 仁義 (18); cut them off and the people return to family feeling (19); 義 comes after humaneness is lost and before ritual (38).",
   "gap": "“Righteousness” brings a judging God. “Justice” brings a law court. 義 is nearer to “doing the fitting thing in one’s place”."
  },
+ "羲": {
+  "py": [
+   "xī"
+  ],
+  "def": "surname"
+ },
  "羸": {
   "py": [
    "léi",
@@ -11179,6 +11408,12 @@
    "réng"
   ],
   "def": "ear; merely, only; handle; Kangxi radical 128"
+ },
+ "聃": {
+  "py": [
+   "dān"
+  ],
+  "def": "ears without rims; a personal name"
  },
  "聖": {
   "py": [
@@ -11628,6 +11863,12 @@
   ],
   "def": "to be circumspect, cautious in one's behaviour (distinguish DKW 30790 gou3)"
  },
+ "荀": {
+  "py": [
+   "xún"
+  ],
+  "def": "surname; ancient state; plant"
+ },
  "草": {
   "py": [
    "cǎo",
@@ -11679,6 +11920,12 @@
   ],
   "story": "A formal verb, also written 蒞 and 涖: a lord comes to court, an official comes to a post, and looks over it from above. Passage 60 uses it of the Dao and the realm: 以道莅天下. The silk texts are reported to have 立, “to stand, to set up”, in its place.",
   "gap": "“Govern” is too active and “attend” too humble. 莅 is presence from above."
+ },
+ "莊": {
+  "py": [
+   "zhuāng"
+  ],
+  "def": "village, hamlet; villa; surname"
  },
  "莫": {
   "py": [
@@ -11737,6 +11984,12 @@
    "yìn"
   ],
   "def": "shade, shelter; protect"
+ },
+ "蔵": {
+  "py": [
+   "cáng"
+  ],
+  "def": "hide, conceal; hoard, store up"
  },
  "蔽": {
   "py": [
@@ -12311,6 +12564,12 @@
   "story": "To put a thing in another’s hands by word. A dying ruler 託 his young heir to a minister; that is the classic use, and the Analects praises the person to whom an orphan prince can be 託. The Laozi uses it once, as the twin of 寄: to the one who cherishes the body as all under heaven, all under heaven can be 託 (13). The Zhuangzi quotes the two lines with the verbs in the other order.",
   "gap": "“Entrust” is close. English has no pair like 寄 and 託, two words that the oldest dictionary defines by each other."
  },
+ "記": {
+  "py": [
+   "jì"
+  ],
+  "def": "record; keep in mind, remember"
+ },
  "訟": {
   "py": [
    "sòng"
@@ -12347,11 +12606,23 @@
   ],
   "def": "build; establish; display; particle of hypothesis, supposing"
  },
+ "許": {
+  "py": [
+   "xǔ"
+  ],
+  "def": "allow, permit; promise; betroth"
+ },
  "詐": {
   "py": [
    "zhà"
   ],
   "def": "cheat, defraud, swindle; trick; to feign"
+ },
+ "詩": {
+  "py": [
+   "shī"
+  ],
+  "def": "poetry; poem, verse, ode"
  },
  "詭": {
   "py": [
@@ -12395,6 +12666,12 @@
    "zhū"
   ],
   "def": "execute, kill, put to death; punish"
+ },
+ "語": {
+  "py": [
+   "yǔ"
+  ],
+  "def": "language, words; saying, expression"
  },
  "誠": {
   "py": [
@@ -13086,6 +13363,12 @@
   ],
   "def": "jump over, leap over; surpass"
  },
+ "趙": {
+  "py": [
+   "zhào"
+  ],
+  "def": "surname; Warring States-era kingdom in modern Hebei and Shanxi"
+ },
  "趣": {
   "py": [
    "qù",
@@ -13327,6 +13610,12 @@
   "story": "A column of carts opens a small gap and closes it again: that is 輟. So the word means a pause, not an end. Passage 54 says the sacrifices of the descendants 不輟, do not pause even once. The silk texts are reported to have the stronger word 絕, “cut off”.",
   "gap": "English “cease” is final. 輟 is the smaller thing: a missed beat."
  },
+ "輪": {
+  "py": [
+   "lún"
+  ],
+  "def": "wheel; revolve, turn; recur"
+ },
  "輻": {
   "py": [
    "fú"
@@ -13479,6 +13768,12 @@
    "nóng"
   ],
   "def": "agriculture, farming; farmer"
+ },
+ "辶": {
+  "py": [
+   "chuò"
+  ],
+  "def": "walk; walking; Kangxi radical 162"
  },
  "迎": {
   "py": [
@@ -13759,6 +14054,12 @@
   ],
   "def": "match, comfortable; just"
  },
+ "遷": {
+  "py": [
+   "qiān"
+  ],
+  "def": "move, shift, change; transfer"
+ },
  "遺": {
   "py": [
    "yí",
@@ -13800,6 +14101,12 @@
   "story": "還 is the journey home, and by extension anything that comes round to its start. In Laozi 30, the business of arms “is fond of 還”: it rebounds on the one who began it, or, as Wang Bi reads, the one with the Dao is always turning back toward not-doing. The word belongs with 復, 歸, and 反, the book’s family of returns.",
   "gap": "“Retaliation” is one narrow kind of return. 還 says only that the thing comes back."
  },
+ "邦": {
+  "py": [
+   "bāng"
+  ],
+  "def": "nation, country, state"
+ },
  "邪": {
   "py": [
    "xié",
@@ -13838,6 +14145,18 @@
    "xì"
   ],
   "def": "crack, opening; surname"
+ },
+ "部": {
+  "py": [
+   "bù"
+  ],
+  "def": "part, division, section"
+ },
+ "郭": {
+  "py": [
+   "guō"
+  ],
+  "def": "outer part (of a city); surname"
  },
  "鄉": {
   "py": [
@@ -14435,6 +14754,12 @@
   ],
   "def": "to destroy; to overthrow"
  },
+ "隸": {
+  "py": [
+   "lì"
+  ],
+  "def": "be subservient to; servant"
+ },
  "雀": {
   "py": [
    "què",
@@ -14614,6 +14939,12 @@
   "shuowen": "以玉事神。从玉，霝聲。",
   "shuowenEn": "(Of the older form with 玉 at the foot:) one who serves the spirits with jade. From 玉 (jade), with 霝 for the sound. The Shuowen gives 靈 as the variant written with 巫."
  },
+ "青": {
+  "py": [
+   "qīng"
+  ],
+  "def": "blue, green; young; Kangxi radical 174"
+ },
  "靜": {
   "py": [
    "jìng"
@@ -14645,6 +14976,12 @@
    "fěi"
   ],
   "def": "not, negative, non-; oppose; Kangxi radical 175"
+ },
+ "韓": {
+  "py": [
+   "hán"
+  ],
+  "def": "fence; surname; Korea"
  },
  "音": {
   "py": [
@@ -14695,6 +15032,18 @@
    "kūn"
   ],
   "def": "obstinate, stubborn; recalcitrant"
+ },
+ "頫": {
+  "py": [
+   "fǔ"
+  ],
+  "def": "bow; nod; condescend"
+ },
+ "頭": {
+  "py": [
+   "tóu"
+  ],
+  "def": "head; top; chief, first; boss"
  },
  "頹": {
   "py": [

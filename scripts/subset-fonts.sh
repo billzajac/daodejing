@@ -9,12 +9,11 @@ SRC=sources/raw/fonts
 OUT=app/fonts
 mkdir -p "$OUT"
 
-# Every Han character in the lexicon and passage files, plus CJK punctuation.
+# Every Han character in the lexicon, plus CJK punctuation. Characters that only quotations in the passage files
+# use come from the reader's own fonts: with them, the two files would be 780 KB larger.
 node -e '
 const fs=require("fs");
 const set=new Set(Object.keys(JSON.parse(fs.readFileSync("app/data/lexicon.json"))));
-const dir="app/data/passages/";
-for (const f of fs.existsSync(dir)?fs.readdirSync(dir):[]) for (const c of fs.readFileSync(dir+f,"utf8")) if (/\p{Script=Han}/u.test(c)) set.add(c);
 for (const c of "道德經") set.add(c);
 for (const c of "，。、；：？！「」『』（）《》〈〉…—·﹕﹑") set.add(c);
 fs.writeFileSync("sources/raw/fonts/han-chars.txt",[...set].join(""));
