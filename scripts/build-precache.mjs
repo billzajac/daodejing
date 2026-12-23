@@ -46,6 +46,26 @@ export function listFiles(dir = app, base = app) {
 /** The checksum of a file, as the browser's `integrity` check takes it (base64 of its SHA-256). */
 const sumOf = (p) => createHash('sha256').update(readFileSync(p)).digest('base64');
 
+/**
+ * path -> the first 12 characters of its checksum, for the files cached on first use. Not the recordings
+ * (audio/passages/): a changed recording has a new address.
+ */
+export function lazySums(base = app) {
+  const out = {};
+  const walk = (d) => {
+    let names = [];
+    try { names = readdirSync(d).sort(); } catch { return; }
+    for (const name of names) {
+      const p = join(d, name);
+      const rel = relative(base, p).split('\\').join('/');
+      if (name.startsWith('.') || rel === 'audio/passages') continue;
+      if (statSync(p).isDirectory()) walk(p); else out[rel] = sumOf(p).slice(0, 12);
+    }
+  };
+  for (const dir of LAZY) walk(join(base, dir));
+  return out;
+}
+
 /** Write the block into <base>/sw.js (base: the app folder; tests pass a temporary one). */
 export function build(base = app) {
   const files = listFiles(base, base);
@@ -61,7 +81,7 @@ export function build(base = app) {
   const audioVersion = hashDir('audio', ['passages'], base);
   const swPath = join(base, 'sw.js');
   const sw = readFileSync(swPath, 'utf8');
-  const block = `// <precache>\nconst VERSION = '${version}';\nconst ART_VERSION = '${artVersion}';\nconst SEARCH_VERSION = '${searchVersion}';\nconst MODEL_VERSION = '${modelVersion}';\nconst BGE_VERSION = '${bgeVersion}';\nconst AUDIO_VERSION = '${audioVersion}';\nconst FILES = ${JSON.stringify(['./', ...files], null, 1)};\nconst SUMS = ${JSON.stringify(['index.html', ...files].map((f) => sumOf(join(base, f))), null, 1)};\n// </precache>`;
+  const block = `// <precache>\nconst VERSION = '${version}';\nconst ART_VERSION = '${artVersion}';\nconst SEARCH_VERSION = '${searchVersion}';\nconst MODEL_VERSION = '${modelVersion}';\nconst BGE_VERSION = '${bgeVersion}';\nconst AUDIO_VERSION = '${audioVersion}';\nconst FILES = ${JSON.stringify(['./', ...files], null, 1)};\nconst SUMS = ${JSON.stringify(['index.html', ...files].map((f) => sumOf(join(base, f))), null, 1)};\nconst LAZY_SUMS = ${JSON.stringify(lazySums(base), null, 1)};\n// </precache>`;
   const next = sw.replace(/\/\/ <precache>[\s\S]*?\/\/ <\/precache>/, block);
   if (next === sw && !sw.includes(block)) throw new Error('precache markers missing in sw.js');
   writeFileSync(swPath, next);

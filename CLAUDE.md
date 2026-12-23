@@ -63,6 +63,7 @@ the old files.
   - `sw.js` precache block is generated. Do not edit between the `<precache>` markers by hand. `SUMS` holds each file's
     checksum: the install refuses a file of another release (a server can send old files for some minutes after a deploy),
     asks again, then fails and keeps the old copy. `scripts/check-live.mjs <site>` (run after each deploy) compares the live bytes.
+    `LAZY_SUMS` does the same for files cached on first use: an old one is shown, not kept (recordings are exempt: a changed one has a new address).
 - `sources/` pinned public-domain inputs (Wang Bi Chinese text, Legge 1891, Unihan, Shuowen).
 - `scripts/` build and check scripts. `tests/` node:test unit tests.
 - `docs/content-style.md` binding rules for every file in `app/data/`. `docs/creation-brief.md` how to write a passage file.
