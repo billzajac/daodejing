@@ -92,4 +92,8 @@ order; the draw recorded once under back/next/skip.
 2. **Lacquer tray.** The stage is a dark lacquer tray in both themes, with red-tipped bamboo sticks, an ivory figure, and a progress bar of five
    named steps (Cast, Split, Count, Add, Find); a tap on a name goes to that step. The picked figure steps out of the grid.
 3. **Practice draws.** The How section runs the same stage; nothing is saved.
-4. **Slower from Count on.** Cast and Split keep their pace. The threes leave 1.4 times slower, Add and Find move 1.25 times slower, and Count and Add hold still for over a second. About 18 s for a first draw, 14 s for later ones.
+4. **Slower from Count on.** Cast and Split keep their pace. Add and Find move 1.25 times slower, and Count and Add hold still for over a second. About 18.5 s for a first draw, 15 s for later ones.
+5. **Count shows threes.** Each pile opens into bundles of three over the whole row. A bundle turns red, lifts off, and fades; the first ones slowly, then faster. The number under the pile counts down by three.
+
+## Browse (2026-12-22)
+The 81 passages show in the grid that ends the draw: nine columns, read down, in the lacquer tray. A chosen theme lights its figures as red tiles, and the line above the grid gives the count, or the title of the figure under the pointer or in focus.

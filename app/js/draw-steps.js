@@ -3,23 +3,31 @@ import { bundleRemainder } from './draw.js';
 
 // Each step moves, then holds still long enough to look (Billy, 2026-12-22: slower from Count on).
 export function durations(first) {
-  return first ? [3200, 2600, 5600, 3900, 2700] : [2000, 1600, 4400, 3000, 2700];
+  return first ? [3200, 2600, 6200, 3900, 2700] : [2000, 1600, 5500, 3000, 2700];
 }
 
-/** How much slower a step's movement runs than the times written in draw-stage.js: the threes leave slowest. */
-export const pace = (step) => [1, 1, 1.4, 1.25, 1.25][step - 1];
+/** How much slower a step's movement runs than the times written in draw-stage.js. */
+export const pace = (step) => [1, 1, 1, 1.25, 1.25][step - 1];
 
 export function rowDelay(index) {
   return [0, 300, 400, 500][index];
 }
 
-export function sweep(first) {
-  return first ? 1100 : 700;
+// The Count step, in ms: the piles open into threes, hold, lose their threes, hold, and keep what is left.
+export function counting(first) {
+  const sweep = first ? 2300 : 1700;
+  return { open: 450, sweepAt: 800, sweep, keepAt: 800 + sweep + 750, keep: 450 };
+}
+
+/** When each full three of a pile leaves (from the start of the sweep): the first ones slowly, then faster. */
+export function threes(size, sweep) {
+  const count = Math.ceil(size / 3) - 1; // the last one, two or three sticks stay for the end
+  return Array.from({ length: count }, (_, g) => sweep * (1 - (1 - g / count) ** 1.4));
 }
 
 // Time for the last moving part to settle, before the reading pause.
 export function motionEnd(step, first) {
-  return pace(step) * [1470, 560 + rowDelay(3), 200 + sweep(first) + 200 + 360 + rowDelay(3), 340 + rowDelay(3), 1920][step - 1];
+  return pace(step) * [1470, 560 + rowDelay(3), counting(first).keepAt + counting(first).keep + rowDelay(3), 340 + rowDelay(3), 1920][step - 1];
 }
 
 export function manualStep(step, elapsed, delta, first) {

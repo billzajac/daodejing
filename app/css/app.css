@@ -184,7 +184,10 @@ p { margin: 0 0 1rem; }
 /* A little disorder, so a settled row still looks like sticks. */
 .reed:nth-child(4n+1) { rotate: -1.3deg; }
 .reed:nth-child(7n+3) { rotate: 1.7deg; top: 19%; }
-.reed.saved { rotate: none; background: linear-gradient(var(--cinnabar) 24%, var(--ivory) 24%, var(--bamboo)); box-shadow: 0 0 10px var(--ivory-glow); }
+/* Counting: the threes stand straight, and the ones that leave are red. */
+.counting .reed { rotate: none; height: 44%; top: 17%; }
+.reed.taken { background: var(--cinnabar); box-shadow: 0 0 8px var(--cinnabar-glow); }
+.reed.saved { rotate: none; height: 44%; top: 17%; background: linear-gradient(var(--cinnabar) 24%, var(--ivory) 24%, var(--bamboo)); box-shadow: 0 0 10px var(--ivory-glow); }
 .cast-size, .cast-slot { position: absolute; bottom: 4%; transform: translateX(-50%); line-height: 1; font-size: 1.05rem; font-weight: 400; color: var(--bamboo); }
 b.cast-slot { font-size: min(1.3rem, 5.6vw); color: var(--ivory); }
 .cast-math { position: absolute; inset: var(--count-y) 0 auto; transform: translateY(-50%); display: flex; line-height: 1; font-size: 1.3rem; color: var(--bamboo); }
@@ -391,12 +394,27 @@ details.legge p { font-size: 1rem; color: var(--ink-2); }
 .filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 1.25rem; }
 .chip { border: 1px solid var(--rule); background: none; border-radius: 999px; padding: .35rem .8rem; min-height: 36px; font-size: .9rem; cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr)); gap: .5rem; }
-.cell { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: .55rem .2rem; text-decoration: none; border-radius: 6px; border: 1px solid transparent; }
-.cell:hover, .cell:focus-visible { border-color: var(--rule); }
-.cell .n { font-size: .85rem; color: var(--ink-3); }
-.cell.dim { opacity: .28; }
-.cell.ready .n { color: var(--ink); }
+.browse-tray { margin: 0 0 1.5rem; padding: 1.1rem .8rem 1rem; }
+.browse-line { margin: 0 0 .7rem; min-height: 1.5em; text-align: center; font-size: 1.15rem; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Nine columns, read down, as at the end of the draw. The hairlines mark every third column and row: those figures share a line. */
+.grid {
+  display: grid; grid-template: repeat(9, 1fr) / repeat(9, minmax(0, 1fr)); grid-auto-flow: column;
+  background: linear-gradient(var(--lacquer-rim) 0 0) 33.333% 0 / 1px 100%, linear-gradient(var(--lacquer-rim) 0 0) 66.667% 0 / 1px 100%,
+    linear-gradient(var(--lacquer-rim) 0 0) 0 33.333% / 100% 1px, linear-gradient(var(--lacquer-rim) 0 0) 0 66.667% / 100% 1px;
+  background-repeat: no-repeat; font-variant-numeric: lining-nums tabular-nums;
+}
+.cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; position: relative; isolation: isolate; padding: .75rem 0; color: var(--bamboo); text-decoration: none; border-radius: 6px; transition: opacity .2s ease, color .2s ease; }
+/* The tile is drawn a little inside the cell, so the whole cell takes a tap. */
+.cell::before { content: ""; position: absolute; inset: 3px 2px; z-index: -1; border-radius: 6px; transition: background-color .2s ease; }
+.cell .tetra { width: min(34px, 68%); height: auto; }
+@media (max-width: 30rem) { .browse-tray { margin-inline: -.35rem; padding-inline: .6rem; } .cell { padding: .9rem 0; } .cell::before { inset: 2px 1px; } }
+.cell .n { font-size: .85rem; line-height: 1; }
+.themed .cell { opacity: .72; }
+.themed .cell.lit { opacity: 1; color: var(--seal-ink-2); }
+.cell.lit::before { background: var(--cinnabar-2); box-shadow: 0 0 16px 1px var(--cinnabar-glow); }
+.cell.lit .n { font-weight: 700; }
+.cell:focus-visible { outline-color: var(--ivory); outline-offset: 0; opacity: 1; color: var(--ivory); }
+@media (hover: hover) { .cell:hover { opacity: 1; color: var(--ivory); } .cell:not(.lit):hover::before { background: var(--lacquer-rim); } }
 
 /* Sheet */
 .scrim { position: fixed; inset: 0; background: rgba(20, 18, 15, .38); z-index: 20; opacity: 0; transition: opacity .2s ease; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
@@ -650,6 +668,14 @@ details.how-more { margin-top: .2rem; border-top: 1px solid var(--rule); }
 .draw .how-link a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 .75rem; }
 .chip { min-height: var(--tap); padding: .45rem .95rem; }
 .filters, .lib-links { gap: .55rem; }
+/* Eight themes: one row, or two rows of four on a phone. */
+.themes { display: grid; grid-template-columns: repeat(8, auto); gap: .4rem; }
+.themes .chip { padding: .45rem .2rem; }
+@media (max-width: 36rem) { .themes { grid-template-columns: repeat(4, 1fr); } }
+.lib-links { margin-bottom: 1rem; }
+@media (max-width: 30rem) { .lib-links { display: grid; grid-template-columns: repeat(5, auto); gap: .3rem; } .lib-links .chip { justify-content: center; padding: .45rem .15rem; white-space: nowrap; } }
+/* A larger text size in the browser: the buttons wrap. */
+@media (max-width: 19.9rem) { .themes { grid-template-columns: repeat(2, 1fr); } .lib-links { display: flex; } .lib-links .chip { flex: 1 0 auto; padding: .45rem .8rem; } }
 .suggest .chip { margin: .3rem .3rem 0 0; }
 .small-btn { min-height: var(--tap) !important; padding: .45rem 1rem !important; margin-top: .65rem; }
 .plate .controls .btn { min-height: var(--tap); }

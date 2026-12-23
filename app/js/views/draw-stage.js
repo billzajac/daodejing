@@ -1,7 +1,7 @@
 // One clock drives the sticks, the figure and the passage change.
 import { h, fill, lineNames } from '../ui.js';
 import { linesFor } from '../draw.js';
-import { drawController, durations, motionEnd, pace, rowDelay, settled, sweep } from '../draw-steps.js';
+import { counting, drawController, durations, motionEnd, pace, rowDelay, settled, threes } from '../draw-steps.js';
 
 const part = (t, start, length) => Math.max(0, Math.min(1, (t - start) / length));
 const ease = (p) => 1 - (1 - p) ** 3;
@@ -12,8 +12,11 @@ function line(value) {
 }
 
 function castRow({ index, piles, total, line: value }, first) {
-  const sweepMs = sweep(first);
-  const keepAt = 200 + sweepMs + 200;
+  const time = counting(first);
+  const RED = 130, LIFT = 330; // a three turns red, then lifts off and fades
+  // While counting, the threes open over the whole row (161cqw: the beds and the empty line column).
+  const cells = piles.map((p) => Math.ceil(p.size / 3));
+  const cell = (158 - 2 * 9) / (cells[0] + cells[1] + cells[2]);
   const mark = line(value);
   const sum = h('strong', { text: total });
   let offset = 0;
@@ -21,9 +24,11 @@ function castRow({ index, piles, total, line: value }, first) {
     const start = offset;
     offset += size;
     // Reserve room for the smallest pile's label even in a 62/1/1 split.
+    const leaves = threes(size, time.sweep).map((ms) => time.sweepAt + ms);
+    const left = cells.slice(0, column).reduce((a, b) => a + b, 0) * cell + column * 9 + 1;
+    const openX = (i) => left + (Math.floor(i / 3) + .5) * cell + (i % 3 - 1) * 1.45;
     const center = (start + size / 2) * 70 / 64 + column * 10 + 5;
     const count = h('span', { class: 'cast-size', text: size });
-    count.style.left = `${center}%`;
     const slot = h('b', { class: 'cast-slot', text: kept });
     slot.style.left = `${(column + .5) * 100 / 3}%`;
     const sticks = Array.from({ length: size }, () => h('i', { class: 'reed' }));
@@ -34,34 +39,39 @@ function castRow({ index, piles, total, line: value }, first) {
     });
     const el = h('div', { 'data-pile': side, 'data-size': size, 'data-kept': kept }, sticks, count, slot);
 
+    let shown;
     function paint(step, t) {
       const split = step === 1 ? 0 : step === 2 ? ease(part(t, 0, 560)) : 1;
-      const keep = step < 3 ? 0 : step === 3 ? ease(part(t, keepAt, 360)) : 1;
-      const gap = step < 3 ? 0 : step === 3 ? ease(part(t, 0, 200)) : 1;
-      count.style.opacity = step === 2 ? split : step === 3 ? 1 - part(t, 0, 160) : 0;
+      const keep = step < 3 ? 0 : step === 3 ? ease(part(t, time.keepAt, time.keep)) : 1;
+      const open = step < 3 ? 0 : step === 3 ? ease(part(t, 0, time.open)) : 1;
+      const target = (column + .5) * 100 / 3;
+      // The number under the pile counts down by three, over the sticks that are still there.
+      const gone = step < 3 ? 0 : 3 * leaves.filter((at) => t >= at + RED).length;
+      const text = String(keep ? kept : size - gone);
+      if (shown !== text) count.textContent = shown = text;
+      count.style.left = `${mix(mix(center, (openX(gone) + openX(size - 1)) / 2, open), target, keep)}%`;
+      count.style.opacity = step === 2 ? split : step === 3 ? 1 - part(keep, .7, .15) : 0;
       slot.style.opacity = part(keep, .85, .15); // The pile size is gone before it appears.
       sticks.forEach((stick, i) => {
         const k = start + i;
         const path = paths[i];
         const pour = step === 1 ? part(t, path.start, 650) : 1;
-        const group = Math.floor(i / 3);
-        const groups = Math.ceil(size / 3);
-        const spread = (group - (groups - 1) / 2) * .35 + (1 - i % 3) * .2;
-        const x = mix(2 + (k + .5) * 96 / 64, center + (i - (size - 1) / 2) * 70 / 64, split) + spread * gap;
+        const x = mix(mix(2 + (k + .5) * 96 / 64, center + (i - (size - 1) / 2) * 70 / 64, split), openX(i), open);
         const survivor = i >= size - kept;
         // Leave the last complete three together for a beat before two slip away.
-        const away = step < 3 || survivor ? 0 : step > 3 ? 1 :
-          part(t, i >= size - last ? keepAt : 200 + group * (sweepMs - 160) / Math.max(1, groups - 2), 160);
+        const leaveAt = i >= size - last ? time.keepAt - RED : leaves[Math.floor(i / 3)];
+        const taken = step === 3 && !survivor && t >= leaveAt;
+        const away = step < 3 || survivor ? 0 : step > 3 ? 1 : part(t, leaveAt + RED, LIFT);
         const grow = survivor ? keep : 0;
-        const target = (column + .5) * 100 / 3;
         const shift = (i - size + (kept + 1) / 2) * 12 * grow;
         // All four streams leave the mouth at the second row from the top.
-        const y = (1 - pour) ** 2 * (index - 2) * 100 - path.arc * Math.sin(Math.PI * pour) - away * 26 - 4 * grow;
-        const opacity = Math.min(1, pour * 6) * (1 - away);
+        const y = (1 - pour) ** 2 * (index - 2) * 100 - path.arc * Math.sin(Math.PI * pour) - ease(away) * 18 - 4 * grow;
+        const opacity = Math.min(1, pour * 6) * (1 - part(away, .25, .75));
         if (path.opacity !== opacity) {
           stick.style.opacity = opacity;
           path.opacity = opacity;
         }
+        if (path.taken !== taken) { stick.classList.toggle('taken', taken); path.taken = taken; }
         if (!opacity || (path.pour === pour && path.x === x && path.away === away && path.grow === grow)) return;
         if (!!path.grow !== (grow > 0)) stick.classList.toggle('saved', grow > 0);
         Object.assign(path, { pour, x, away, grow });
@@ -87,6 +97,8 @@ function castRow({ index, piles, total, line: value }, first) {
     math.style.opacity = add;
     sum.style.opacity = add;
     mark.parentNode.classList.toggle('unfilled', add < 1);
+    mark.parentNode.style.opacity = step !== 3 ? 1 : 1 - part(t, 0, 200) + part(t, time.keepAt, time.keep); // the threes need its room
+    bed.classList.toggle('counting', step === 3 && t > 0);
     mark.style.opacity = add;
     mark.style.transform = `scaleX(${add})`;
   }

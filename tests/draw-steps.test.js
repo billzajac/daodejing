@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { bundleRemainder, drawTetragram, passageNumber } from '../app/js/draw.js';
-import { drawController, manualStep, motionEnd, durations, rowDelay, settled, visit } from '../app/js/draw-steps.js';
+import { drawController, manualStep, motionEnd, durations, rowDelay, threes, settled, visit } from '../app/js/draw-steps.js';
 
 const casts = [
   { bundles: [21, 22, 21], total: 3, line: 0 },
@@ -43,8 +43,8 @@ test('each step settles independently of the previous step', () => {
 });
 
 test('Count and Add hold still for over a second before the next step; the last only shows Read', () => {
-  assert.deepEqual(durations(true), [3200, 2600, 5600, 3900, 2700]);
-  assert.deepEqual(durations(false), [2000, 1600, 4400, 3000, 2700]);
+  assert.deepEqual(durations(true), [3200, 2600, 6200, 3900, 2700]);
+  assert.deepEqual(durations(false), [2000, 1600, 5500, 3000, 2700]);
   for (const first of [true, false]) {
     const still = durations(first).map((ms, i) => ms - motionEnd(i + 1, first));
     assert.ok(still.slice(0, 2).every((ms) => ms >= 500) && still.slice(2, 4).every((ms) => ms >= 1000), String(still));
@@ -66,7 +66,7 @@ test('only the first grid visit records a draw, including Skip and reduced motio
 
 test('Next finishes motion first and advances during the reading pause', () => {
   const end = motionEnd(3, false);
-  assert.equal(Math.round(motionEnd(3, true) - end), 560);
+  assert.equal(motionEnd(3, true) - end, 600);
   assert.equal(manualStep(3, end, 1, true), 3);
   assert.equal(manualStep(3, end, 1, false), 4);
   assert.equal(manualStep(2, 100, 1), 2);
@@ -204,4 +204,14 @@ test('Skip never moves the last step back', () => {
 test('a practice draw under reduced motion starts settled on step 1', () => {
   const draw = drawController({ practice: true, reduced: true, record: () => '', navigate() {} });
   assert.deepEqual([draw.step, draw.elapsed, draw.playing], [1, durations(false)[0], false]);
+});
+
+test('the threes that leave: all but the last sticks, in order, slowly at first', () => {
+  for (let size = 1; size <= 62; size++) {
+    const at = threes(size, 1700);
+    assert.equal(size - 3 * at.length, size % 3 || 3, `pile of ${size}`);
+    assert.ok(at.every((ms, i) => ms >= 0 && ms < 1700 && (!i || ms > at[i - 1])));
+  }
+  const gaps = threes(49, 1700).map((ms, i, all) => ms - (all[i - 1] ?? 0)).slice(1);
+  assert.ok(gaps[0] > 130 && gaps.every((g, i) => g > 50 && (!i || g < gaps[i - 1])), String(gaps));
 });

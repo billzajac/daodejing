@@ -1,4 +1,4 @@
-// All 81 tetragrams, filterable by theme.
+// All 81 tetragrams in the grid the draw ends on (nine columns, read down), filterable by theme.
 import { h, tetragram } from '../ui.js';
 import { linesFor } from '../draw.js';
 import { getIndex } from '../data.js';
@@ -12,25 +12,45 @@ const THEMES = [
 export async function browseView() {
   const idx = await getIndex();
   let theme = 'all';
-  const grid = h('div', { class: 'grid' });
-  const chips = h('div', { class: 'filters', role: 'group', 'aria-label': 'Filter by theme' });
-  const draw = () => {
-    chips.replaceChildren(...THEMES.map(([k, label]) => h('button', {
-      type: 'button', class: 'chip', 'aria-pressed': String(theme === k), text: label,
-      onclick: () => { theme = k; draw(); },
-    })));
-    grid.replaceChildren(...Array.from({ length: 81 }, (_, i) => {
-      const n = i + 1;
-      const info = idx.passages?.[n];
-      const dim = theme !== 'all' && info?.theme !== theme;
-      return h('a', {
-        class: `cell${dim ? ' dim' : ''}${info ? ' ready' : ''}`, href: `#/p/${n}`,
-        'aria-label': `Passage ${n}${info?.title ? `: ${info.title}` : ''}`,
-      }, tetragram(linesFor(n), { size: 34 }), h('span', { class: 'n', text: `${n}` }));
-    }));
+  const chips = THEMES.map(([k, label]) => h('button', {
+    type: 'button', class: 'chip', text: label, onclick: () => { theme = k; show(); },
+  }));
+  const titles = Array.from({ length: 81 }, (_, i) => idx.passages?.[i + 1]?.title || '');
+  const name = (i) => `Passage ${i + 1}${titles[i] ? `: ${titles[i]}` : ''}`;
+  const cells = titles.map((_, i) => {
+    const n = i + 1;
+    return h('a', {
+      class: 'cell', href: `#/p/${n}`, 'aria-label': name(i),
+    }, tetragram(linesFor(n), { size: 34 }), h('span', { class: 'n', text: `${n}` }));
+  });
+  // The line above the grid: what a tap does, or the theme shown; for a figure under the pointer or in focus, its
+  // title (hidden from a screen reader, which reads the same title on the link).
+  const status = h('span', { role: 'status' });
+  const hint = h('span', { 'aria-hidden': 'true' });
+  const point = (e) => {
+    // When the pointer or the focus leaves: back to the figure that has the focus, if any.
+    const at = e.type === 'pointerleave' ? document.activeElement : e.type === 'focusout' ? null : e.target.closest('.cell');
+    const i = cells.indexOf(at);
+    hint.textContent = i < 0 ? '' : `${i + 1}${titles[i] ? ` · ${titles[i]}` : ''}`;
+    status.classList.toggle('sr-title', !!hint.textContent);
   };
-  draw();
+  const grid = h('div', { class: 'grid', onpointerover: (e) => { if (e.pointerType === 'mouse') point(e); }, onpointerleave: point, onfocusin: point, onfocusout: point }, cells);
+  const show = () => {
+    chips.forEach((chip, i) => chip.setAttribute('aria-pressed', String(THEMES[i][0] === theme)));
+    const label = THEMES.find(([k]) => k === theme)[1];
+    const lit = cells.filter((cell, i) => {
+      const on = theme !== 'all' && idx.passages?.[i + 1]?.theme === theme;
+      cell.classList.toggle('lit', on);
+      cell.setAttribute('aria-label', on ? `${name(i)}. Theme: ${label}` : name(i));
+      return on;
+    });
+    grid.classList.toggle('themed', theme !== 'all');
+    status.textContent = theme === 'all' ? 'Tap a figure to read its passage.' : `${label}: ${lit.length} passages`;
+  };
+  show();
   return h('section', {}, libraryLinks('browse'), h('h1', { text: 'The 81 passages' }),
-    h('p', { class: 'muted', text: 'Each passage has its own figure of four lines, read from the bottom up. Choose a theme to highlight its passages. Tap a figure to read its passage, or go back to the draw.' }),
-    chips, grid);
+    h('p', { class: 'muted', text: 'Choose a theme to light up its passages.' }),
+    h('div', { class: 'filters themes', role: 'group', 'aria-label': 'Filter by theme' }, chips),
+    h('div', { class: 'cast-tray browse-tray' }, h('p', { class: 'browse-line' }, status, hint), grid),
+    h('p', { class: 'muted', text: 'This is the grid that ends the draw. The numbers run down each column: figures in a column share their top two lines, and figures in a row share their bottom two.' }));
 }
