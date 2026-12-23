@@ -98,10 +98,16 @@ function player(options = {}) {
   return { draw, advance, events };
 }
 
-test('autoplay records once and opens the saved link once', () => {
+test('autoplay records once and waits on the figure; only Read opens the saved link', () => {
   for (const first of [true, false]) {
-    const { advance, events } = player({ first });
+    const { draw, advance, events } = player({ first });
+    advance(40000);
+    draw.play();
+    draw.skip();
     advance(20000);
+    assert.deepEqual([draw.step, draw.playing, events], [5, false, ['record']]);
+    draw.read();
+    draw.read();
     assert.deepEqual(events, ['record', '#/p/7?d=id']);
   }
 });
@@ -116,7 +122,7 @@ test('Back, Next and Pause each stop autoplay', () => {
     assert.deepEqual(events, []);
     draw.play();
     advance(20000);
-    assert.deepEqual(events, ['record', '#/p/7?d=id']);
+    assert.deepEqual(events, ['record']);
   }
 });
 
@@ -139,7 +145,7 @@ test('hidden time does not count toward the next step', () => {
   assert.equal(draw.elapsed, 750);
   assert.deepEqual(events, []);
   advance(20000);
-  assert.deepEqual(events, ['record', '#/p/7?d=id']);
+  assert.deepEqual(events, ['record']);
 });
 
 test('reduced motion waits for Read, including after a manual grid return', () => {

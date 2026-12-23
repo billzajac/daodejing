@@ -151,7 +151,7 @@ function scene(result, rows, first) {
 
 /**
  * practice: { again, play } for the How section. Nothing is recorded by it: `record` only gives the link, the
- * stage waits for Play (or plays at once with play: true), stays on the figure, and offers another draw.
+ * stage waits for Play (or plays at once with play: true) and offers another draw at the end.
  */
 export function drawStage(root, result, first, record, practice = null) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -235,11 +235,12 @@ export function drawStage(root, result, first, record, practice = null) {
     if (shown !== step || (before < end && elapsed >= end)) {
       const done = step === 5 && elapsed >= end;
       const held = [play, next, skip, read, again].find((b) => b === document.activeElement);
+      const waiting = document.activeElement === stage; // nothing pressed since the draw began
       read.hidden = !done;
       next.hidden = done;
       play.hidden = skip.hidden = reduced || done;
       again.hidden = !(practice && done);
-      if (held?.hidden) (done ? read : next).focus({ preventScroll: true }); // the button in use went away
+      if (held?.hidden || (done && waiting)) (done ? read : next).focus({ preventScroll: true }); // the button in use went away
     }
     shown = step;
     running = playing;

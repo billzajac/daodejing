@@ -86,3 +86,9 @@ order; the draw recorded once under back/next/skip.
 7. **"Four sets" is a way of showing it.** By hand, one set of 64 is gathered and cast four times. Caption: "64 sticks, cast four times. Here, all at once."
    The How section says the same in one sentence.
 8. **A pile that comes out even** keeps its last three on screen; one of them is kept, two go. This settled state has a test.
+
+## Changes on the evening of 2026-12-22 (Billy; these win over all of the above)
+1. **The passage opens only on "Read passage N".** The draw, and Skip, stop on the figure and wait. The figure is the moment of the draw.
+2. **Lacquer tray.** The stage is a dark lacquer tray in both themes, with red-tipped bamboo sticks, an ivory figure, and a progress bar of five
+   named steps (Cast, Split, Count, Add, Find); a tap on a name goes to that step. The picked figure steps out of the grid.
+3. **Practice draws.** The How section runs the same stage; nothing is saved.

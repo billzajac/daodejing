@@ -51,7 +51,7 @@ export function visit(previous, step) {
 }
 
 // The view supplies frame timestamps. Only visible, playing time counts.
-// practice (the How section): waits for Play, and stays on the figure at the end.
+// It ends on the figure and waits: only read() opens the passage. practice (the How section) also waits for Play.
 export function drawController({ first = false, reduced = false, practice = false, record, navigate }) {
   const times = durations(first);
   const last = times.length;
@@ -76,7 +76,7 @@ export function drawController({ first = false, reduced = false, practice = fals
     if (stopped || reduced || playing) return;
     if (elapsed < times[current.step - 1]) playing = true;
     else if (current.step < last) show(current.step + 1, true);
-    else if (!practice) read();
+    // At the end there is nothing left to play.
   }
   function move(delta) {
     show(manualStep(current.step, elapsed, delta, first), false);
@@ -91,7 +91,7 @@ export function drawController({ first = false, reduced = false, practice = fals
     elapsed += now - (previous ?? now);
     previous = now;
     if (elapsed < times[current.step - 1]) return;
-    if (current.step === last) { if (practice) pause(); else read(); }
+    if (current.step === last) pause();
     else show(current.step + 1, true, elapsed - times[current.step - 1]);
     previous = now;
   }
