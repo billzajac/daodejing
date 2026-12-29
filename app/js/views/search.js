@@ -228,7 +228,7 @@ export async function searchView(initial = '') {
   return h('section', { class: 'library search' },
     libraryLinks('search'),
     h('h1', { text: 'Search' }),
-    h('p', { class: 'muted', text: 'Search by idea, not only by word: “letting go”, “grief”, “a ruler who taxes too much”. It looks through the passages, notes, questions, stories, art, and echoes. Everything runs on this device.' }),
+    h('p', { class: 'muted', text: 'Search by idea, not only by word: “letting go”, “grief”, “a ruler who taxes too much”. It looks through the passages, notes, questions, stories, art, echoes, characters, the commentaries of Wang Bi and Legge’s translation, and the About page. Everything runs on this device.' }),
     form,
     chips, status, suggest, deepCard, chaptersLabel, results, ideasLabel, ideasList);
 }

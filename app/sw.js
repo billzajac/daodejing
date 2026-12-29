@@ -1,9 +1,9 @@
 /* Offline service worker. The precache block is written by scripts/build-precache.mjs. */
 importScripts('js/sw-range.js'); // taoRange: Range (206) answers for cached audio, and the recordings to keep
 // <precache>
-const VERSION = 'e64904a530b8';
+const VERSION = '07c9ce065177';
 const ART_VERSION = '3cfa7432';
-const SEARCH_VERSION = '94e8e4fc';
+const SEARCH_VERSION = '731d9bb0';
 const MODEL_VERSION = 'a31ada72';
 const BGE_VERSION = '0295ce0d94c263ed';
 const AUDIO_VERSION = '8a56d051';
@@ -680,7 +680,7 @@ const SUMS = [
  "y/zgJqUYE0vW20OE70BmDN9g5C1uI0JOyoNNmgr6xSk=",
  "FmAP2UXSJpXZBCqSZWQ+mB9kl7vg0ceA1fpUFoQzeIk=",
  "pD4LN1KhYrwBnwR0jthfun00WLHsBK/UmSeIxXjLOPs=",
- "ZRDZM0r945Az6XjGwE/nqDuaYGwrTlKuooMJOZgq5Q4=",
+ "a78KhAMz7XT+0Jq2KGkBuffbEFP7abVVLYlBj6oc5EE=",
  "TmRbKX/G2Kug43XtHWE47A2HlC6RJYrtYvFs1AGCb6w=",
  "frFOLSMug4vx0RYTifTte2QauNbDiASUuTiIA4LGEv8=",
  "4JmiITY0OC4dMgIR9MFk6j7HOLXoVtgEL9IMsUOsahs="
@@ -971,11 +971,11 @@ const LAZY_SUMS = {
  "ort/ort-wasm-simd-threaded.wasm": "ReruJ3Ya2IN0",
  "ort/ort.wasm.min.mjs": "aXUXIPYR430c",
  "data/search/deep.bin": "hzYmLm/aecLO",
- "data/search/deep.json": "LijQeoAUOQO8",
- "data/search/excerpts.json": "rFfJX350LpQi",
- "data/search/index.json": "0vOk4q9hJg9B",
- "data/search/library.json": "gqPLU1QPh1w2",
- "data/search/vecs.bin": "plVKkqAwgw3i",
+ "data/search/deep.json": "Oe7eatYo1gXT",
+ "data/search/excerpts.json": "PGanguZupdPI",
+ "data/search/index.json": "FNL6taqBonYP",
+ "data/search/library.json": "/qatShBOIqAW",
+ "data/search/vecs.bin": "zh/E4kth1hk7",
  "audio/LICENSE.txt": "LPeQjfHQAHre",
  "audio/a1.mp3": "yCFD9Tu8o06A",
  "audio/a2.mp3": "xIjCdKjZgHBt",

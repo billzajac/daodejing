@@ -70,11 +70,11 @@ export function buildDocs(root = defaultRoot) {
     const t = text.find((x) => x.zh.some((l) => l.includes(c))) || text.find((x) => JSON.stringify(read(`app/data/passages/${files[x.n - 1]}`)).includes(c));
     if (!t) throw new Error(`the story of ${c}: no passage holds the character`);
     const sense = plain(e.senses?.[0]);
-    add('char', c, `${c} ${(e.py || []).join(' / ')}`, `${sense ? `${sense}. ` : ''}${e.story}${e.shuowenEn ? ` Shuowen: ${e.shuowenEn}` : ''}${e.gap ? ` For English readers: ${e.gap}` : ''}`, [t.n], null, [c]);
+    add('char', c, `${c} ${(e.py || []).join(' / ')}`, `${sense ? `${sense}. ` : ''}${e.story}${e.shuowenEn ? ` Shuowen: ${e.shuowenEn}` : ''}${e.gap ? ` For English readers: ${e.gap}` : ''}`, [t.n], undefined, [c]);
   }
-  // The Chinese has Chinese titles, so an English query does not bring it up.
+  // The Chinese text has a Chinese title, so an English query does not bring it up.
   for (const t of text) add('zh', `zh-${t.n}`, `道德經 ${t.n}`, t.zh.join(' '), [t.n]);
-  for (const t of text) if (t.wangbi.some(Boolean)) add('wangbi', `wangbi-${t.n}`, `王弼注 ${t.n}`, t.wangbi.filter(Boolean).join(' '), [t.n]);
+  for (const t of text) if (t.wangbi.some(Boolean)) add('wangbi', `wangbi-${t.n}`, `Wang Bi on ${t.n} · 王弼注`, t.wangbi.filter(Boolean).join(' '), [t.n]);
   for (const t of text) add('legge', `legge-${t.n}`, `Legge on ${t.n} · ${titles[t.n]}`, t.legge.join(' '), [t.n]);
   return { docs, titles };
 }
