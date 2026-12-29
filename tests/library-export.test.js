@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { LABEL } from '../app/js/search-labels.js';
 import { passageQuery } from '../app/js/passage-query.js';
-import { allDocs, excerptOf, writeLibraryExport } from '../scripts/build-search.mjs';
+import { allDocs, excerptOf, fold, writeLibraryExport } from '../scripts/build-search.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -109,6 +109,7 @@ test('labels match the search page labels; the service worker skips _headers', (
 
 test('each excerpt is the excerpt of that doc rebuilt from the data files and the pages', async () => {
   const { docs } = await allDocs(root);
+  assert.deepEqual(index.text, docs.map((d) => fold(d.body)), 'npm run build');
   assert.equal(docs.length, index.count);
   docs.forEach((d, i) => {
     assert.equal(d.title, index.docs[i].title, `${i}: doc order differs from index.json`);

@@ -21,12 +21,12 @@ const wantDeep = () => { try { localStorage.setItem(DEEP_KEY, 'on'); } catch { /
 
 const FILTERS = [
   ['all', 'All', null],
-  ['passage', 'Passages', ['passage', 'question', 'plate']],
+  ['passage', 'Passages', ['passage', 'question', 'plate', 'zh']],
   ['note', 'Notes', ['note', 'char']],
   ['story', 'Stories', ['story']],
   ['art', 'Art', ['art']],
   ['culture', 'In our time', ['culture']],
-  ['more', 'Echoes & more', ['echo', 'wing', 'glossary', 'legge', 'page']],
+  ['more', 'Echoes & more', ['echo', 'wing', 'glossary', 'legge', 'wangbi', 'page']],
 ];
 const SUGGEST = ['letting go of control', 'fear of death', 'knowing when to stop', 'water', 'leading without force', 'a newborn child', 'emptiness', 'Cook Ding'];
 
@@ -39,7 +39,7 @@ async function openResult(d) {
   else if (d.type === 'glossary') openGlossary(k);
 }
 
-const opensSheet = (type) => !['passage', 'question', 'plate', 'culture', 'char', 'legge', 'page'].includes(type);
+const opensSheet = (type) => !['passage', 'question', 'plate', 'culture', 'char', 'legge', 'wangbi', 'zh', 'page'].includes(type);
 
 function resultRow(d) {
   const main = [h('span', { class: 'kind', text: LABEL[d.type] || d.type }), h('span', { class: 'r-title', text: d.title }),

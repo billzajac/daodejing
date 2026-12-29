@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { browserFor } from '../scripts/page-docs.mjs';
-import { placeOn } from '../app/js/page-place.js';
+import { placeOn, reveal } from '../app/js/page-place.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -27,9 +27,16 @@ test('each part of the pages has its own address, and the page holds that part t
       const [, name, id] = href.match(/^#\/(about|how)(?:\?s=([\w-]+))?$/) || assert.fail(href);
       const at = id ? placeOn(shown[name], id, 's-') : shown[name].querySelector('h1');
       assert.ok(at, `${href}: no such part`);
+      if (at.matches('details, [data-title]')) {
+        assert.equal(at.dataset.title || at.querySelector('summary').textContent, d.title, href);
+        reveal(at);
+        assert.ok(at.matches('details') ? at.open : !at.querySelector('[hidden]'), `${href} unfolds`);
+        continue;
+      }
       const first = /^H[1-4]$/.test(at.tagName) ? at : at.querySelector('h1, h2, h3, h4');
       assert.equal(first.textContent.replace(/\s+/g, ' ').trim(), d.title, href);
     }
+    assert.ok(!pages.some(([d]) => /\(, | , |\s\.(?:\s|$)/.test(d.snippet)), 'no word fell out of a sentence');
   } finally { close(); }
 });
 
@@ -39,7 +46,11 @@ test('the globals of the page are gone after the build', () => {
 
 test('the index finds the words of the pages, the character stories and Legge', () => {
   assert.ok(found('mawangdui').some((href) => href.startsWith('#/about')));
-  assert.ok(found('bamboo tube').includes('#/about?s=how'));
+  assert.ok(found('derek walters').includes('#/about?s=how-origin'), 'a fold has its own address');
+  assert.ok(found('home of confucius').includes('#/about?s=map'));
+  assert.ok(found('sense of defeat').some((href) => href.endsWith(`?c=${encodeURIComponent('下')}`)), 'For English readers');
+  assert.ok(found('指事造形').includes('#/p/1?t=wangbi'));
+  assert.ok(found('上善若水').includes('#/p/8'));
   assert.ok(found('a lamp with its flame').some((href) => href.endsWith(`?c=${encodeURIComponent('主')}`)));
   assert.ok(found('originator of heaven and earth').includes('#/p/1?t=legge'));
 });
@@ -51,13 +62,15 @@ test('a character story opens over a page that holds the character; each Legge d
     const [, n, c] = href.match(/^#\/p\/(\d+)\?c=(.+)$/) || assert.fail(href);
     assert.equal(decodeURIComponent(c), d.key);
     assert.ok(lexicon[d.key].story, href);
-    assert.ok(JSON.stringify(text[n - 1]).includes(d.key), href);
+    assert.ok((JSON.stringify(text[n - 1]) + readFileSync(new URL(`app/data/passages/${n.padStart(2, '0')}.json`, root), 'utf8')).includes(d.key), href);
   }
   const legge = hrefOf('legge').map(([, href]) => href);
   assert.deepEqual(legge, text.map((t) => `#/p/${t.n}?t=legge`));
+  assert.deepEqual(hrefOf('wangbi').map(([, href]) => href), text.filter((t) => t.wangbi.some(Boolean)).map((t) => `#/p/${t.n}?t=wangbi`));
+  assert.equal(hrefOf('char').length, Object.values(lexicon).filter((e) => e.story).length, 'every story');
 });
 
 test('these docs answer word search only: chapter search keeps its docs', () => {
   const { units } = read('app/data/search/deep.json');
-  index.docs.forEach((d, i) => { if (['char', 'legge', 'page'].includes(d.type)) assert.equal(units[i], 0, d.title); });
+  index.docs.forEach((d, i) => { if (['char', 'legge', 'wangbi', 'zh', 'page'].includes(d.type)) assert.equal(units[i], 0, d.title); });
 });

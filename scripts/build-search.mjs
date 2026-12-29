@@ -1,5 +1,5 @@
 // Build the search index: one entry per passage, note, question, story, artwork,
-// echo, plate, glossary term, Wing note, and character story, one per passage of Legge's translation, and one per
+// echo, plate, glossary term, Wing note, and character story, one per passage of the Chinese, Wang Bi's commentary and Legge's translation, and one per
 // section of the About page, each with a 256-d int8 vector made
 // by app/js/search-core.js (the same code the browser runs on the query).
 // Writes app/data/search/index.json and app/data/search/vecs.bin.
@@ -16,7 +16,7 @@ const defaultRoot = new URL('../', import.meta.url);
 const plain = (s) => String(s || '').replace(/\[\[([^|\]]*)\|[^\]]*\]\]/g, '$1').replace(/\s+/g, ' ').trim();
 const snip = (s, n = 170) => { const t = plain(s); return t.length > n ? `${t.slice(0, n).replace(/\s+\S*$/, '')}…` : t; };
 export const excerptOf = (body) => snip(body, 600);
-const fold = (s) => plain(s).toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
+export const fold = (s) => plain(s).toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
 
 export function buildDocs(root = defaultRoot) {
   const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -65,11 +65,16 @@ export function buildDocs(root = defaultRoot) {
   // The keys from here on are strings: passage search ranks the passages by the docs above, and these answer word search.
   const text = read('app/data/text.json');
   for (const [c, e] of Object.entries(read('app/data/lexicon.json'))) {
-    const t = e.story && text.find((x) => x.zh.some((l) => l.includes(c)));
-    if (!t) continue;
+    if (!e.story) continue;
+    // A page that holds the character: in the text, else in what we write about it.
+    const t = text.find((x) => x.zh.some((l) => l.includes(c))) || text.find((x) => JSON.stringify(read(`app/data/passages/${files[x.n - 1]}`)).includes(c));
+    if (!t) throw new Error(`the story of ${c}: no passage holds the character`);
     const sense = plain(e.senses?.[0]);
-    add('char', c, `${c} ${(e.py || []).join(' / ')}`, `${sense ? `${sense}. ` : ''}${e.story}${e.shuowenEn ? ` Shuowen: ${e.shuowenEn}` : ''}`, [t.n], null, [c]);
+    add('char', c, `${c} ${(e.py || []).join(' / ')}`, `${sense ? `${sense}. ` : ''}${e.story}${e.shuowenEn ? ` Shuowen: ${e.shuowenEn}` : ''}${e.gap ? ` For English readers: ${e.gap}` : ''}`, [t.n], null, [c]);
   }
+  // The Chinese has Chinese titles, so an English query does not bring it up.
+  for (const t of text) add('zh', `zh-${t.n}`, `道德經 ${t.n}`, t.zh.join(' '), [t.n]);
+  for (const t of text) if (t.wangbi.some(Boolean)) add('wangbi', `wangbi-${t.n}`, `王弼注 ${t.n}`, t.wangbi.filter(Boolean).join(' '), [t.n]);
   for (const t of text) add('legge', `legge-${t.n}`, `Legge on ${t.n} · ${titles[t.n]}`, t.legge.join(' '), [t.n]);
   return { docs, titles };
 }
@@ -82,6 +87,8 @@ export async function pageDocs(root = defaultRoot) {
   const page = await aboutView();
   await settle();
   const sections = pageSections(page, { slugOf, prefix: 's-' });
+  const { WHY_THREE_TO_FIVE } = await import(new URL('js/views/how.js', app).href);
+  sections.find((s) => s.id === 'how').body += ` ${WHY_THREE_TO_FIVE.flat().join('')}`; // the sheet that a tap opens there
   close();
   return sections.map(({ id, title, body }) => (
     { type: 'page', key: `about${id ? `?s=${id}` : ''}`, title: plain(title), names: [], snippet: snip(body), passages: [], body: `${plain(title)}. ${plain(body)}`, plainBody: plain(body), excerpt: excerptOf(body) }));
