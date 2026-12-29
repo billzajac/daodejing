@@ -9,6 +9,7 @@ import { openGlossary } from '../notes.js';
 import { openItem } from './passage.js';
 import { libraryLinks } from './library.js';
 import { track } from '../track.js';
+import { entryHref } from '../passage-query.js';
 import { makeSearchCounter } from '../search-count.js';
 
 const loadIndex = makeIndexLoader();
@@ -21,11 +22,11 @@ const wantDeep = () => { try { localStorage.setItem(DEEP_KEY, 'on'); } catch { /
 const FILTERS = [
   ['all', 'All', null],
   ['passage', 'Passages', ['passage', 'question', 'plate']],
-  ['note', 'Notes', ['note']],
+  ['note', 'Notes', ['note', 'char']],
   ['story', 'Stories', ['story']],
   ['art', 'Art', ['art']],
   ['culture', 'In our time', ['culture']],
-  ['more', 'Echoes & more', ['echo', 'wing', 'glossary']],
+  ['more', 'Echoes & more', ['echo', 'wing', 'glossary', 'legge', 'page']],
 ];
 const SUGGEST = ['letting go of control', 'fear of death', 'knowing when to stop', 'water', 'leading without force', 'a newborn child', 'emptiness', 'Cook Ding'];
 
@@ -38,14 +39,14 @@ async function openResult(d) {
   else if (d.type === 'glossary') openGlossary(k);
 }
 
-const opensSheet = (type) => !['passage', 'question', 'plate', 'culture'].includes(type);
+const opensSheet = (type) => !['passage', 'question', 'plate', 'culture', 'char', 'legge', 'page'].includes(type);
 
 function resultRow(d) {
   const main = [h('span', { class: 'kind', text: LABEL[d.type] || d.type }), h('span', { class: 'r-title', text: d.title }),
     d.snippet && d.type !== 'question' ? h('span', { class: 'r-snip', text: d.snippet }) : null];
   const target = opensSheet(d.type)
     ? h('button', { class: 'r-main', type: 'button', onclick: () => openResult(d) }, main)
-    : h('a', { class: 'r-main', href: `#/p/${d.passages[0]}` }, main);
+    : h('a', { class: 'r-main', href: entryHref(d) }, main);
   // A culture item links to its passage, where the item sits with its Wikipedia link.
   const chips = opensSheet(d.type) && d.passages?.length
     ? h('span', { class: 'r-links' }, [...new Set(d.passages)].sort((a, b) => a - b).slice(0, 6).map((n) => h('a', { href: `#/p/${n}`, text: `№ ${n}` })))

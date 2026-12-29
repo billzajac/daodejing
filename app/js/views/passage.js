@@ -52,7 +52,7 @@ const LENS = [
 ];
 
 /**
- * Open one item's sheet from its address: kind 'note' | 'story' | 'art' | 'echo' | 'wing'. `n` is the passage
+ * Open one item's sheet from its address: kind 'note' | 'story' | 'art' | 'echo' | 'wing' | 'char' | 'text'. `n` is the passage
  * (notes, echoes, and Wing notes belong to one). An id that is not in the data opens nothing. Returns true when a sheet opened.
  */
 export async function openItem(kind, id, n, guard = () => true) {
@@ -68,6 +68,14 @@ export async function openItem(kind, id, n, guard = () => true) {
   }
   if (kind === 'echo') { const ec = await getEchoes(); const e = (hasItem(ec.passages, String(n)) ? ec.passages[n] : []).find((x) => x.id === id); if (!e) return false; if (!guard()) return false; openEcho(e, {}, { passages: [n] }); return true; }
   if (kind === 'wing') { const w = await getWing(); const list = hasItem(w.passages, String(n)) ? w.passages[n] : null; const note = hasItem(list, id) ? list[id] : null; if (!note) return false; if (!guard()) return false; openWingNote(note, w.book); return true; }
+  if (kind === 'char') { const lex = await getLexicon(); if (!hasItem(lex, id)) return false; if (!guard()) return false; openChar(id, null, {}); return true; }
+  if (kind === 'text') { // Legge's translation, unfolded on the page (no sheet)
+    const el = document.querySelector('#view details[data-mark="sec:legge"]');
+    if (!el || !guard()) return false;
+    el.open = true;
+    window.scrollTo(0, el.getBoundingClientRect().top + scrollY - (document.querySelector('.bar')?.offsetHeight || 0) - 12);
+    return true;
+  }
   return false;
 }
 

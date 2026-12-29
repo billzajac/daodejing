@@ -3,6 +3,7 @@ import { h, s as svgEl, tetragram } from '../ui.js';
 import { getGlossary, getArt, getMap } from '../data.js';
 import { openGlossary, openChar, hanIn, linkRefsIn } from '../notes.js';
 import { howSection } from './how.js';
+import { placeOn } from '../page-place.js';
 import { getWing } from '../data.js';
 import { openWingNote, openArt } from './passage.js';
 import { restoring } from '../trail.js';
@@ -28,7 +29,7 @@ function scrollToSection(id) {
   for (const ev of events) addEventListener(ev, stop, { passive: true });
   addEventListener('hashchange', stop, { once: true });
   const go = () => {
-    const el = document.getElementById(`s-${id}`);
+    const el = placeOn(document.getElementById('view'), id, 's-');
     if (stopped || restoring() || location.hash !== hash || !el?.isConnected) return; // a return by Back wins (trail.js)
     const bar = document.querySelector('.bar')?.offsetHeight || 0;
     window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - bar - 12, behavior: 'auto' });

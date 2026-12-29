@@ -1,9 +1,9 @@
 /* Offline service worker. The precache block is written by scripts/build-precache.mjs. */
 importScripts('js/sw-range.js'); // taoRange: Range (206) answers for cached audio, and the recordings to keep
 // <precache>
-const VERSION = '8c5468f5fe10';
+const VERSION = 'b1bb42690f75';
 const ART_VERSION = '3cfa7432';
-const SEARCH_VERSION = 'e5345616';
+const SEARCH_VERSION = '4e061768';
 const MODEL_VERSION = 'a31ada72';
 const BGE_VERSION = '0295ce0d94c263ed';
 const AUDIO_VERSION = '8a56d051';
@@ -313,6 +313,7 @@ const FILES = [
  "js/markup.js",
  "js/moved.js",
  "js/notes.js",
+ "js/page-place.js",
  "js/parallels.js",
  "js/passage-query.js",
  "js/search-core.js",
@@ -651,12 +652,13 @@ const SUMS = [
  "eGt5rXSMrL68RLJDJhytXMQosI0vRCn8YmPVmLbjlEo=",
  "FW7oKv1bUkRtEjh8RbGIZR1Ec20GEV4OC7gHSx+yanY=",
  "QVIm11ctmLBQTTmf8lNG4Xx8IKsBVg7Z/oc8/fzPE9A=",
+ "KFQ/qPKFBCcT6cfCag860AibjPe+wj1r28ORo1/ol6Q=",
  "7j8pWQuoH+oEVsaxNmGmkf0s1Y4MiJK9rzRVlIPGNLk=",
- "13KWrX4ZVJ+gjULV/c7yh+JShHbPoucP7RhlCiSCPoo=",
+ "Fulf/Bw3R12kQntU7DKObCbx0r+INt7M47FSlmvXS2A=",
  "9GHUfPcDZfp2QJhK+Sn1mDNXJHC91yi4xnGU5D5d0YI=",
  "LO/F20SeRSDPc4idA/zqhq+I+r/sELbf00ZQwetGUds=",
  "nei41Q468s8aL95By2GpoX3NDNZSY+3EAZKK79IrZsw=",
- "e/A5kkDidrhD0rEuF42l+wU9DvIxrwAjPm+/MqRi8TU=",
+ "wRl0qSKFGzNpI/VO4qBQ/ZUHKQutD9Rez4q9WWaeU0U=",
  "KJvO72xRppdrB7kishQtW7eK8hAVnr52PDt/hVs3HbQ=",
  "A8OuwzPQVw3aSE3vyUjM8nM0nGDupVg3zXQSS6WhUOw=",
  "rpmFSz9e0NfPu+ZCdGIInwkok4oE8xwYoQH99BTUTqE=",
@@ -670,15 +672,15 @@ const SUMS = [
  "TTWsVZeL81es7JlUwKac18dC70KK5E3sXod2EsfBbDw=",
  "tjo8vdKOhSSuRUVJHzWo/Ai+2Hr69bQI4syev50lww4=",
  "VtZuUfN5HFjwu+gIItp3C75ANiL3uoEjfDZM+STwu+w=",
- "8eebD+h8rMrT+MA5+DSEiMWSwtTcaZtqGbpqU3EZkTU=",
+ "h+S0jpXC0HWE/cYBJD4FkjTqcLK66VX+X/EUIOqb4bw=",
  "itD/ZO5uNlg2/Qky+S9ARIJ/DT9ea9muACLjc9oF2fw=",
  "zKOFxDWesugEa4dW6EpSgJowKlTr98XAeyzIOUSIRpY=",
  "RCaTllF/l48Y05uR7m9Bn59z7hC/tVK+hbLBZu2mSnI=",
  "0Ufe+8w07G3rtYxgecBtVtX6BvwTYG+BYJE1S3zvkoo=",
  "y/zgJqUYE0vW20OE70BmDN9g5C1uI0JOyoNNmgr6xSk=",
  "FmAP2UXSJpXZBCqSZWQ+mB9kl7vg0ceA1fpUFoQzeIk=",
- "RvEkE526OwX8n/XEfCn0wo3Uy3mTJLTbg/fBECEpAnA=",
- "KHzmgf92nAkxlJiTPhLDk2HcwPmEQfYegceEAGtq3mg=",
+ "BowFV17Xc+PweBmjxf40zFW/jmncR0H9CiRXST2a0PI=",
+ "3MTWs4RuBWFGd6wC4CYOIom5ziLca+F/hBZQiUrl8dY=",
  "TmRbKX/G2Kug43XtHWE47A2HlC6RJYrtYvFs1AGCb6w=",
  "frFOLSMug4vx0RYTifTte2QauNbDiASUuTiIA4LGEv8=",
  "4JmiITY0OC4dMgIR9MFk6j7HOLXoVtgEL9IMsUOsahs="
@@ -968,12 +970,12 @@ const LAZY_SUMS = {
  "ort/ort-wasm-simd-threaded.mjs": "kKVX0VwCusRQ",
  "ort/ort-wasm-simd-threaded.wasm": "ReruJ3Ya2IN0",
  "ort/ort.wasm.min.mjs": "aXUXIPYR430c",
- "data/search/deep.bin": "UZH959MiwZ73",
- "data/search/deep.json": "tNQLhuHcjLEJ",
- "data/search/excerpts.json": "l3Wg4gXbN0qP",
- "data/search/index.json": "bz1XGQv92fPK",
- "data/search/library.json": "tVYIifc9UXC2",
- "data/search/vecs.bin": "JCt4QiuWWwSp",
+ "data/search/deep.bin": "yN0T6SR67aea",
+ "data/search/deep.json": "albOjoiKUOYc",
+ "data/search/excerpts.json": "oZx/ASG/Zj3L",
+ "data/search/index.json": "7TJBcS9hXdDZ",
+ "data/search/library.json": "PKv5XWGeeIhI",
+ "data/search/vecs.bin": "ffs2F3J+QaN5",
  "audio/LICENSE.txt": "LPeQjfHQAHre",
  "audio/a1.mp3": "yCFD9Tu8o06A",
  "audio/a2.mp3": "xIjCdKjZgHBt",

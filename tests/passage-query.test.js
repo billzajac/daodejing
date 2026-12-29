@@ -29,6 +29,7 @@ test('junk gives no item; the first valid item wins', () => {
   assert.deepEqual(passageQuery('zzz'), { d: null, item: null });
   assert.equal(passageQuery('n=').item, null);
   assert.equal(passageQuery('w=abc').item, null);
+  assert.equal(passageQuery('t=other').item, null);
   assert.equal(passageQuery('n=%E0%A4%A').item, null); // bad escape
   assert.equal(passageQuery('x=1&y=2').item, null);
   assert.deepEqual(passageQuery('d=a b').d, null);
@@ -36,7 +37,7 @@ test('junk gives no item; the first valid item wins', () => {
 });
 
 test('passageItemQuery builds what passageQuery reads, encoded', () => {
-  for (const item of [{ kind: 'note', id: 'a b/c' }, { kind: 'story', id: 'dragon' }, { kind: 'art', id: 'x' }, { kind: 'echo', id: 'y' }, { kind: 'wing', id: '3' }]) {
+  for (const item of [{ kind: 'note', id: 'a b/c' }, { kind: 'story', id: 'dragon' }, { kind: 'art', id: 'x' }, { kind: 'echo', id: 'y' }, { kind: 'wing', id: '3' }, { kind: 'char', id: '井' }, { kind: 'text', id: 'legge' }]) {
     assert.deepEqual(passageQuery(passageItemQuery(item)).item, item);
   }
   assert.equal(passageItemQuery({ kind: 'note', id: 'a b' }), 'n=a%20b');

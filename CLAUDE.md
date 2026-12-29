@@ -177,7 +177,13 @@ the old files.
   once by `scripts/vendor-search-model.py` from Model2Vec potion-retrieval-32M,
   MIT) plus a keyword bonus. `scripts/build-search.mjs` (part of `npm run
   build`) embeds every passage, note, question, plate, story, artwork, echo,
-  glossary term, and Wing note into `app/data/search/`. The same JS code embeds
+  glossary term, and Wing note into `app/data/search/`. The story of
+  each character (`#/p/N?c=字` opens it over a page that holds the character), Legge (`#/p/N?t=legge` opens it
+  unfolded) and the sections of About have string keys, so chapter search
+  leaves them out and word search finds them. The page sections come from the page itself: `scripts/page-docs.mjs`
+  builds the view in jsdom and splits it at its headings, and `js/page-place.js` finds the heading an address
+  names. After a change to About, run `npm run build`; `tests/page-docs.test.js` and
+  `tests/library-export.test.js` fail until then. The same JS code embeds
   queries and documents; `tests/fixtures/wordpiece.json` pins tokenizer parity
   with the reference tokenizer. Model, search index, and art are cached on
   first use by `sw.js`, not precached. Rebuild the index after content changes.
