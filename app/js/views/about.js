@@ -25,13 +25,14 @@ function scrollToSection(id) {
   const hash = location.hash;
   let stopped = false;
   let landed = false;
-  const events = ['touchstart', 'wheel', 'keydown'];
+  const events = ['touchstart', 'pointerdown', 'wheel', 'keydown'];
   const stop = () => { stopped = true; for (const ev of events) removeEventListener(ev, stop); };
   for (const ev of events) addEventListener(ev, stop, { passive: true });
   addEventListener('hashchange', stop, { once: true });
   const go = () => {
+    if (restoring()) stop(); // a return by Back or a reload wins for good (trail.js): a late load must not move the reader
     const el = placeOn(document.getElementById('view'), id, 's-');
-    if (stopped || restoring() || location.hash !== hash || !el?.isConnected) return; // a return by Back wins (trail.js)
+    if (stopped || location.hash !== hash || !el?.isConnected) return; // a return by Back wins (trail.js)
     const bar = document.querySelector('.bar')?.offsetHeight || 0;
     window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - bar - 12, behavior: 'auto' });
     if (!landed) focusOn(el); // once: a late font must not take the focus back

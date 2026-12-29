@@ -36,7 +36,7 @@ test('each part of the pages has its own address, and the page holds that part t
       const first = /^H[1-4]$/.test(at.tagName) ? at : at.querySelector('h1, h2, h3, h4');
       assert.equal(first.textContent.replace(/\s+/g, ' ').trim(), d.title, href);
     }
-    assert.ok(!pages.some(([d]) => /\(, | , |\s\.(?:\s|$)/.test(d.snippet)), 'no word fell out of a sentence');
+    assert.ok(!pages.some(([, href]) => /\(, | , |\s\.(?:\s|$)/.test(index.text[lib.docs.findIndex((x) => x.href === href)])), 'no word fell out of a sentence');
   } finally { close(); }
 });
 
@@ -73,4 +73,35 @@ test('a character story opens over a page that holds the character; each Legge d
 test('these docs answer word search only: chapter search keeps its docs', () => {
   const { units } = read('app/data/search/deep.json');
   index.docs.forEach((d, i) => { if (['char', 'legge', 'wangbi', 'zh', 'page'].includes(d.type)) assert.equal(units[i], 0, d.title); });
+});
+
+test('an address opens its part, moves the focus there, and leaves a returning reader alone', async () => {
+  const { settle, close } = browserFor(new URL('app/', root));
+  try {
+    const { passageView } = await import('../app/js/views/passage.js');
+    const { aboutView } = await import('../app/js/views/about.js');
+    const { restore, stopRestore } = await import('../app/js/trail.js');
+    const main = document.getElementById('view');
+    for (const id of ['legge', 'wangbi']) {
+      location.hash = `#/p/1?t=${id}`;
+      const view = await passageView(1, null, { kind: 'text', id }, { live: () => true });
+      const box = view.querySelector(`details[data-mark="sec:${id}"]`);
+      assert.ok(box.open, 'unfolded before the page is shown');
+      main.replaceChildren(view);
+      document.activeElement.blur();
+      restore(() => {}, { root: main });
+      view.afterShow();
+      assert.equal(document.activeElement, document.body, 'a return keeps its place');
+      stopRestore();
+      view.afterShow();
+      assert.equal(document.activeElement, box.querySelector('summary'));
+    }
+    location.hash = '#/about?s=how-origin';
+    await settle(); // hashchange comes first, as in the app
+    const about = await aboutView('how-origin', { live: () => true });
+    main.replaceChildren(about);
+    await settle();
+    assert.equal(document.activeElement.closest('details').id, 's-how-origin');
+    assert.ok(document.activeElement.closest('details').open);
+  } finally { close(); }
 });
