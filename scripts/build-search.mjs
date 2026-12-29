@@ -1,11 +1,14 @@
 // Build the search index: one entry per passage, note, question, story, artwork,
-// echo, plate, glossary term, and Wing note, each with a 256-d int8 vector made
+// echo, plate, glossary term, Wing note, and character story, one per passage of the Chinese, Wang Bi's commentary and Legge's translation, and one per
+// section of the About page, each with a 256-d int8 vector made
 // by app/js/search-core.js (the same code the browser runs on the query).
 // Writes app/data/search/index.json and app/data/search/vecs.bin.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { LABEL } from '../app/js/search-labels.js';
-import { passageItemQuery } from '../app/js/passage-query.js';
+import { passageItemQuery, entryHref } from '../app/js/passage-query.js';
+import { slugOf } from '../app/js/page-place.js';
+import { browserFor, pageSections } from './page-docs.mjs';
 import { MODEL, loadModel, embed, toInt8, bytesHash } from '../app/js/search-core.js';
 
 const defaultRoot = new URL('../', import.meta.url);
@@ -13,7 +16,7 @@ const defaultRoot = new URL('../', import.meta.url);
 const plain = (s) => String(s || '').replace(/\[\[([^|\]]*)\|[^\]]*\]\]/g, '$1').replace(/\s+/g, ' ').trim();
 const snip = (s, n = 170) => { const t = plain(s); return t.length > n ? `${t.slice(0, n).replace(/\s+\S*$/, '')}…` : t; };
 export const excerptOf = (body) => snip(body, 600);
-const fold = (s) => plain(s).toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
+export const fold = (s) => plain(s).toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
 
 export function buildDocs(root = defaultRoot) {
   const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -59,7 +62,36 @@ export function buildDocs(root = defaultRoot) {
     for (const c of list) add('culture', [Number(n), c.id], c.title, `${c.kind} ${c.creator || ''} ${c.year || ''} ${c.why}`, [Number(n)], `${[c.creator, c.year].filter(Boolean).join(', ')}. ${c.why}`);
 }
   for (const [k, g] of Object.entries(read('app/data/glossary.json'))) add('glossary', k, g.term, `${g.zh || ''} ${g.short} ${g.body || ''}`, [], g.short);
+  // The keys from here on are strings: passage search ranks the passages by the docs above, and these answer word search.
+  const text = read('app/data/text.json');
+  for (const [c, e] of Object.entries(read('app/data/lexicon.json'))) {
+    if (!e.story) continue;
+    // A page that holds the character: in the text, else in what we write about it.
+    const t = text.find((x) => x.zh.some((l) => l.includes(c))) || text.find((x) => JSON.stringify(read(`app/data/passages/${files[x.n - 1]}`)).includes(c));
+    if (!t) throw new Error(`the story of ${c}: no passage holds the character`);
+    const sense = plain(e.senses?.[0]);
+    add('char', c, `${c} ${(e.py || []).join(' / ')}`, `${sense ? `${sense}. ` : ''}${e.story}${e.shuowenEn ? ` Shuowen: ${e.shuowenEn}` : ''}${e.gap ? ` For English readers: ${e.gap}` : ''}`, [t.n], undefined, [c]);
+  }
+  // The Chinese text has a Chinese title, so an English query does not bring it up.
+  for (const t of text) add('zh', `zh-${t.n}`, `道德經 ${t.n}`, t.zh.join(' '), [t.n]);
+  for (const t of text) if (t.wangbi.some(Boolean)) add('wangbi', `wangbi-${t.n}`, `Wang Bi on ${t.n} · 王弼注`, t.wangbi.filter(Boolean).join(' '), [t.n]);
+  for (const t of text) add('legge', `legge-${t.n}`, `Legge on ${t.n} · ${titles[t.n]}`, t.legge.join(' '), [t.n]);
   return { docs, titles };
+}
+
+/** The sections of the About page, as its own code builds them (page-docs.mjs); How the draw works is one of them. */
+export async function pageDocs(root = defaultRoot) {
+  const app = new URL('app/', root);
+  const { settle, close } = browserFor(app);
+  const { aboutView } = await import(new URL('js/views/about.js', app).href);
+  const page = await aboutView();
+  await settle();
+  const sections = pageSections(page, { slugOf, prefix: 's-' });
+  const { WHY_THREE_TO_FIVE } = await import(new URL('js/views/how.js', app).href);
+  sections.find((s) => s.id === 'how').body += ` ${WHY_THREE_TO_FIVE.flat().join('')}`; // the sheet that a tap opens there
+  close();
+  return sections.map(({ id, title, body }) => (
+    { type: 'page', key: `about${id ? `?s=${id}` : ''}`, title: plain(title), names: [], snippet: snip(body), passages: [], body: `${plain(title)}. ${plain(body)}`, plainBody: plain(body), excerpt: excerptOf(body) }));
 }
 
 // Library search (library.windupworkshop.com): same doc order as index.json.
@@ -72,6 +104,12 @@ const passageHref = (d) => {
 const BOOK = { id: 'tao', title: 'Daodejing', origin: 'https://dao.windupworkshop.com' };
 
 // The doc count that index.json was written with, read back from the file.
+/** Every doc of the index, in its order: the data files, then the About page. */
+export async function allDocs(root = defaultRoot) {
+  const { docs, titles } = buildDocs(root);
+  return { docs: [...docs, ...await pageDocs(root)], titles };
+}
+
 export const indexCount = (out) => JSON.parse(readFileSync(new URL('index.json', out), 'utf8')).count;
 
 // Writes library.json and excerpts.json. They share index.json's doc order, so a
@@ -80,8 +118,8 @@ export function writeLibraryExport(docs, vecsHash, count, out, titles) {
   if (docs.length !== count) throw new Error(`library export: ${docs.length} docs, but the index has ${count}`);
   writeFileSync(new URL('library.json', out), JSON.stringify({
     v: 1, book: BOOK, vecsHash, labels: LABEL,
-    docs: docs.map((d) => (d.passages.length
-      ? { href: passageHref(d), context: `Passage ${d.passages[0]} · ${titles[d.passages[0]]}` }
+    docs: docs.map((d) => (d.type === 'page' ? { href: entryHref(d), context: 'About' } : d.passages.length
+      ? { href: ITEM_ID[d.type] ? passageHref(d) : entryHref(d), context: `Passage ${d.passages[0]} · ${titles[d.passages[0]]}` }
       : { href: `#/search?q=${encodeURIComponent(d.title)}`, context: '' })),
   }));
   writeFileSync(new URL('excerpts.json', out), JSON.stringify({ v: 1, vecsHash, excerpts: docs.map((d) => d.excerpt) }));
@@ -93,7 +131,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const meta = read(`app/model/${MODEL}.json`);
   const bin = readFileSync(new URL(`app/model/${MODEL}.bin`, root));
   const model = loadModel(meta, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength));
-  const { docs, titles } = buildDocs(root);
+  const { docs, titles } = await allDocs(root);
   const dim = meta.dim;
   const vecs = new Int8Array(docs.length * dim);
   docs.forEach((d, i) => { const v = embed(model, d.body); if (v) vecs.set(toInt8(v), i * dim); });

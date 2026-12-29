@@ -7,7 +7,7 @@ import { artUses, passageLinks, workKey, works } from '../connections.js';
 import { openSheet, closeAll, sheetOpen } from '../sheet.js';
 import { rich, openChar, hanify, linkRefs, openNote } from '../notes.js';
 import { isHan, passageChars, segmentsFor, plainLine, wordsOf, zhClauses, CLAUSE_END } from '../markup.js';
-import { alignTo, blink, focusQuiet, waitLeft, reducedMotion } from '../trail.js';
+import { alignTo, blink, focusQuiet, restoring, waitLeft, reducedMotion } from '../trail.js';
 import { planLine, wrapWords, wordCell } from '../words.js';
 import { state } from '../app.js';
 import { syncCard } from './sync-ui.js';
@@ -21,6 +21,7 @@ import { track } from '../track.js';
 import { listenRow, followTarget, followAllowed, gestureLive, pageFollowDelta, pageFollowStep, lineOnScreen } from '../listen.js';
 import { openInYouTubeApp } from '../applink.js';
 import { hasItem, isPassageHash } from '../passage-query.js';
+import { focusOn, reveal as unfold } from '../page-place.js';
 
 // Opening quotes belong to the character after them, so a column never ends with one.
 const OPENERS = new Set(['「', '『']);
@@ -52,7 +53,7 @@ const LENS = [
 ];
 
 /**
- * Open one item's sheet from its address: kind 'note' | 'story' | 'art' | 'echo' | 'wing'. `n` is the passage
+ * Open one item's sheet from its address: kind 'note' | 'story' | 'art' | 'echo' | 'wing' | 'char'. `n` is the passage
  * (notes, echoes, and Wing notes belong to one). An id that is not in the data opens nothing. Returns true when a sheet opened.
  */
 export async function openItem(kind, id, n, guard = () => true) {
@@ -68,6 +69,7 @@ export async function openItem(kind, id, n, guard = () => true) {
   }
   if (kind === 'echo') { const ec = await getEchoes(); const e = (hasItem(ec.passages, String(n)) ? ec.passages[n] : []).find((x) => x.id === id); if (!e) return false; if (!guard()) return false; openEcho(e, {}, { passages: [n] }); return true; }
   if (kind === 'wing') { const w = await getWing(); const list = hasItem(w.passages, String(n)) ? w.passages[n] : null; const note = hasItem(list, id) ? list[id] : null; if (!note) return false; if (!guard()) return false; openWingNote(note, w.book); return true; }
+  if (kind === 'char') { const lex = await getLexicon(); if (!hasItem(lex, id)) return false; if (!guard()) return false; openChar(id, null, {}); return true; }
   return false;
 }
 
@@ -378,7 +380,9 @@ export async function passageView(n, drawId, item = null, { live = () => true } 
     root.append(box);
   }
 
-  // Wang Bi + Legge
+  // Wang Bi + Legge. An address can name one (?t=legge, a search result): it is open from the start, so Back and a reload
+  // find the page as long as the reader left it, and a first visit goes to it.
+  const unfolded = item?.kind === 'text' ? item.id : null;
   const wb = text.wangbi.map((w, i) => (w ? [text.zh[i], w] : null)).filter(Boolean);
   if (wb.length) {
     root.append(h('details', { class: 'legge', 'data-mark': 'sec:wangbi' }, h('summary', { text: 'Wang Bi’s commentary (3rd century, Chinese)' }),
@@ -386,6 +390,8 @@ export async function passageView(n, drawId, item = null, { live = () => true } 
   }
   root.append(h('details', { class: 'legge', 'data-mark': 'sec:legge' }, h('summary', { text: 'James Legge’s translation (1891)' }),
     text.legge.map((para) => h('p', { text: para }))));
+
+  if (unfolded) unfold(root.querySelector(`details[data-mark="sec:${unfolded}"]`));
 
   const jbox = journalBox(n, draw);
   const qBox = questionSection(p?.questions, jbox);
@@ -456,7 +462,13 @@ export async function passageView(n, drawId, item = null, { live = () => true } 
   jbox.onSaved(() => { shown = 'journal'; }); // not kept: the next visit opens on the reader's choice
   drawMarginList();
   tabBar.append(tabs.toggle);
-  if (item) root.afterShow = linkedItemOpener(n, item, drawId);
+  if (unfolded) root.afterShow = () => {
+    const el = root.isConnected && !restoring() && isPassageHash(location.hash, n) ? root.querySelector(`details[data-mark="sec:${unfolded}"]`) : null;
+    if (!el) return;
+    window.scrollTo(0, el.getBoundingClientRect().top + scrollY - (document.querySelector('.bar')?.offsetHeight || 0) - 12);
+    focusOn(el);
+  };
+  else if (item) root.afterShow = linkedItemOpener(n, item, drawId);
   return root;
 }
 

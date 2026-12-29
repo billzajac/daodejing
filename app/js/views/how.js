@@ -18,13 +18,18 @@ export function lineGlyph(v, width = 72) {
   return svg;
 }
 
+/** The "why?" sheet's words (the search index reads them too). */
+export const WHY_THREE_TO_FIVE = [
+  ['Never less than 3. ', 'Every pile gives at least 1 stick. If a pile leaves 1 or 2, you set those aside. If it comes out even (nothing left), the rule says to take one stick out anyway. So three piles always give at least 1 + 1 + 1 = 3. That is why 0, 1, or 2 can never happen.'],
+  ['Never more than 5. ', 'Every pile gives at most 2, so the most you could imagine is 2 + 2 + 2 = 6. But for all three piles to leave 2, each pile must be a multiple of 3 plus 2. Add three of those and you get a multiple of 3 plus 6 — which is a multiple of 3. 64 is not: it is 63 + 1. So 6 can never happen.'],
+  ['Why 64 matters. ', 'The three remainders (before the take-one rule) must add up to what 64 leaves when divided by 3 — that is 1, or 1 + 3 = 4. With 63 sticks they would have to add up to 0, 3, or 6, and all three piles could come out even at once. The 64th stick is what tilts every cast into 3, 4, or 5.'],
+];
+
 function whyThreeToFive() {
   openSheet({
     kind: 'Why?', title: 'Why the total is always 3, 4, or 5',
     build: () => h('div', {},
-      h('p', {}, h('b', { text: 'Never less than 3. ' }), 'Every pile gives at least 1 stick. If a pile leaves 1 or 2, you set those aside. If it comes out even (nothing left), the rule says to take one stick out anyway. So three piles always give at least 1 + 1 + 1 = 3. That is why 0, 1, or 2 can never happen.'),
-      h('p', {}, h('b', { text: 'Never more than 5. ' }), 'Every pile gives at most 2, so the most you could imagine is 2 + 2 + 2 = 6. But for all three piles to leave 2, each pile must be a multiple of 3 plus 2. Add three of those and you get a multiple of 3 plus 6 — which is a multiple of 3. 64 is not: it is 63 + 1. So 6 can never happen.'),
-      h('p', {}, h('b', { text: 'Why 64 matters. ' }), 'The three remainders (before the take-one rule) must add up to what 64 leaves when divided by 3 — that is 1, or 1 + 3 = 4. With 63 sticks they would have to add up to 0, 3, or 6, and all three piles could come out even at once. The 64th stick is what tilts every cast into 3, 4, or 5.'),
+      WHY_THREE_TO_FIVE.map(([b, t]) => h('p', {}, h('b', { text: b }), t)),
       h('div', { class: 'how-key' },
         h('div', {}, lineGlyph(0, 64), h('span', { text: '3 → solid' })),
         h('div', {}, lineGlyph(1, 64), h('span', { text: '4 → broken once' })),
@@ -79,7 +84,7 @@ function practiceDraw() {
 
 /** A fold. Its open state is kept in the history entry, so Back from a figure in the table finds the figure again. */
 function fold(id, title, ...body) {
-  const el = h('details', { class: 'legge how-more' }, h('summary', { text: title }), ...body);
+  const el = h('details', { class: 'legge how-more', id: `s-how-${id}` }, h('summary', { text: title }), ...body);
   el.open = !!history.state?.howOpen?.[id];
   el.addEventListener('toggle', () => {
     const open = history.state?.howOpen;
